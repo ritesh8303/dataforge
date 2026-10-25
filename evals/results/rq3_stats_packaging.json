@@ -1,0 +1,98 @@
+{
+  "generated": "2026-10-06",
+  "n_queries": 103,
+  "embedder": "live-router",
+  "source": "evals\\results\\matching_eval_packaging.json",
+  "averages": {
+    "bm25": {
+      "ndcg@10": 0.1351,
+      "p@5": 0.1437,
+      "recall@20": 0.1926,
+      "mrr": 0.1906
+    },
+    "dense": {
+      "ndcg@10": 0.1531,
+      "p@5": 0.1476,
+      "recall@20": 0.2298,
+      "mrr": 0.1922
+    },
+    "hybrid": {
+      "ndcg@10": 0.1412,
+      "p@5": 0.1456,
+      "recall@20": 0.2104,
+      "mrr": 0.1939
+    },
+    "heuristic": {
+      "ndcg@10": 0.1462,
+      "p@5": 0.1728,
+      "recall@20": 0.2071,
+      "mrr": 0.1952
+    }
+  },
+  "comparisons": {
+    "dense_minus_heuristic": {
+      "mean_diff_ndcg10": 0.0069,
+      "bootstrap_95_ci": [
+        -0.0242,
+        0.0405
+      ],
+      "wilcoxon_signed_rank": {
+        "n_nonzero": 35,
+        "W_plus": 311.0,
+        "W_minus": 319.0,
+        "z": -0.066,
+        "p_approx": 0.9478
+      },
+      "wins_gt_0.05": 12,
+      "losses_lt_-0.05": 14
+    },
+    "dense_minus_bm25": {
+      "mean_diff_ndcg10": 0.018,
+      "bootstrap_95_ci": [
+        -0.0076,
+        0.0428
+      ],
+      "wilcoxon_signed_rank": {
+        "n_nonzero": 36,
+        "W_plus": 426.0,
+        "W_minus": 240.0,
+        "z": -1.461,
+        "p_approx": 0.144
+      },
+      "wins_gt_0.05": 17,
+      "losses_lt_-0.05": 9
+    },
+    "hybrid_minus_heuristic": {
+      "mean_diff_ndcg10": -0.005,
+      "bootstrap_95_ci": [
+        -0.0329,
+        0.0278
+      ],
+      "wilcoxon_signed_rank": {
+        "n_nonzero": 32,
+        "W_plus": 172.0,
+        "W_minus": 356.0,
+        "z": -1.72,
+        "p_approx": 0.0854
+      },
+      "wins_gt_0.05": 8,
+      "losses_lt_-0.05": 17
+    },
+    "dense_minus_hybrid": {
+      "mean_diff_ndcg10": 0.0119,
+      "bootstrap_95_ci": [
+        -0.0063,
+        0.0305
+      ],
+      "wilcoxon_signed_rank": {
+        "n_nonzero": 33,
+        "W_plus": 349.0,
+        "W_minus": 212.0,
+        "z": -1.224,
+        "p_approx": 0.221
+      },
+      "wins_gt_0.05": 15,
+      "losses_lt_-0.05": 9
+    }
+  }
+}

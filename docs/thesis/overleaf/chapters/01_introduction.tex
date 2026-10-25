@@ -1,0 +1,75 @@
+\chapter{Introduction}
+% Weight ~5%. IELTS 6.0 draft — rewrite in your own words before submit.
+
+Job search in Europe is hard because open roles sit on many different sites.
+Examples include the German Federal Employment Agency (BA Jobsuche), EURES, Arbeitnow, Berlin Startup Jobs, and company career pages.
+These sources do not use the same fields, and the wording of the same skill can change from one advert to another.
+A job seeker still needs a short list of roles that fit their profile.
+This thesis studies that short-list problem on one live system: DataForge.
+
+DataForge is a European early-career data and AI job store that the author designed and built before this thesis.
+It runs as a lakehouse on Amazon S3 in Frankfurt, with Bronze, Silver, and Gold layers \citep{armbrust2021lakehouse}.
+The public site and APIs already serve a keyword Career Matching Wizard and a first AI matching layer that uses embeddings.
+That engineering work is the \emph{case}.
+It is not the research contribution of this thesis.
+
+\section{Background}
+Recruitment platforms and public job boards have used keyword search for a long time.
+A keyword method scores shared words between a profile and a job text.
+It is simple and easy to explain.
+It can miss good jobs when the advert uses different words for the same skill.
+Semantic matching compares \emph{meaning} with vector embeddings.
+It can find paraphrases, but it can also down-rank jobs that fail a hard rule such as seniority, language, city, or visa support.
+
+Early tests on DataForge already showed a practical puzzle.
+On a pilot set of 103 queries and 96 jobs, the keyword wizard scored nDCG@10 of 0.1462.
+A local TF-IDF method scored 0.1258.
+OpenAI embeddings scored 0.1531.
+The differences were small and not clearly significant.
+So the thesis does not try to force a win for AI matching.
+It asks \emph{when} semantic matching helps, and when the keyword baseline is safer.
+
+\section{Problem Statement}
+An overall tie between embeddings and keywords can hide two different stories.
+Semantic matching may be weak on this job set in general, or it may help on some query types and fail on others.
+The useful failure is specific: a semantic list can look relevant and still drop a constraint the seeker needs, such as a working-student role, German or English, a city, or visa support.
+The keyword wizard is weaker on paraphrases, but it can keep those words in the score.
+The thesis studies that trade-off with a fixed comparison plan on DataForge.
+
+\section{Research Objectives}
+\subsection{General objective}
+Find when semantic job matching on DataForge ranks suitable jobs higher than the keyword wizard, and when it does not.
+Explain the misses, especially where seniority, language, location, or visa eligibility matters.
+
+\subsection{Specific objectives}
+\begin{enumerate}
+\item Read the literature on job matching, keyword and semantic search, ranking metrics, and the limit between advice for seekers and hiring decisions.
+\item Build a new final query set, separate from the 103 pilot queries, with about 10 queries in each of five categories (skills, seniority, language, location, visa), about 50--60 queries in total, and write the relevance rules before labelling.
+\item Compare three methods that stay distinct: the keyword wizard, TF-IDF, and semantic embeddings; report scores overall and by category.
+\item Test whether overall differences are significant with a paired bootstrap interval and a Wilcoxon signed-rank test.
+\item Review a sample of misses and record whether the miss looks like a missed constraint.
+\item On a small set of constraint queries, compare ranking with and without a field filter, so a wrong extracted field can be shown as an example.
+\item For enrichment, check a sample of jobs and score whether seniority, language, location, and visa fields are correct.
+\item Ask a second person to label a small sample (about 10 final queries) using the same written rules without seeing the author's labels, and report agreement.
+\item Write the thesis in the official window. Literature is about half of the grade. The start date is 1 December 2026.
+\end{enumerate}
+
+\section{Contributions}
+This thesis offers five clear contributions.
+First, it gives a typed comparison of the keyword wizard, TF-IDF, and semantic embeddings on a new query set that is separate from the pilot.
+Second, it reports an overall significance test, with category tables as support.
+Third, it explains when semantic embeddings lose on constraint-style queries, where the job ads allow that reading.
+Fourth, it adds a small field-correctness check and an example of how a wrong field can change a short list.
+Fifth, it keeps a clear line between the pilot system evidence and the final evaluation.
+System integration, model choice, and running cost stay in the method and appendix as support.
+They are not separate research questions.
+
+\section{Thesis Organization}
+Chapter~2 reviews the theoretical background and related work.
+It is the largest chapter because literature is about half of the grade.
+Chapter~3 states the research questions and hypotheses.
+Chapter~4 explains the design-science method, the two datasets, the three ranking methods, and the significance plan.
+Chapter~5 reports results.
+Chapter~6 discusses when semantic matching helps and when it does not.
+Chapter~7 states implications, limits, and future research.
+The bibliography is one Harvard-style list.

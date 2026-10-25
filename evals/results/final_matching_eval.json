@@ -1,0 +1,1183 @@
+{
+  "proposal": "Revised 2.0",
+  "n_queries_scored": 50,
+  "n_jobs": 120,
+  "embedder_semantic": "local-tfidf (smoke; not main semantic claim)",
+  "live_embeddings": false,
+  "labels_path": "D:\\dataforge\\evals\\data\\final\\labels_author.json",
+  "labels_unconfirmed": false,
+  "warning": "",
+  "averages": {
+    "wizard": {
+      "ndcg@10": 0.6318,
+      "p@5": 0.588,
+      "recall@20": 0.5738,
+      "n": 50
+    },
+    "tfidf": {
+      "ndcg@10": 0.7758,
+      "p@5": 0.704,
+      "recall@20": 0.7537,
+      "n": 50
+    },
+    "semantic": {
+      "ndcg@10": 0.2148,
+      "p@5": 0.224,
+      "recall@20": 0.2326,
+      "n": 50
+    }
+  },
+  "category_ndcg@10": {
+    "skills": {
+      "wizard": 0.8345,
+      "tfidf": 0.7942,
+      "semantic": 0.2965
+    },
+    "seniority": {
+      "wizard": 0.6532,
+      "tfidf": 0.7511,
+      "semantic": 0.3899
+    },
+    "language": {
+      "wizard": 0.6183,
+      "tfidf": 0.842,
+      "semantic": 0.1655
+    },
+    "location": {
+      "wizard": 0.7731,
+      "tfidf": 0.8189,
+      "semantic": 0.1364
+    },
+    "visa": {
+      "wizard": 0.2799,
+      "tfidf": 0.6729,
+      "semantic": 0.0855
+    }
+  },
+  "comparisons": {
+    "semantic_minus_wizard": {
+      "mean_diff_ndcg10": -0.417,
+      "bootstrap_95_ci": [
+        -0.5082,
+        -0.3213
+      ],
+      "wilcoxon_signed_rank": {
+        "n_nonzero": 46,
+        "W_plus": 51.0,
+        "W_minus": 1030.0,
+        "z": -5.348,
+        "p_approx": 0.0
+      },
+      "n_pairs": 50
+    },
+    "semantic_minus_tfidf": {
+      "mean_diff_ndcg10": -0.5611,
+      "bootstrap_95_ci": [
+        -0.6351,
+        -0.4852
+      ],
+      "wilcoxon_signed_rank": {
+        "n_nonzero": 49,
+        "W_plus": 5.0,
+        "W_minus": 1220.0,
+        "z": -6.043,
+        "p_approx": 0.0
+      },
+      "n_pairs": 50
+    },
+    "wizard_minus_tfidf": {
+      "mean_diff_ndcg10": -0.144,
+      "bootstrap_95_ci": [
+        -0.234,
+        -0.0637
+      ],
+      "wilcoxon_signed_rank": {
+        "n_nonzero": 48,
+        "W_plus": 324.0,
+        "W_minus": 852.0,
+        "z": -2.708,
+        "p_approx": 0.0068
+      },
+      "n_pairs": 50
+    }
+  },
+  "details": {
+    "wizard": [
+      {
+        "query_id": "final_skills_01",
+        "category": "skills",
+        "ndcg@10": 0.9434,
+        "p@5": 1.0,
+        "recall@20": 0.48
+      },
+      {
+        "query_id": "final_skills_02",
+        "category": "skills",
+        "ndcg@10": 0.6602,
+        "p@5": 0.6,
+        "recall@20": 0.48
+      },
+      {
+        "query_id": "final_skills_03",
+        "category": "skills",
+        "ndcg@10": 0.8776,
+        "p@5": 0.8,
+        "recall@20": 0.24
+      },
+      {
+        "query_id": "final_skills_04",
+        "category": "skills",
+        "ndcg@10": 0.8791,
+        "p@5": 1.0,
+        "recall@20": 0.4
+      },
+      {
+        "query_id": "final_skills_05",
+        "category": "skills",
+        "ndcg@10": 0.6699,
+        "p@5": 0.6,
+        "recall@20": 0.6
+      },
+      {
+        "query_id": "final_skills_06",
+        "category": "skills",
+        "ndcg@10": 1.0,
+        "p@5": 1.0,
+        "recall@20": 0.8
+      },
+      {
+        "query_id": "final_skills_07",
+        "category": "skills",
+        "ndcg@10": 0.5242,
+        "p@5": 0.8,
+        "recall@20": 0.24
+      },
+      {
+        "query_id": "final_skills_08",
+        "category": "skills",
+        "ndcg@10": 1.0,
+        "p@5": 1.0,
+        "recall@20": 0.8
+      },
+      {
+        "query_id": "final_skills_09",
+        "category": "skills",
+        "ndcg@10": 0.8773,
+        "p@5": 1.0,
+        "recall@20": 0.56
+      },
+      {
+        "query_id": "final_skills_10",
+        "category": "skills",
+        "ndcg@10": 0.9133,
+        "p@5": 1.0,
+        "recall@20": 0.44
+      },
+      {
+        "query_id": "final_seniority_01",
+        "category": "seniority",
+        "ndcg@10": 0.8164,
+        "p@5": 0.4,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_seniority_02",
+        "category": "seniority",
+        "ndcg@10": 0.5556,
+        "p@5": 0.6,
+        "recall@20": 0.3
+      },
+      {
+        "query_id": "final_seniority_03",
+        "category": "seniority",
+        "ndcg@10": 1.0,
+        "p@5": 1.0,
+        "recall@20": 0.8
+      },
+      {
+        "query_id": "final_seniority_04",
+        "category": "seniority",
+        "ndcg@10": 0.7516,
+        "p@5": 0.6,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_seniority_05",
+        "category": "seniority",
+        "ndcg@10": 0.4811,
+        "p@5": 0.6,
+        "recall@20": 0.5
+      },
+      {
+        "query_id": "final_seniority_06",
+        "category": "seniority",
+        "ndcg@10": 0.4374,
+        "p@5": 0.4,
+        "recall@20": 0.16
+      },
+      {
+        "query_id": "final_seniority_07",
+        "category": "seniority",
+        "ndcg@10": 0.9721,
+        "p@5": 0.6,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_seniority_08",
+        "category": "seniority",
+        "ndcg@10": 0.8879,
+        "p@5": 1.0,
+        "recall@20": 0.8
+      },
+      {
+        "query_id": "final_seniority_09",
+        "category": "seniority",
+        "ndcg@10": 0.1125,
+        "p@5": 0.0,
+        "recall@20": 0.12
+      },
+      {
+        "query_id": "final_seniority_10",
+        "category": "seniority",
+        "ndcg@10": 0.5174,
+        "p@5": 0.4,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_language_01",
+        "category": "language",
+        "ndcg@10": 0.686,
+        "p@5": 0.4,
+        "recall@20": 0.5833
+      },
+      {
+        "query_id": "final_language_02",
+        "category": "language",
+        "ndcg@10": 0.7324,
+        "p@5": 1.0,
+        "recall@20": 0.64
+      },
+      {
+        "query_id": "final_language_03",
+        "category": "language",
+        "ndcg@10": 0.2897,
+        "p@5": 0.2,
+        "recall@20": 0.25
+      },
+      {
+        "query_id": "final_language_04",
+        "category": "language",
+        "ndcg@10": 0.8097,
+        "p@5": 1.0,
+        "recall@20": 0.52
+      },
+      {
+        "query_id": "final_language_05",
+        "category": "language",
+        "ndcg@10": 0.2984,
+        "p@5": 0.4,
+        "recall@20": 0.3333
+      },
+      {
+        "query_id": "final_language_06",
+        "category": "language",
+        "ndcg@10": 0.7219,
+        "p@5": 1.0,
+        "recall@20": 0.6
+      },
+      {
+        "query_id": "final_language_07",
+        "category": "language",
+        "ndcg@10": 0.5347,
+        "p@5": 0.4,
+        "recall@20": 0.4167
+      },
+      {
+        "query_id": "final_language_08",
+        "category": "language",
+        "ndcg@10": 0.674,
+        "p@5": 0.4,
+        "recall@20": 0.6
+      },
+      {
+        "query_id": "final_language_09",
+        "category": "language",
+        "ndcg@10": 0.8145,
+        "p@5": 0.8,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_language_10",
+        "category": "language",
+        "ndcg@10": 0.6213,
+        "p@5": 0.8,
+        "recall@20": 0.64
+      },
+      {
+        "query_id": "final_location_01",
+        "category": "location",
+        "ndcg@10": 0.7854,
+        "p@5": 1.0,
+        "recall@20": 0.72
+      },
+      {
+        "query_id": "final_location_02",
+        "category": "location",
+        "ndcg@10": 0.8553,
+        "p@5": 1.0,
+        "recall@20": 0.68
+      },
+      {
+        "query_id": "final_location_03",
+        "category": "location",
+        "ndcg@10": 0.9952,
+        "p@5": 0.8,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_location_04",
+        "category": "location",
+        "ndcg@10": 1.0,
+        "p@5": 0.4,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_location_05",
+        "category": "location",
+        "ndcg@10": 0.2474,
+        "p@5": 0.2,
+        "recall@20": 0.4286
+      },
+      {
+        "query_id": "final_location_06",
+        "category": "location",
+        "ndcg@10": 0.9149,
+        "p@5": 0.8,
+        "recall@20": 0.76
+      },
+      {
+        "query_id": "final_location_07",
+        "category": "location",
+        "ndcg@10": 0.4307,
+        "p@5": 0.2,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_location_08",
+        "category": "location",
+        "ndcg@10": 0.694,
+        "p@5": 0.8,
+        "recall@20": 0.6
+      },
+      {
+        "query_id": "final_location_09",
+        "category": "location",
+        "ndcg@10": 0.8482,
+        "p@5": 1.0,
+        "recall@20": 0.48
+      },
+      {
+        "query_id": "final_location_10",
+        "category": "location",
+        "ndcg@10": 0.9603,
+        "p@5": 1.0,
+        "recall@20": 0.72
+      },
+      {
+        "query_id": "final_visa_01",
+        "category": "visa",
+        "ndcg@10": 0.3028,
+        "p@5": 0.0,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_visa_02",
+        "category": "visa",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
+        "query_id": "final_visa_03",
+        "category": "visa",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
+        "query_id": "final_visa_04",
+        "category": "visa",
+        "ndcg@10": 1.0,
+        "p@5": 0.6,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_visa_05",
+        "category": "visa",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
+        "query_id": "final_visa_06",
+        "category": "visa",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
+        "query_id": "final_visa_07",
+        "category": "visa",
+        "ndcg@10": 0.8855,
+        "p@5": 0.6,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_visa_08",
+        "category": "visa",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
+        "query_id": "final_visa_09",
+        "category": "visa",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.3333
+      },
+      {
+        "query_id": "final_visa_10",
+        "category": "visa",
+        "ndcg@10": 0.6105,
+        "p@5": 0.2,
+        "recall@20": 0.6667
+      }
+    ],
+    "tfidf": [
+      {
+        "query_id": "final_skills_01",
+        "category": "skills",
+        "ndcg@10": 0.6843,
+        "p@5": 0.8,
+        "recall@20": 0.44
+      },
+      {
+        "query_id": "final_skills_02",
+        "category": "skills",
+        "ndcg@10": 0.5619,
+        "p@5": 0.8,
+        "recall@20": 0.48
+      },
+      {
+        "query_id": "final_skills_03",
+        "category": "skills",
+        "ndcg@10": 0.8501,
+        "p@5": 0.8,
+        "recall@20": 0.24
+      },
+      {
+        "query_id": "final_skills_04",
+        "category": "skills",
+        "ndcg@10": 0.8071,
+        "p@5": 0.8,
+        "recall@20": 0.36
+      },
+      {
+        "query_id": "final_skills_05",
+        "category": "skills",
+        "ndcg@10": 0.7223,
+        "p@5": 1.0,
+        "recall@20": 0.56
+      },
+      {
+        "query_id": "final_skills_06",
+        "category": "skills",
+        "ndcg@10": 0.9184,
+        "p@5": 1.0,
+        "recall@20": 0.68
+      },
+      {
+        "query_id": "final_skills_07",
+        "category": "skills",
+        "ndcg@10": 0.7496,
+        "p@5": 0.8,
+        "recall@20": 0.28
+      },
+      {
+        "query_id": "final_skills_08",
+        "category": "skills",
+        "ndcg@10": 1.0,
+        "p@5": 1.0,
+        "recall@20": 0.64
+      },
+      {
+        "query_id": "final_skills_09",
+        "category": "skills",
+        "ndcg@10": 0.7728,
+        "p@5": 0.8,
+        "recall@20": 0.52
+      },
+      {
+        "query_id": "final_skills_10",
+        "category": "skills",
+        "ndcg@10": 0.8755,
+        "p@5": 0.8,
+        "recall@20": 0.4
+      },
+      {
+        "query_id": "final_seniority_01",
+        "category": "seniority",
+        "ndcg@10": 0.8076,
+        "p@5": 0.6,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_seniority_02",
+        "category": "seniority",
+        "ndcg@10": 0.8794,
+        "p@5": 1.0,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_seniority_03",
+        "category": "seniority",
+        "ndcg@10": 0.89,
+        "p@5": 0.8,
+        "recall@20": 0.68
+      },
+      {
+        "query_id": "final_seniority_04",
+        "category": "seniority",
+        "ndcg@10": 0.8146,
+        "p@5": 0.6,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_seniority_05",
+        "category": "seniority",
+        "ndcg@10": 0.707,
+        "p@5": 0.8,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_seniority_06",
+        "category": "seniority",
+        "ndcg@10": 1.0,
+        "p@5": 1.0,
+        "recall@20": 0.72
+      },
+      {
+        "query_id": "final_seniority_07",
+        "category": "seniority",
+        "ndcg@10": 0.6806,
+        "p@5": 0.6,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_seniority_08",
+        "category": "seniority",
+        "ndcg@10": 0.8939,
+        "p@5": 1.0,
+        "recall@20": 0.9
+      },
+      {
+        "query_id": "final_seniority_09",
+        "category": "seniority",
+        "ndcg@10": 0.2312,
+        "p@5": 0.2,
+        "recall@20": 0.44
+      },
+      {
+        "query_id": "final_seniority_10",
+        "category": "seniority",
+        "ndcg@10": 0.6064,
+        "p@5": 0.4,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_language_01",
+        "category": "language",
+        "ndcg@10": 0.6865,
+        "p@5": 0.6,
+        "recall@20": 0.75
+      },
+      {
+        "query_id": "final_language_02",
+        "category": "language",
+        "ndcg@10": 0.8092,
+        "p@5": 0.8,
+        "recall@20": 0.56
+      },
+      {
+        "query_id": "final_language_03",
+        "category": "language",
+        "ndcg@10": 0.7629,
+        "p@5": 1.0,
+        "recall@20": 0.75
+      },
+      {
+        "query_id": "final_language_04",
+        "category": "language",
+        "ndcg@10": 0.9686,
+        "p@5": 1.0,
+        "recall@20": 0.56
+      },
+      {
+        "query_id": "final_language_05",
+        "category": "language",
+        "ndcg@10": 0.757,
+        "p@5": 0.8,
+        "recall@20": 0.75
+      },
+      {
+        "query_id": "final_language_06",
+        "category": "language",
+        "ndcg@10": 0.873,
+        "p@5": 0.8,
+        "recall@20": 0.56
+      },
+      {
+        "query_id": "final_language_07",
+        "category": "language",
+        "ndcg@10": 0.93,
+        "p@5": 1.0,
+        "recall@20": 0.8333
+      },
+      {
+        "query_id": "final_language_08",
+        "category": "language",
+        "ndcg@10": 0.9068,
+        "p@5": 0.8,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_language_09",
+        "category": "language",
+        "ndcg@10": 0.8882,
+        "p@5": 1.0,
+        "recall@20": 0.9
+      },
+      {
+        "query_id": "final_language_10",
+        "category": "language",
+        "ndcg@10": 0.8374,
+        "p@5": 0.8,
+        "recall@20": 0.56
+      },
+      {
+        "query_id": "final_location_01",
+        "category": "location",
+        "ndcg@10": 0.4884,
+        "p@5": 0.6,
+        "recall@20": 0.52
+      },
+      {
+        "query_id": "final_location_02",
+        "category": "location",
+        "ndcg@10": 0.89,
+        "p@5": 0.8,
+        "recall@20": 0.64
+      },
+      {
+        "query_id": "final_location_03",
+        "category": "location",
+        "ndcg@10": 0.9763,
+        "p@5": 1.0,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_location_04",
+        "category": "location",
+        "ndcg@10": 1.0,
+        "p@5": 0.4,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_location_05",
+        "category": "location",
+        "ndcg@10": 0.8544,
+        "p@5": 1.0,
+        "recall@20": 0.8571
+      },
+      {
+        "query_id": "final_location_06",
+        "category": "location",
+        "ndcg@10": 0.6976,
+        "p@5": 0.6,
+        "recall@20": 0.6
+      },
+      {
+        "query_id": "final_location_07",
+        "category": "location",
+        "ndcg@10": 1.0,
+        "p@5": 0.2,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_location_08",
+        "category": "location",
+        "ndcg@10": 0.5619,
+        "p@5": 0.8,
+        "recall@20": 0.64
+      },
+      {
+        "query_id": "final_location_09",
+        "category": "location",
+        "ndcg@10": 0.8263,
+        "p@5": 0.8,
+        "recall@20": 0.6
+      },
+      {
+        "query_id": "final_location_10",
+        "category": "location",
+        "ndcg@10": 0.8942,
+        "p@5": 1.0,
+        "recall@20": 0.6
+      },
+      {
+        "query_id": "final_visa_01",
+        "category": "visa",
+        "ndcg@10": 1.0,
+        "p@5": 0.6,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_visa_02",
+        "category": "visa",
+        "ndcg@10": 0.5366,
+        "p@5": 0.4,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_visa_03",
+        "category": "visa",
+        "ndcg@10": 0.8848,
+        "p@5": 0.4,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_visa_04",
+        "category": "visa",
+        "ndcg@10": 0.9595,
+        "p@5": 0.6,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_visa_05",
+        "category": "visa",
+        "ndcg@10": 0.1453,
+        "p@5": 0.2,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_visa_06",
+        "category": "visa",
+        "ndcg@10": 0.7654,
+        "p@5": 0.4,
+        "recall@20": 0.6667
+      },
+      {
+        "query_id": "final_visa_07",
+        "category": "visa",
+        "ndcg@10": 0.4525,
+        "p@5": 0.2,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_visa_08",
+        "category": "visa",
+        "ndcg@10": 0.3228,
+        "p@5": 0.2,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_visa_09",
+        "category": "visa",
+        "ndcg@10": 0.9585,
+        "p@5": 0.4,
+        "recall@20": 1.0
+      },
+      {
+        "query_id": "final_visa_10",
+        "category": "visa",
+        "ndcg@10": 0.7039,
+        "p@5": 0.4,
+        "recall@20": 1.0
+      }
+    ],
+    "semantic": [
+      {
+        "query_id": "final_skills_01",
+        "category": "skills",
+        "ndcg@10": 0.6047,
+        "p@5": 1.0,
+        "recall@20": 0.24
+      },
+      {
+        "query_id": "final_skills_02",
+        "category": "skills",
+        "ndcg@10": 0.1952,
+        "p@5": 0.4,
+        "recall@20": 0.16
+      },
+      {
+        "query_id": "final_skills_03",
+        "category": "skills",
+        "ndcg@10": 0.0857,
+        "p@5": 0.4,
+        "recall@20": 0.16
+      },
+      {
+        "query_id": "final_skills_04",
+        "category": "skills",
+        "ndcg@10": 0.3915,
+        "p@5": 0.8,
+        "recall@20": 0.36
+      },
+      {
+        "query_id": "final_skills_05",
+        "category": "skills",
+        "ndcg@10": 0.1389,
+        "p@5": 0.2,
+        "recall@20": 0.16
+      },
+      {
+        "query_id": "final_skills_06",
+        "category": "skills",
+        "ndcg@10": 0.4106,
+        "p@5": 0.4,
+        "recall@20": 0.4
+      },
+      {
+        "query_id": "final_skills_07",
+        "category": "skills",
+        "ndcg@10": 0.1308,
+        "p@5": 0.2,
+        "recall@20": 0.2
+      },
+      {
+        "query_id": "final_skills_08",
+        "category": "skills",
+        "ndcg@10": 0.359,
+        "p@5": 0.4,
+        "recall@20": 0.4
+      },
+      {
+        "query_id": "final_skills_09",
+        "category": "skills",
+        "ndcg@10": 0.3634,
+        "p@5": 0.6,
+        "recall@20": 0.2
+      },
+      {
+        "query_id": "final_skills_10",
+        "category": "skills",
+        "ndcg@10": 0.285,
+        "p@5": 0.2,
+        "recall@20": 0.32
+      },
+      {
+        "query_id": "final_seniority_01",
+        "category": "seniority",
+        "ndcg@10": 0.4049,
+        "p@5": 0.4,
+        "recall@20": 0.6667
+      },
+      {
+        "query_id": "final_seniority_02",
+        "category": "seniority",
+        "ndcg@10": 0.1203,
+        "p@5": 0.2,
+        "recall@20": 0.5
+      },
+      {
+        "query_id": "final_seniority_03",
+        "category": "seniority",
+        "ndcg@10": 0.89,
+        "p@5": 0.8,
+        "recall@20": 0.72
+      },
+      {
+        "query_id": "final_seniority_04",
+        "category": "seniority",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
+        "query_id": "final_seniority_05",
+        "category": "seniority",
+        "ndcg@10": 0.4382,
+        "p@5": 0.4,
+        "recall@20": 0.3
+      },
+      {
+        "query_id": "final_seniority_06",
+        "category": "seniority",
+        "ndcg@10": 0.4166,
+        "p@5": 0.2,
+        "recall@20": 0.48
+      },
+      {
+        "query_id": "final_seniority_07",
+        "category": "seniority",
+        "ndcg@10": 0.3726,
+        "p@5": 0.2,
+        "recall@20": 0.3333
+      },
+      {
+        "query_id": "final_seniority_08",
+        "category": "seniority",
+        "ndcg@10": 0.343,
+        "p@5": 0.2,
+        "recall@20": 0.2
+      },
+      {
+        "query_id": "final_seniority_09",
+        "category": "seniority",
+        "ndcg@10": 0.126,
+        "p@5": 0.4,
+        "recall@20": 0.16
+      },
+      {
+        "query_id": "final_seniority_10",
+        "category": "seniority",
+        "ndcg@10": 0.7872,
+        "p@5": 0.2,
+        "recall@20": 0.5
+      },
+      {
+        "query_id": "final_language_01",
+        "category": "language",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.1667
+      },
+      {
+        "query_id": "final_language_02",
+        "category": "language",
+        "ndcg@10": 0.3332,
+        "p@5": 0.4,
+        "recall@20": 0.28
+      },
+      {
+        "query_id": "final_language_03",
+        "category": "language",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0833
+      },
+      {
+        "query_id": "final_language_04",
+        "category": "language",
+        "ndcg@10": 0.0785,
+        "p@5": 0.0,
+        "recall@20": 0.12
+      },
+      {
+        "query_id": "final_language_05",
+        "category": "language",
+        "ndcg@10": 0.0882,
+        "p@5": 0.2,
+        "recall@20": 0.4167
+      },
+      {
+        "query_id": "final_language_06",
+        "category": "language",
+        "ndcg@10": 0.245,
+        "p@5": 0.4,
+        "recall@20": 0.24
+      },
+      {
+        "query_id": "final_language_07",
+        "category": "language",
+        "ndcg@10": 0.4784,
+        "p@5": 0.4,
+        "recall@20": 0.6667
+      },
+      {
+        "query_id": "final_language_08",
+        "category": "language",
+        "ndcg@10": 0.214,
+        "p@5": 0.2,
+        "recall@20": 0.4
+      },
+      {
+        "query_id": "final_language_09",
+        "category": "language",
+        "ndcg@10": 0.1225,
+        "p@5": 0.2,
+        "recall@20": 0.4
+      },
+      {
+        "query_id": "final_language_10",
+        "category": "language",
+        "ndcg@10": 0.0951,
+        "p@5": 0.0,
+        "recall@20": 0.12
+      },
+      {
+        "query_id": "final_location_01",
+        "category": "location",
+        "ndcg@10": 0.361,
+        "p@5": 0.4,
+        "recall@20": 0.2
+      },
+      {
+        "query_id": "final_location_02",
+        "category": "location",
+        "ndcg@10": 0.2612,
+        "p@5": 0.4,
+        "recall@20": 0.24
+      },
+      {
+        "query_id": "final_location_03",
+        "category": "location",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
+        "query_id": "final_location_04",
+        "category": "location",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
+        "query_id": "final_location_05",
+        "category": "location",
+        "ndcg@10": 0.0694,
+        "p@5": 0.0,
+        "recall@20": 0.2381
+      },
+      {
+        "query_id": "final_location_06",
+        "category": "location",
+        "ndcg@10": 0.2154,
+        "p@5": 0.0,
+        "recall@20": 0.24
+      },
+      {
+        "query_id": "final_location_07",
+        "category": "location",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
+        "query_id": "final_location_08",
+        "category": "location",
+        "ndcg@10": 0.1377,
+        "p@5": 0.2,
+        "recall@20": 0.12
+      },
+      {
+        "query_id": "final_location_09",
+        "category": "location",
+        "ndcg@10": 0.0663,
+        "p@5": 0.0,
+        "recall@20": 0.12
+      },
+      {
+        "query_id": "final_location_10",
+        "category": "location",
+        "ndcg@10": 0.2533,
+        "p@5": 0.4,
+        "recall@20": 0.12
+      },
+      {
+        "query_id": "final_visa_01",
+        "category": "visa",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
+        "query_id": "final_visa_02",
+        "category": "visa",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
+        "query_id": "final_visa_03",
+        "category": "visa",
+        "ndcg@10": 0.6735,
+        "p@5": 0.2,
+        "recall@20": 0.3333
+      },
+      {
+        "query_id": "final_visa_04",
+        "category": "visa",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
+        "query_id": "final_visa_05",
+        "category": "visa",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
+        "query_id": "final_visa_06",
+        "category": "visa",
+        "ndcg@10": 0.1815,
+        "p@5": 0.2,
+        "recall@20": 0.6667
+      },
+      {
+        "query_id": "final_visa_07",
+        "category": "visa",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
+        "query_id": "final_visa_08",
+        "category": "visa",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
+        "query_id": "final_visa_09",
+        "category": "visa",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
+        "query_id": "final_visa_10",
+        "category": "visa",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      }
+    ]
+  },
+  "cost_summary": {
+    "total_cost_usd": 0.0,
+    "total_calls": 170,
+    "avg_latency_ms": 0.17,
+    "by_provider": {
+      "local": {
+        "calls": 170,
+        "cost_usd": 0.0,
+        "latency_ms": 29.364400017584558,
+        "failures": 0
+      }
+    },
+    "by_task": {
+      "embed": {
+        "calls": 170,
+        "cost_usd": 0.0,
+        "latency_ms": 29.364400017584558,
+        "failures": 0
+      }
+    }
+  }
+}

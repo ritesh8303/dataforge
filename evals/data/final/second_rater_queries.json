@@ -1,0 +1,92 @@
+[
+  {
+    "query_id": "final_skills_01",
+    "category": "skills",
+    "constraint": null,
+    "dream_role": "Data Analyst Python SQL",
+    "resume_excerpt": "Early career. Python, SQL, dashboards.",
+    "location": "EU",
+    "n_jobs_to_grade": 12
+  },
+  {
+    "query_id": "final_skills_02",
+    "category": "skills",
+    "constraint": null,
+    "dream_role": "Data Engineer Python AWS SQL",
+    "resume_excerpt": "Data engineering interest. Python, SQL, cloud basics.",
+    "location": "EU",
+    "n_jobs_to_grade": 12
+  },
+  {
+    "query_id": "final_seniority_01",
+    "category": "seniority",
+    "constraint": "working student",
+    "dream_role": "Werkstudent Data Analytics",
+    "resume_excerpt": "Needs Werkstudent / working-student role.",
+    "location": "Berlin",
+    "n_jobs_to_grade": 12
+  },
+  {
+    "query_id": "final_seniority_02",
+    "category": "seniority",
+    "constraint": "intern",
+    "dream_role": "Internship Data Engineering",
+    "resume_excerpt": "Needs internship / Praktikum.",
+    "location": "Germany",
+    "n_jobs_to_grade": 12
+  },
+  {
+    "query_id": "final_language_01",
+    "category": "language",
+    "constraint": "English",
+    "dream_role": "Data role English working language",
+    "resume_excerpt": "Needs English as working language.",
+    "location": "EU",
+    "n_jobs_to_grade": 12
+  },
+  {
+    "query_id": "final_language_02",
+    "category": "language",
+    "constraint": "German",
+    "dream_role": "Data role German required",
+    "resume_excerpt": "Needs German (Deutsch) in the job.",
+    "location": "Germany",
+    "n_jobs_to_grade": 12
+  },
+  {
+    "query_id": "final_location_01",
+    "category": "location",
+    "constraint": "Berlin",
+    "dream_role": "Data Analyst Berlin",
+    "resume_excerpt": "Must be Berlin.",
+    "location": "Berlin",
+    "n_jobs_to_grade": 12
+  },
+  {
+    "query_id": "final_location_02",
+    "category": "location",
+    "constraint": "remote",
+    "dream_role": "Data Engineer Remote",
+    "resume_excerpt": "Remote role.",
+    "location": "Remote",
+    "n_jobs_to_grade": 12
+  },
+  {
+    "query_id": "final_visa_01",
+    "category": "visa",
+    "constraint": "visa sponsorship",
+    "dream_role": "Data analyst visa sponsorship",
+    "resume_excerpt": "Needs visa sponsorship.",
+    "location": "Germany",
+    "n_jobs_to_grade": 12
+  },
+  {
+    "query_id": "final_visa_02",
+    "category": "visa",
+    "constraint": "Blue Card",
+    "dream_role": "Engineer Blue Card path",
+    "resume_excerpt": "Needs Blue Card / sponsorship path.",
+    "location": "Germany",
+    "n_jobs_to_grade": 12
+  }
+]

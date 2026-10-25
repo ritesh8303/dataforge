@@ -1,0 +1,40 @@
+\chapter{Research Questions}
+% Weight ~1%.
+
+This chapter states the research questions and hypotheses that guide the study.
+The questions follow Proposal Revised 2.0.
+They focus on a typed comparison of matching methods on DataForge.
+They do not ask whether the lakehouse should be rebuilt, and they do not treat cost or provider choice as separate research questions.
+
+\section{Research questions}
+\textbf{RQ1.} For which query types do semantic embeddings rank relevant jobs higher than the keyword wizard and TF-IDF, and for which types do they not?
+
+\textbf{RQ2.} When semantic embeddings lose, is that because they miss an explicit constraint such as seniority, language, location, or visa eligibility?
+
+\textbf{RQ3.} How often are the language-model fields for those constraints correct on a sample, and can a wrong field change the short list?
+
+RQ1 is the main comparison.
+RQ2 explains losses that look like missed hard rules.
+RQ3 links enrichment field errors to the recommendation list, but it stays small on purpose.
+
+\section{Hypotheses}
+\begin{itemize}
+\item \textbf{H1.} On skill queries, semantic embeddings score higher than the keyword wizard and higher than TF-IDF on nDCG@10.
+\item \textbf{H2.} On seniority, language, location, and visa queries, the wizard or TF-IDF scores higher, or the semantic gain disappears.
+\item \textbf{H3.} On a small set of constraint queries, keeping only jobs that match a correct field, and then ranking by semantic similarity, can raise the quality of the short list.
+\item \textbf{H4.} A valid JSON field is not the same as a correct field. Human checks on a sample will show errors that a format check misses.
+\end{itemize}
+
+H1 can fail.
+A clear ``no'' on a query type is still a useful result if the test plan is fixed first \citep{jarvelin2002ndcg}.
+The final claim uses the new query set and the significance test in the methodology chapter.
+Category scores with small counts are descriptive.
+The main significance claim is overall.
+
+\section{What is not a research question}
+Integration work, provider comparison, and euros per 1{,}000 jobs are recorded in the method and in the appendix of results.
+They support the study.
+They are not research questions.
+Ranking candidates for employers is also out of scope.
+The tool advises the seeker.
+It does not score people for a hiring decision \citep{veale2021aiact}.

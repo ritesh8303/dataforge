@@ -1,0 +1,51 @@
+query_id,category,constraint,n_positive,n_unclear_listed,author_ok,notes
+final_skills_01,skills,,25,0,yes,author_confirmed_rules_v3_live
+final_skills_02,skills,,25,0,yes,author_confirmed_rules_v3_live
+final_skills_03,skills,,25,0,yes,author_confirmed_rules_v3_live
+final_skills_04,skills,,25,0,yes,author_confirmed_rules_v3_live
+final_skills_05,skills,,25,0,yes,author_confirmed_rules_v3_live
+final_skills_06,skills,,25,0,yes,author_confirmed_rules_v3_live
+final_skills_07,skills,,25,0,yes,author_confirmed_rules_v3_live
+final_skills_08,skills,,25,0,yes,author_confirmed_rules_v3_live
+final_skills_09,skills,,25,0,yes,author_confirmed_rules_v3_live
+final_skills_10,skills,,25,0,yes,author_confirmed_rules_v3_live
+final_seniority_01,seniority,working student,3,0,yes,author_confirmed_rules_v3_live
+final_seniority_02,seniority,intern,10,0,yes,author_confirmed_rules_v3_live
+final_seniority_03,seniority,junior,25,0,yes,author_confirmed_rules_v3_live
+final_seniority_04,seniority,working student,3,0,yes,author_confirmed_rules_v3_live
+final_seniority_05,seniority,intern,10,0,yes,author_confirmed_rules_v3_live
+final_seniority_06,seniority,junior,25,0,yes,author_confirmed_rules_v3_live
+final_seniority_07,seniority,working student,3,0,yes,author_confirmed_rules_v3_live
+final_seniority_08,seniority,intern,10,0,yes,author_confirmed_rules_v3_live
+final_seniority_09,seniority,junior,25,0,yes,author_confirmed_rules_v3_live
+final_seniority_10,seniority,working student,2,0,yes,author_confirmed_rules_v3_live
+final_language_01,language,English,12,40,yes,author_confirmed_rules_v3_live
+final_language_02,language,German,25,40,yes,author_confirmed_rules_v3_live
+final_language_03,language,English,12,40,yes,author_confirmed_rules_v3_live
+final_language_04,language,German,25,40,yes,author_confirmed_rules_v3_live
+final_language_05,language,English,12,40,yes,author_confirmed_rules_v3_live
+final_language_06,language,German,25,40,yes,author_confirmed_rules_v3_live
+final_language_07,language,English,12,40,yes,author_confirmed_rules_v3_live
+final_language_08,language,German,5,1,yes,author_confirmed_rules_v3_live
+final_language_09,language,English,10,4,yes,author_confirmed_rules_v3_live
+final_language_10,language,German,25,40,yes,author_confirmed_rules_v3_live
+final_location_01,location,Berlin,25,0,yes,author_confirmed_rules_v3_live
+final_location_02,location,remote,25,0,yes,author_confirmed_rules_v3_live
+final_location_03,location,Munich,5,0,yes,author_confirmed_rules_v3_live
+final_location_04,location,Hamburg,2,0,yes,author_confirmed_rules_v3_live
+final_location_05,location,London,21,0,yes,author_confirmed_rules_v3_live
+final_location_06,location,Berlin,25,0,yes,author_confirmed_rules_v3_live
+final_location_07,location,Frankfurt,1,0,yes,author_confirmed_rules_v3_live
+final_location_08,location,Berlin,25,0,yes,author_confirmed_rules_v3_live
+final_location_09,location,remote Germany,25,0,yes,author_confirmed_rules_v3_live
+final_location_10,location,Berlin,25,0,yes,author_confirmed_rules_v3_live
+final_visa_01,visa,visa sponsorship,3,40,yes,author_confirmed_rules_v3_live
+final_visa_02,visa,Blue Card,3,40,yes,author_confirmed_rules_v3_live
+final_visa_03,visa,visa intern,3,8,yes,author_confirmed_rules_v3_live
+final_visa_04,visa,sponsorship,3,40,yes,author_confirmed_rules_v3_live
+final_visa_05,visa,work permit,2,33,yes,author_confirmed_rules_v3_live
+final_visa_06,visa,visa support,3,40,yes,author_confirmed_rules_v3_live
+final_visa_07,visa,sponsorship,3,40,yes,author_confirmed_rules_v3_live
+final_visa_08,visa,visa working student,3,5,yes,author_confirmed_rules_v3_live
+final_visa_09,visa,relocation visa,3,40,yes,author_confirmed_rules_v3_live
+final_visa_10,visa,sponsorship required,3,40,yes,author_confirmed_rules_v3_live

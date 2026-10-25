@@ -1,0 +1,59 @@
+{
+  "frozen_at": "2026-10-24T16:32:48.731533+00:00",
+  "source": "live_jobs_api_rebuild",
+  "live_total_unique": 11445,
+  "dataish_pool": 2519,
+  "n_jobs_snapshot": 120,
+  "sample_seed": 20261024,
+  "top_locations": [
+    [
+      "Berlin, Germany",
+      11
+    ],
+    [
+      "Berlin",
+      7
+    ],
+    [
+      "Berlin, Berlin, Germany",
+      7
+    ],
+    [
+      "London, United Kingdom",
+      6
+    ],
+    [
+      "London",
+      4
+    ],
+    [
+      "Remote UK",
+      4
+    ],
+    [
+      "Worldwide Remote",
+      3
+    ],
+    [
+      "Hybrid - London",
+      2
+    ],
+    [
+      "Munich, Germany",
+      2
+    ],
+    [
+      "Berlin; Cologne; Hamburg",
+      2
+    ],
+    [
+      "CH (CH031)",
+      2
+    ],
+    [
+      "Hybrid - London, Berlin",
+      2
+    ]
+  ],
+  "note": "NEW live stratified data/AI snapshot \u2014 not pilot fixtures"
+}
