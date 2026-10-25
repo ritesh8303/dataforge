@@ -17,16 +17,27 @@ Queries span internship/Werkstudent/graduate/junior/mid/senior, visa sponsorship
 
 ## Full metric table (macro averages)
 
+**Live OpenAI packaging (2026-10-06)** — `evals/results/matching_eval_packaging.json`:
+
 | Method | nDCG@10 | P@5 | Recall@20 | MRR |
 |--------|--------:|----:|----------:|----:|
-| **bm25** | 0.1351 | 0.1437 | 0.1926 | 0.1906 |
-| **dense** | **0.2174** | **0.2175** | **0.2856** | **0.2706** |
-| **hybrid** | 0.1668 | 0.1670 | 0.2225 | 0.2327 |
-| **heuristic** | 0.1462 | 0.1728 | 0.2071 | 0.1952 |
+| bm25 | 0.1351 | 0.1437 | 0.1926 | 0.1906 |
+| **dense (OpenAI)** | **0.1531** | 0.1476 | 0.2298 | 0.1922 |
+| hybrid (OpenAI) | 0.1412 | 0.1456 | 0.2104 | 0.1939 |
+| heuristic | 0.1462 | 0.1728 | 0.2071 | 0.1952 |
 
-Dense leads on all four metrics. Hybrid sits between dense and lexical baselines (product default combines BM25 + dense + citations). Heuristic word-overlap beats BM25 on P@5 and MRR but not nDCG@10 or recall@20.
+Dense tips the mean vs the wizard (+0.0069) but the paired bootstrap CI crosses zero (`rq3_stats_packaging.json`). An older unreproducible packaging figure of **0.2174** is retired.
 
-Compared to the prior 42-query run: dense nDCG@10 **0.2203 → 0.2174** (stable); heuristic **0.1585 → 0.1462** (harder negatives from broader query mix).
+**CI local tf-idf pin** — `evals/results/matching_eval.json` (primary scientific table):
+
+| Method | nDCG@10 | P@5 | Recall@20 | MRR |
+|--------|--------:|----:|----------:|----:|
+| bm25 | 0.1351 | 0.1437 | 0.1926 | 0.1906 |
+| dense | 0.1258 | 0.1204 | 0.1869 | 0.1835 |
+| hybrid | 0.1268 | 0.1262 | 0.1885 | 0.1837 |
+| heuristic | **0.1462** | 0.1728 | 0.2071 | 0.1952 |
+
+Compared to the prior 42-query pilot, expanding to 103 queries kept absolute scores in a modest band; embedder choice moves dense more than query count alone.
 
 ## Qualitative patterns
 
@@ -62,5 +73,5 @@ Heuristic beats dense (+0.05) on **8 / 103** queries; BM25 beats dense on **8 / 
 ## Related artefacts
 
 - Bar chart: `docs/thesis/latex/figures/rq3_comparison.svg`
-- PNG (optional): `docs/thesis/latex/figures/rq3_bars.png` via `scripts/render_thesis_figures.py`
-- Enrichment rules (same fixture pass): field/seniority macro-F1 = 1.0, visa macro-F1 = 0.77
+- PNG: `docs/thesis/latex/figures/rq3_bars.png` via `py -3 scripts/render_thesis_figures.py --source packaging`
+- Enrichment rules (same fixture pass): field/seniority macro-F1 = 1.0 (consistency check), visa macro-F1 = 0.77

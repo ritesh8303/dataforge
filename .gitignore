@@ -57,6 +57,9 @@ response.json
 response2.json
 tmp_*
 
+# Full live Jobs API dump for thesis freeze (large; snapshot JSON is enough in git)
+evals/data/final/live_all_jobs_raw.json
+
 # Terraform plan artifacts (binary, machine-specific — never commit)
 *.tfplan
 tfplan

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -57,6 +58,19 @@ def _metrics(relevant, ranked: list[str]) -> dict[str, float]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--live-embeddings",
+        action="store_true",
+        help="Use live ModelRouter embeddings (OpenAI/Bedrock) instead of CI local pin",
+    )
+    parser.add_argument(
+        "--out",
+        default="",
+        help="Optional output JSON path (default: matching_eval.json or matching_eval_packaging.json)",
+    )
+    args = parser.parse_args()
+
     labels = json.loads((ROOT / "evals" / "data" / "label_queries.json").read_text(encoding="utf-8"))
     jobs = load_sample_jobs()
     if len(labels) < MIN_QUERIES or len(jobs) < MIN_JOBS:
@@ -65,11 +79,15 @@ def main() -> int:
             f"(need ≥{MIN_QUERIES}/{MIN_JOBS})"
         )
 
-    # Pin local embeddings so CI nDCG is offline-deterministic (production may use OpenAI).
     router = ModelRouter()
-    _offline = type("Offline", (), {"name": "offline", "available": lambda self: False})()
-    for name in ("openai", "anthropic", "bedrock", "azure"):
-        router._providers[name] = _offline
+    embedder = "live-router"
+    if not args.live_embeddings:
+        # Pin local embeddings so CI nDCG is offline-deterministic (production may use OpenAI).
+        _offline = type("Offline", (), {"name": "offline", "available": lambda self: False})()
+        for name in ("openai", "anthropic", "bedrock", "azure", "mistral"):
+            router._providers[name] = _offline
+        embedder = "local-tfidf (CI pin)"
+
     index = build_embedding_index(jobs, router)
     vectors = {e["job_id"]: e["vector"] for e in index}
 
@@ -89,7 +107,6 @@ def main() -> int:
                 top_k=20,
             )
         ]
-        # dense-only via hybrid path with empty bm25 disabled: use hybrid lists' dense scores
         from retrieval import rank_dense
 
         dense_ranked = [
@@ -119,6 +136,8 @@ def main() -> int:
     summary = {
         "n_queries": len(labels),
         "n_jobs": len(jobs),
+        "embedder": embedder,
+        "live_embeddings": bool(args.live_embeddings),
         "averages": {
             name: {
                 "ndcg@10": round(avg("ndcg@10", rows), 4),
@@ -132,7 +151,6 @@ def main() -> int:
         "cost_summary": router.cost_logger.summary(),
     }
 
-    # Saturation guard: if every method hits ~1.0 nDCG the label set is still a toy.
     ndcgs = [summary["averages"][m]["ndcg@10"] for m in methods]
     if all(v >= NDCG_SATURATION_EPS for v in ndcgs):
         raise SystemExit(
@@ -142,15 +160,22 @@ def main() -> int:
 
     out_dir = ROOT / "evals" / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / "matching_eval.json"
+    if args.out:
+        out_path = Path(args.out)
+        if not out_path.is_absolute():
+            out_path = ROOT / out_path
+    else:
+        out_name = "matching_eval_packaging.json" if args.live_embeddings else "matching_eval.json"
+        out_path = out_dir / out_name
     out_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    report = ROOT / "evals" / "results" / "eval_report.md"
+    report = out_dir / ("eval_report_packaging.md" if args.live_embeddings else "eval_report.md")
     lines = [
-        "# Matching eval report",
+        "# Matching eval report" + (" (live embeddings / packaging)" if args.live_embeddings else ""),
         "",
         f"- Queries: {summary['n_queries']}",
         f"- Jobs: {summary['n_jobs']}",
+        f"- Embedder: {embedder}",
         "",
         "| Method | nDCG@10 | P@5 | Recall@20 | MRR |",
         "|---|---:|---:|---:|---:|",
@@ -161,7 +186,7 @@ def main() -> int:
             f"{av['recall@20']:.4f} | {av['mrr']:.4f} |"
         )
     report.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(json.dumps(summary["averages"], indent=2))
+    print(json.dumps({"embedder": embedder, "averages": summary["averages"]}, indent=2))
     print(f"Wrote {out_path}")
     print(f"Wrote {report}")
     return 0

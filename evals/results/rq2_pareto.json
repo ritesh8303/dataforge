@@ -1,33 +1,31 @@
 {
-  "n_jobs": 40,
+  "n_jobs": 5,
   "live_providers": true,
-  "pinned_provider": "openai",
+  "pinned_provider": "bedrock",
   "strict_pin": true,
   "bedrock_region": "eu-central-1",
-  "completion_model": "gpt-4o-mini",
+  "completion_model": "eu.amazon.nova-micro-v1:0",
   "rules": {
-    "n": 40,
-    "n_ok": 40,
-    "avg_latency_ms": 0.18,
-    "p50_latency_ms": 0.17,
-    "p95_latency_ms": 0.28,
+    "n": 5,
+    "n_ok": 5,
+    "avg_latency_ms": 0.14,
+    "p50_latency_ms": 0.14,
+    "p95_latency_ms": 0.14,
     "total_cost_usd": 0.0,
     "avg_cost_usd": 0.0,
     "providers": {
-      "rules": 40
+      "rules": 5
     }
   },
   "llm": {
-    "n": 40,
-    "n_ok": 40,
-    "avg_latency_ms": 1125.38,
-    "p50_latency_ms": 1043.66,
-    "p95_latency_ms": 1643.81,
-    "total_cost_usd": 0.001107,
-    "avg_cost_usd": 2.8e-05,
-    "providers": {
-      "openai": 40
-    }
+    "n": 5,
+    "n_ok": 0,
+    "avg_latency_ms": 0,
+    "p50_latency_ms": 0,
+    "p95_latency_ms": 0,
+    "total_cost_usd": 0.0,
+    "avg_cost_usd": 0.0,
+    "providers": {}
   },
   "note": "Rules = \u20ac0 baseline. Live point uses pinned provider only (default bedrock). Strict pin rejects silent local fallback. Costs from CostLogger / MODEL_PRICING.",
   "rows_sample": [
@@ -35,90 +33,85 @@
       "job_id": "sem_eval_000_ai_ml_da",
       "rules": {
         "provider": "rules",
-        "latency_ms": 0.36,
+        "latency_ms": 0.19,
         "cost_usd": 0.0,
         "field": "ai_ml_data_science",
         "ok": true
       },
       "llm": {
-        "provider": "openai",
-        "model_id": "gpt-4o-mini",
-        "latency_ms": 1624.88,
-        "cost_usd": 2.8e-05,
-        "ok": true,
-        "text_preview": "{\n  \"ai_field\": \"Machine Learning\",\n  \"ai_seniority\": \"Internship\"\n}"
+        "provider": "bedrock",
+        "latency_ms": 7972.22,
+        "cost_usd": 0.0,
+        "ok": false,
+        "error": "An error occurred (ThrottlingException) when calling the InvokeModel operation (reached max retries: 4): Too many tokens per day, please wait before trying again."
       }
     },
     {
       "job_id": "sem_eval_001_ai_ml_da",
       "rules": {
         "provider": "rules",
-        "latency_ms": 0.17,
+        "latency_ms": 0.14,
         "cost_usd": 0.0,
         "field": "ai_ml_data_science",
         "ok": true
       },
       "llm": {
-        "provider": "openai",
-        "model_id": "gpt-4o-mini",
-        "latency_ms": 1144.09,
-        "cost_usd": 2.8e-05,
-        "ok": true,
-        "text_preview": "{\n  \"ai_field\": \"Machine Learning\",\n  \"ai_seniority\": \"Internship\"\n}"
+        "provider": "bedrock",
+        "latency_ms": 6190.56,
+        "cost_usd": 0.0,
+        "ok": false,
+        "error": "An error occurred (ThrottlingException) when calling the InvokeModel operation (reached max retries: 4): Too many tokens per day, please wait before trying again."
       }
     },
     {
       "job_id": "sem_eval_002_ai_ml_da",
       "rules": {
         "provider": "rules",
-        "latency_ms": 0.14,
+        "latency_ms": 0.1,
         "cost_usd": 0.0,
         "field": "ai_ml_data_science",
         "ok": true
       },
       "llm": {
-        "provider": "openai",
-        "model_id": "gpt-4o-mini",
-        "latency_ms": 1643.81,
-        "cost_usd": 2.8e-05,
-        "ok": true,
-        "text_preview": "{\n  \"ai_field\": \"Machine Learning\",\n  \"ai_seniority\": \"Internship\"\n}"
+        "provider": "bedrock",
+        "latency_ms": 9190.81,
+        "cost_usd": 0.0,
+        "ok": false,
+        "error": "An error occurred (ThrottlingException) when calling the InvokeModel operation (reached max retries: 4): Too many tokens per day, please wait before trying again."
       }
     },
     {
       "job_id": "sem_eval_003_ai_ml_da",
       "rules": {
         "provider": "rules",
-        "latency_ms": 0.15,
-        "cost_usd": 0.0,
-        "field": "ai_ml_data_science",
-        "ok": true
-      },
-      "llm": {
-        "provider": "openai",
-        "model_id": "gpt-4o-mini",
-        "latency_ms": 1508.5,
-        "cost_usd": 2.8e-05,
-        "ok": true,
-        "text_preview": "{\n  \"ai_field\": \"Machine Learning\",\n  \"ai_seniority\": \"Entry Level\"\n}"
-      }
-    },
-    {
-      "job_id": "sem_eval_004_ai_ml_da",
-      "rules": {
-        "provider": "rules",
         "latency_ms": 0.14,
         "cost_usd": 0.0,
         "field": "ai_ml_data_science",
         "ok": true
       },
       "llm": {
-        "provider": "openai",
-        "model_id": "gpt-4o-mini",
-        "latency_ms": 949.55,
-        "cost_usd": 2.9e-05,
-        "ok": true,
-        "text_preview": "{\n  \"ai_field\": \"Machine Learning\",\n  \"ai_seniority\": \"Entry Level\"\n}"
+        "provider": "bedrock",
+        "latency_ms": 8007.64,
+        "cost_usd": 0.0,
+        "ok": false,
+        "error": "An error occurred (ThrottlingException) when calling the InvokeModel operation (reached max retries: 4): Too many tokens per day, please wait before trying again."
+      }
+    },
+    {
+      "job_id": "sem_eval_004_ai_ml_da",
+      "rules": {
+        "provider": "rules",
+        "latency_ms": 0.11,
+        "cost_usd": 0.0,
+        "field": "ai_ml_data_science",
+        "ok": true
+      },
+      "llm": {
+        "provider": "bedrock",
+        "latency_ms": 13181.84,
+        "cost_usd": 0.0,
+        "ok": false,
+        "error": "An error occurred (ThrottlingException) when calling the InvokeModel operation (reached max retries: 4): Too many tokens per day, please wait before trying again."
       }
     }
   ]

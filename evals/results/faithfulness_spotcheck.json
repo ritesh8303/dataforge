@@ -1,5 +1,5 @@
 {
-  "n_citations": 20,
+  "n_citations": 40,
   "structural_faithfulness_rate": 1.0,
   "llm_faithfulness_rate": null,
   "method": "hybrid_offline_fixture",
@@ -143,6 +143,146 @@
       "title": "Senior Data Engineer (m/w/d)",
       "reason": "Skill/tag overlap with the posting.",
       "evidence": "data_engineering,senior",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_036_data_eng",
+      "title": "Internship Data Engineer (m/w/d)",
+      "reason": "Title aligns with target role 'Data Engineer'.",
+      "evidence": "Internship Data Engineer (m/w/d)",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_036_data_eng",
+      "title": "Internship Data Engineer (m/w/d)",
+      "reason": "Skill/tag overlap with the posting.",
+      "evidence": "data_engineering,internship",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_044_data_eng",
+      "title": "Graduate Data Engineer (m/w/d)",
+      "reason": "Title aligns with target role 'Data Engineer'.",
+      "evidence": "Graduate Data Engineer (m/w/d)",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_044_data_eng",
+      "title": "Graduate Data Engineer (m/w/d)",
+      "reason": "Skill/tag overlap with the posting.",
+      "evidence": "data_engineering,trainee_graduate",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_075_data_ana",
+      "title": "Werkstudent Data Analyst (m/w/d)",
+      "reason": "Title aligns with target role 'Data Engineer'.",
+      "evidence": "Werkstudent Data Analyst (m/w/d)",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_075_data_ana",
+      "title": "Werkstudent Data Analyst (m/w/d)",
+      "reason": "Skill/tag overlap with the posting.",
+      "evidence": "data_analytics,working_student",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_064_data_eng",
+      "title": "Junior Analytics Engineer (m/w/d)",
+      "reason": "Title aligns with target role 'Data Engineer'.",
+      "evidence": "Junior Analytics Engineer (m/w/d)",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_064_data_eng",
+      "title": "Junior Analytics Engineer (m/w/d)",
+      "reason": "Skill/tag overlap with the posting.",
+      "evidence": "data_engineering,junior",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_049_data_eng",
+      "title": "Mid-level Data Engineer (m/w/d)",
+      "reason": "Title aligns with target role 'Data Engineer'.",
+      "evidence": "Mid-level Data Engineer (m/w/d)",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_049_data_eng",
+      "title": "Mid-level Data Engineer (m/w/d)",
+      "reason": "Skill/tag overlap with the posting.",
+      "evidence": "data_engineering,mid",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_057_data_eng",
+      "title": "Werkstudent Analytics Engineer (m/w/d)",
+      "reason": "Title aligns with target role 'Data Engineer'.",
+      "evidence": "Werkstudent Analytics Engineer (m/w/d)",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_057_data_eng",
+      "title": "Werkstudent Analytics Engineer (m/w/d)",
+      "reason": "Skill/tag overlap with the posting.",
+      "evidence": "data_engineering,working_student",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_081_data_ana",
+      "title": "Junior Data Analyst (m/w/d)",
+      "reason": "Title aligns with target role 'Data Engineer'.",
+      "evidence": "Junior Data Analyst (m/w/d)",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_081_data_ana",
+      "title": "Junior Data Analyst (m/w/d)",
+      "reason": "Skill/tag overlap with the posting.",
+      "evidence": "data_analytics,junior",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_059_data_eng",
+      "title": "Werkstudent Analytics Engineer (m/w/d)",
+      "reason": "Title aligns with target role 'Data Engineer'.",
+      "evidence": "Werkstudent Analytics Engineer (m/w/d)",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_059_data_eng",
+      "title": "Werkstudent Analytics Engineer (m/w/d)",
+      "reason": "Skill/tag overlap with the posting.",
+      "evidence": "data_engineering,working_student",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_043_data_eng",
+      "title": "Graduate Data Engineer (m/w/d)",
+      "reason": "Title aligns with target role 'Data Engineer'.",
+      "evidence": "Graduate Data Engineer (m/w/d)",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_043_data_eng",
+      "title": "Graduate Data Engineer (m/w/d)",
+      "reason": "Skill/tag overlap with the posting.",
+      "evidence": "data_engineering,trainee_graduate",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_063_data_eng",
+      "title": "Junior Analytics Engineer (m/w/d)",
+      "reason": "Title aligns with target role 'Data Engineer'.",
+      "evidence": "Junior Analytics Engineer (m/w/d)",
+      "structural_ok": true
+    },
+    {
+      "job_id": "sem_eval_063_data_eng",
+      "title": "Junior Analytics Engineer (m/w/d)",
+      "reason": "Skill/tag overlap with the posting.",
+      "evidence": "data_engineering,junior",
       "structural_ok": true
     }
   ]

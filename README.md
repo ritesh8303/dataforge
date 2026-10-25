@@ -3,13 +3,13 @@
 Live European **early-career data & AI job lakehouse** on AWS Free Tier → Gold analytics → APIs → GitHub Pages, plus a **frugal GenAI Match** layer (hybrid BM25+dense, FastAPI Function URL).
 
 **Live:** [Dashboard](https://ritesh8303.github.io/dataforge/) · [Job board](https://ritesh8303.github.io/dataforge/jobs.html) · [Match agent](https://ritesh8303.github.io/dataforge/agent.html)  
-**Thesis:** UE Applied Sciences M.Sc. Data Science — [`docs/thesis/`](docs/thesis/)
+**Thesis (Proposal 2.0):** [`docs/thesis/`](docs/thesis/) — when semantic matching helps vs keyword on DataForge (pilot closed; final eval separate).
 
 ### Impact (scanners)
 
 - **~2.3k** product jobs (EU × data/AI × early-career) from **5** public sources; full lakehouse ~15k active for research — medallion Bronze → Silver SCD2 → Gold on AWS Lambda/S3
-- **Match quality:** dense nDCG@10 **0.217** vs rule wizard **0.146** vs BM25 **0.135** (103 queries × 96 jobs; **synthetic** labels — Match is a suggested shortlist)
-- **Unit cost:** modelled OpenAI-first enrichment ≈ **€0.10 / 1k jobs**; live RQ2 `gpt-4o-mini` 40/40 ≈ **$0.0011**
+- **Pilot matching (closed, not final thesis table):** wizard nDCG@10 **0.1462** · TF-IDF **0.1258** · OpenAI embeddings **0.1531** (103×96; no clear significant win)
+- **Enrichment format sample:** `gpt-4o-mini` 40/40 valid ≈ **$0.0011**; field correctness = thesis RQ3
 - **Trust:** product-first KPIs, source/freshness badges, link-health probe, stale SLA (14d), seeker feedback
 
 ### Architecture (1 page)
