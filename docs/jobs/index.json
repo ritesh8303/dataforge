@@ -48,12 +48,6 @@
     "job_id": "sem_act-digital-france_ing-nieur-devops-cloud-gcp-h-f_fr-frj23"
   },
   {
-    "slug": "ai-digitalisatie-specialist-ist_be-be213",
-    "title": "AI & Digitalisatie Specialist",
-    "company": "Actief Interim Turnhout",
-    "job_id": "sem_actief-interim-turnhout_ai-digitalisatie-specialist_be-be213"
-  },
-  {
     "slug": "fachinformatiker-m-w-d-daten-und-prozessanalyse-alyse_berlin",
     "title": "Fachinformatiker (m/w/d) - Daten- und Prozessanalyse",
     "company": "Actief Personalmanagement GmbH Berlin",
@@ -64,12 +58,6 @@
     "title": "Controller (w/m/d) Schwerpunkt Business Intelligence, Regional Club",
     "company": "ADAC Nordrhein e.V.",
     "job_id": "sem_adac-nordrhein-e-v_controller-schwerpunkt-business-intelligence-regional-club_k-ln"
-  },
-  {
-    "slug": "project-portfolio-manager-assistant-istant_se110",
-    "title": "Project Portfolio Manager assistant",
-    "company": "Adecco Sweden Aktiebolag",
-    "job_id": "sem_adecco-sweden-aktiebolag_project-portfolio-manager-assistant_se110"
   },
   {
     "slug": "data-scientist--04-bez-lend",
@@ -96,10 +84,28 @@
     "job_id": "sem_advanced-engineering_forward-deployed-ai-engineer-multi-agent-systems-m-nchen-softwareentwickler-in_de-de212"
   },
   {
-    "slug": "embedded-software-engineer-gineer_se232",
-    "title": "Embedded Software Engineer",
-    "company": "Advantek West AB",
-    "job_id": "sem_advantek-west-ab_embedded-software-engineer_se232"
+    "slug": "machine-learning-engineer-models-in-production-m-w-d-machine-eer_de-de212",
+    "title": "Machine Learning Engineer \u2013 Models in Production (m/w/d) (Machine Learning Engineer)",
+    "company": "advanced engineering GmbH",
+    "job_id": "sem_advanced-engineering_machine-learning-engineer-models-in-production-machine-learning-engineer_de-de212"
+  },
+  {
+    "slug": "machine-learning-engineer-models-in-production-m-w-d-tion_m-nchen",
+    "title": "Machine Learning Engineer \u2013 Models in Production (m/w/d)",
+    "company": "advanced engineering GmbH",
+    "job_id": "sem_advanced-engineering_machine-learning-engineer-models-in-production_m-nchen"
+  },
+  {
+    "slug": "machine-learning-engineer-models-in-production-m-f-d-ction_munich",
+    "title": "Machine Learning Engineer \u2013 Models in Production (m/f/d)",
+    "company": "advanced engineering GmbH",
+    "job_id": "sem_advanced-engineering_machine-learning-engineer-models-in-production_munich"
+  },
+  {
+    "slug": "paris-stagiaire-assistant-quipes-conseil-h-f-rance-france",
+    "title": "Paris - Stagiaire assistant \u00e9quipes conseil (H/F)",
+    "company": "Advancy Partners",
+    "job_id": "sem_advancy-partners_paris-stagiaire-assistant-quipes-conseil-h-f_paris-le-de-france-france"
   },
   {
     "slug": "data-analyst-advanced-analytics-ai-m-f-d-ai_b-blingen",
@@ -142,12 +148,6 @@
     "title": "Data Scientist - Vision par Ordinateur / Traitement d'Images (H/F)",
     "company": "Agixis",
     "job_id": "sem_agixis_data-scientist-vision-par-ordinateur-traitement-d-images-h-f_fr-frk26"
-  },
-  {
-    "slug": "group-quality-coordinator-tor_be-be213",
-    "title": "Group Quality Coordinator.",
-    "company": "Ago Jobs en HR",
-    "job_id": "sem_ago-jobs-en-hr_group-quality-coordinator_be-be213"
   },
   {
     "slug": "data-engineer--brigittenau",
@@ -228,10 +228,10 @@
     "job_id": "sem_airbus-operations-werk-bremen_werkstudent-f-r-scientific-computing-machine-learning-d-m-w_bremen"
   },
   {
-    "slug": "ing-nieur-devops-aws-mission-freelance-h-f-h-f_fr-frk23",
-    "title": "Ing\u00e9nieur Devops AWS - Mission freelance (H/F)",
-    "company": "AK RECRUTEMENT",
-    "job_id": "sem_ak-recrutement_ing-nieur-devops-aws-mission-freelance-h-f_fr-frk23"
+    "slug": "architecte-devops-h-f-h-f_fr-frj23",
+    "title": "Architecte DevOps (H/F)",
+    "company": "AIS",
+    "job_id": "sem_ais_architecte-devops-h-f_fr-frj23"
   },
   {
     "slug": "data-analyst-m-w-d-qualit-t-hrobenhausen",
@@ -244,12 +244,6 @@
     "title": "Data Scientist AI & Machine Learning (m/w/d)",
     "company": "Akkodis Germany Tech Experts GmbH",
     "job_id": "sem_akkodis-germany-tech-experts_data-scientist-ai-machine-learning_oberkochen"
-  },
-  {
-    "slug": "datenanalyst-m-w-d-reporting-business-intelligence-ligence_kiel",
-    "title": "Datenanalyst (m/w/d) - Reporting & Business Intelligence",
-    "company": "Akkodis Germany Tech Experts GmbH",
-    "job_id": "sem_akkodis-germany-tech-experts_datenanalyst-reporting-business-intelligence_kiel"
   },
   {
     "slug": "ing-nieur-devops-r-seau-h-f-h-f_fr-fri33",
@@ -336,6 +330,12 @@
     "job_id": "sem_alfred-k-rcher-kg_bachelor-of-science-dhbw-data-science-und-k-nstliche-intelligenz-standort-winnenden-2027_winnenden-w-rttemberg"
   },
   {
+    "slug": "data-analyst-robotik-iot-m-w-d-datenbankentwickler-in--in_de-de116",
+    "title": "Data Analyst Robotik / IoT (m/w/d) (Datenbankentwickler/in)",
+    "company": "Alfred K\u00e4rcher",
+    "job_id": "sem_alfred-k-rcher_data-analyst-robotik-iot-datenbankentwickler-in_de-de116"
+  },
+  {
     "slug": "data-analyst-robotik-iot-m-w-d-_schwaikheim",
     "title": "Data Analyst Robotik / IoT (m/w/d)",
     "company": "Alfred K\u00e4rcher",
@@ -364,6 +364,24 @@
     "title": "Dualer Master mit der SIBE: Junior HR Manager Digitale HR-Plattformen & KI (m/w/d)",
     "company": "Allianz ONE - Business Solutions GmbH",
     "job_id": "sem_allianz-one-business-solutions_dualer-master-mit-der-sibe-junior-hr-manager-digitale-hr-plattformen-ki_unterf-hring"
+  },
+  {
+    "slug": "data-scientist-ntist_berlin",
+    "title": "Data Scientist",
+    "company": "Almedia",
+    "job_id": "sem_almedia_data-scientist_berlin"
+  },
+  {
+    "slug": "staff-data-scientist-ntist_berlin",
+    "title": "Staff Data Scientist",
+    "company": "Almedia",
+    "job_id": "sem_almedia_staff-data-scientist_berlin"
+  },
+  {
+    "slug": "software-engineer-m-w-d-backend-security-und-infrastruktur-1-emote_berlin",
+    "title": "Software Engineer (m/w/d) Backend, Security und Infrastruktur, 100 % remote",
+    "company": "ALPHA Software GmbH",
+    "job_id": "sem_alpha-software_software-engineer-backend-security-und-infrastruktur-100-remote_berlin"
   },
   {
     "slug": "data-analyst-all-gender--all-gender_",
@@ -396,16 +414,16 @@
     "job_id": "sem_alten-consulting-services-n-rnberg_data-scientist-people-analytics-all-gender_"
   },
   {
-    "slug": "ing-nieur-devops-h-f-h-f_fr-fre11",
-    "title": "Ing\u00e9nieur DevOps (H/F)",
-    "company": "AMILTONE",
-    "job_id": "sem_amiltone_ing-nieur-devops-h-f_fr-fre11"
-  },
-  {
     "slug": "werkstudent-in-im-bereich-data-engineering-m-w-d-ittelfranken",
     "title": "Werkstudent:in im Bereich Data Engineering - m/w/d",
     "company": "Ancud IT-Beratung GmbH",
     "job_id": "sem_ancud-it-beratung_werkstudent-in-im-bereich-data-engineering-m-w-d_n-rnberg-mittelfranken"
+  },
+  {
+    "slug": "vice-president-of-engineering-ering_berlin",
+    "title": "Vice President of Engineering",
+    "company": "Andercore",
+    "job_id": "sem_andercore_vice-president-of-engineering_berlin"
   },
   {
     "slug": "2027-early-career-electrical-engineer-blin-ireland",
@@ -480,28 +498,10 @@
     "job_id": "sem_anduril_technical-program-manager_dublin-dublin-ireland"
   },
   {
-    "slug": "ki-prozessberater-m-w-d--w-rttemberg",
-    "title": "KI-Prozessberater (m/w/d)",
-    "company": "ANG GmbH",
-    "job_id": "sem_ang_ki-prozessberater_aalen-w-rttemberg"
-  },
-  {
     "slug": "ki-prozessberater-m-w-d-schaffenburg",
     "title": "KI-Prozessberater (m/w/d)",
     "company": "ANG GmbH",
     "job_id": "sem_ang_ki-prozessberater_aschaffenburg"
-  },
-  {
-    "slug": "ki-prozessberater-m-w-d-sburg-bayern",
-    "title": "KI-Prozessberater (m/w/d)",
-    "company": "ANG GmbH",
-    "job_id": "sem_ang_ki-prozessberater_augsburg-bayern"
-  },
-  {
-    "slug": "ki-prozessberater-m-w-d-rater_berlin",
-    "title": "KI-Prozessberater (m/w/d)",
-    "company": "ANG GmbH",
-    "job_id": "sem_ang_ki-prozessberater_berlin"
   },
   {
     "slug": "ki-prozessberater-m-w-d-er_bielefeld",
@@ -526,18 +526,6 @@
     "title": "KI-Prozessberater (m/w/d)",
     "company": "ANG GmbH",
     "job_id": "sem_ang_ki-prozessberater_bremerhaven"
-  },
-  {
-    "slug": "ki-prozessberater-m-w-d-nitz-sachsen",
-    "title": "KI-Prozessberater (m/w/d)",
-    "company": "ANG GmbH",
-    "job_id": "sem_ang_ki-prozessberater_chemnitz-sachsen"
-  },
-  {
-    "slug": "ki-prozessberater-m-w-d-lberg-neckar",
-    "title": "KI-Prozessberater (m/w/d)",
-    "company": "ANG GmbH",
-    "job_id": "sem_ang_ki-prozessberater_heidelberg-neckar"
   },
   {
     "slug": "trainee-spezialist-data-scientist-m-w-d-in-dortmund-und_dortmund",
@@ -606,12 +594,6 @@
     "job_id": "sem_armon-arbeitnehmer-berlassungs-und-montage_business-intelligence-data-analyst_kirchberg-hunsr-ck"
   },
   {
-    "slug": "analista-de-seo-j-nior-dwide-remote",
-    "title": "Analista de SEO J\u00fanior",
-    "company": "ARN | Assessoria em Recursos Humanos & Neg\u00f3cios",
-    "job_id": "sem_arn-assessoria-em-recursos-humanos-neg-cios_analista-de-seo-j-nior_worldwide-remote"
-  },
-  {
     "slug": "corporate-account-executive-dach--dach_munich",
     "title": "Corporate Account Executive, DACH",
     "company": "Asana",
@@ -642,12 +624,6 @@
     "job_id": "sem_atlantic-vc_finance-manager-finance-data-automation-gn-atlantic-berlin_berlin-berlin-germany"
   },
   {
-    "slug": "genai-engineer-m-w-d-it-systemadministrator-in--de212-de122",
-    "title": "GenAI Engineer (m/w/d) (IT-Systemadministrator/in)",
-    "company": "attempto",
-    "job_id": "sem_attempto_genai-engineer-it-systemadministrator-in_de-dea33-de212-de122"
-  },
-  {
     "slug": "bi-data-analytics-consultant-mit-kenntnissen-in-sap-datasphe-ere_bruchsal",
     "title": "BI & Data Analytics Consultant mit Kenntnissen in SAP Datasphere (m/w/d)",
     "company": "auteega Gmbh",
@@ -666,16 +642,16 @@
     "job_id": "sem_autohaus-wolfsburg-hotz-und-heitmann-kg_datenarchitekt-data-engineer-ms-365-business-cen_wolfsburg"
   },
   {
+    "slug": "data-engineer-m-w-d-python-bi-automatisierung-g_d-sseldorf",
+    "title": "Data Engineer (m/w/d) \u2013 Python & BI Automatisierung",
+    "company": "Autowork",
+    "job_id": "sem_autowork_data-engineer-python-bi-automatisierung_d-sseldorf"
+  },
+  {
     "slug": "werkstudent-automatisierung-ki-workflows-im-enterprise-risk--t_d-sseldorf",
     "title": "Werkstudent Automatisierung, KI & Workflows im Enterprise Risk Management (m/w/d)",
     "company": "auxmoney",
     "job_id": "sem_auxmoney_werkstudent-automatisierung-ki-workflows-im-enterprise-risk-management_d-sseldorf"
-  },
-  {
-    "slug": "controller-data-analyst-m-w-d-analyst_k-ln",
-    "title": "Controller / Data Analyst (m/w/d)",
-    "company": "Awex HR Consulting GmbH",
-    "job_id": "sem_awex-hr-consulting_controller-data-analyst_k-ln"
   },
   {
     "slug": "ai-engineer-m-w-d-it-entwickler-in-weiterbildung-ausbildung-ung_de-dea23",
@@ -696,28 +672,10 @@
     "job_id": "sem_axa-konzern_data-reporting-analyst-r-ckversicherung-p-c_k-ln"
   },
   {
-    "slug": "junior-account-executive-m-w-d-gestalte-die-zukunft-der-tech-chen-bavaria",
-    "title": "(Junior) Account Executive (m/w/d) - Gestalte die Zukunft der Tech-Kommunikation!",
-    "company": "Axicom",
-    "job_id": "sem_axicom_account-executive-gestalte-die-zukunft-der-tech-kommunikation_m-nchen-bavaria"
-  },
-  {
-    "slug": "ai-solution-engineer-eer_be-be254",
-    "title": "AI Solution engineer",
-    "company": "BankB",
-    "job_id": "sem_bankb_ai-solution-engineer_be-be254"
-  },
-  {
-    "slug": "business-application-owner-ner_be-be254",
-    "title": "Business Application Owner",
-    "company": "BankB",
-    "job_id": "sem_bankb_business-application-owner_be-be254"
-  },
-  {
-    "slug": "software-developer-outsystems-ems_be-be254",
-    "title": "Software developer (outsystems)",
-    "company": "BankB",
-    "job_id": "sem_bankb_software-developer-outsystems_be-be254"
+    "slug": "system-engineer-eer_be-be254",
+    "title": "System Engineer",
+    "company": "BaanBuro",
+    "job_id": "sem_baanburo_system-engineer_be-be254"
   },
   {
     "slug": "praktikum-management-consulting-data-science-data-analytics--fen-am-rhein",
@@ -766,12 +724,6 @@
     "title": "Data Engineer",
     "company": "Bechtle Austria GmbH",
     "job_id": "sem_bechtle-austria_data-engineer_graz-17-bez-puntigam"
-  },
-  {
-    "slug": "data-analyst-w-m-d-t_neckarsulm",
-    "title": "Data Analyst (w/m/d)",
-    "company": "Bechtle AG",
-    "job_id": "sem_bechtle_data-analyst_neckarsulm"
   },
   {
     "slug": "data-engineer-ien-meidling",
@@ -888,12 +840,6 @@
     "job_id": "sem_bmw_praktikant-generative-ki-im-produktionssystem-und-einkauf-w-m-x_landshut-isar"
   },
   {
-    "slug": "praktikant-k-nstliche-intelligenz-und-agentic-ai-im-qualit-t--m-x_m-nchen",
-    "title": "Praktikant K\u00fcnstliche Intelligenz und Agentic AI im Qualit\u00e4tsmanagement (w/m/x)",
-    "company": "BMW AG",
-    "job_id": "sem_bmw_praktikant-k-nstliche-intelligenz-und-agentic-ai-im-qualit-tsmanagement-w-m-x_m-nchen"
-  },
-  {
     "slug": "praktikant-ki-basierte-aerodynamiksimulation-w-m-x--m-x_m-nchen",
     "title": "Praktikant KI-basierte Aerodynamiksimulation (w/m/x)",
     "company": "BMW AG",
@@ -966,10 +912,10 @@
     "job_id": "sem_bora-l-ftungstechnik_data-engineer-all-genders_raubling"
   },
   {
-    "slug": "ai-online-growth-marketing-manager-m-w-d-f-r-tax-saas-startu-artup_berlin",
-    "title": "AI Online Growth Marketing Manager (m/w/d) f\u00fcr Tax SaaS Startup",
+    "slug": "growth-manager-ai-online-marketing-m-w-d-f-r-tax-saas-startu-artup_berlin",
+    "title": "Growth Manager - AI Online Marketing (m/w/d) f\u00fcr Tax SaaS Startup",
     "company": "Boring.legal GmbH",
-    "job_id": "sem_boring-legal_ai-online-growth-marketing-manager-f-r-tax-saas-startup_berlin"
+    "job_id": "sem_boring-legal_growth-manager-ai-online-marketing-f-r-tax-saas-startup_berlin"
   },
   {
     "slug": "abschlussarbeit-ki-agent-f-r-automatisierte-maschinendiagnos-hingen-by-de",
@@ -1230,34 +1176,16 @@
     "job_id": "sem_bosch-group_working-student-for-azure-databricks-solutions-support-f-m-div_elchingen-by-de"
   },
   {
-    "slug": "machine-learning-engineer-iii-metadata-extraction-oc-aw-poland",
-    "title": "Machine Learning Engineer III, Metadata Extraction",
-    "company": "Box",
-    "job_id": "sem_box_machine-learning-engineer-iii-metadata-extraction_wroc-aw-poland"
-  },
-  {
     "slug": "security-tooling-engineer-ii-arsaw-poland",
     "title": "Security Tooling Engineer II",
     "company": "Box",
     "job_id": "sem_box_security-tooling-engineer-ii_warsaw-poland"
   },
   {
-    "slug": "consultant-bi-dwh-reporting-w-m-d--m-d_m-nchen",
-    "title": "Consultant BI, DWH & Reporting (w|m|d)",
-    "company": "BridgingIT GmbH",
-    "job_id": "sem_bridgingit_consultant-bi-dwh-reporting-w-m-d_m-nchen"
-  },
-  {
     "slug": "consultant-bi-dwh-reporting-w-m-d-ittelfranken",
     "title": "Consultant BI, DWH & Reporting (w|m|d)",
     "company": "BridgingIT GmbH",
     "job_id": "sem_bridgingit_consultant-bi-dwh-reporting-w-m-d_n-rnberg-mittelfranken"
-  },
-  {
-    "slug": "ai-engineer-electronics-m-w-d-nics_bamberg",
-    "title": "AI Engineer Electronics (m/w/d)",
-    "company": "Brose Fahrzeugteile SE & Co. KG",
-    "job_id": "sem_brose-fahrzeugteile-kg_ai-engineer-electronics_bamberg"
   },
   {
     "slug": "platform-engineer-linux-automation-w-m-d-ation_j-lich",
@@ -1296,16 +1224,28 @@
     "job_id": "sem_bsh-hausger-te_praktikant-in-ki-gest-analyse-von-app-store-feedback-45311_regensburg"
   },
   {
+    "slug": "senior-it-business-analyst-insurance-all-genders-de--deutschland",
+    "title": "Senior IT Business Analyst Insurance (all genders) DE",
+    "company": "BSI Software",
+    "job_id": "sem_bsi-software_senior-it-business-analyst-insurance-all-genders-de_d-sseldorf-nordrhein-westfalen-deutschland"
+  },
+  {
+    "slug": "software-engineer-all-genders-de--deutschland",
+    "title": "Software Engineer (all genders) DE",
+    "company": "BSI Software",
+    "job_id": "sem_bsi-software_software-engineer-all-genders-de_darmstadt-hessen-deutschland"
+  },
+  {
+    "slug": "web-frontend-developer-all-genders-de--deutschland",
+    "title": "Web Frontend Developer (all genders) DE",
+    "company": "BSI Software",
+    "job_id": "sem_bsi-software_web-frontend-developer-all-genders-de_hamburg-hamburg-deutschland"
+  },
+  {
     "slug": "werkstudent-in-als-data-analyst-data-engineer-er_bielefeld",
     "title": "Werkstudent:in als Data Analyst/ Data Engineer",
     "company": "Bulut Consulting GmbH",
     "job_id": "sem_bulut-consulting_werkstudent-in-als-data-analyst-data-engineer_bielefeld"
-  },
-  {
-    "slug": "werkstudent-data-analytics-m-w-d-ytics_berlin",
-    "title": "Werkstudent Data Analytics (m/w/d)",
-    "company": "Bundesdruckerei Gruppe GmbH",
-    "job_id": "sem_bundesdruckerei-gruppe_werkstudent-data-analytics_berlin"
   },
   {
     "slug": "data-scientist-n-landstra-e",
@@ -1330,12 +1270,6 @@
     "title": "Consultant Data Management & Machine Learning (m/w/d)",
     "company": "BWI GmbH",
     "job_id": "sem_bwi_consultant-data-management-machine-learning_meckenheim-rheinland"
-  },
-  {
-    "slug": "mlops-devsecops-f-r-aufkl-rungs-und-wirkverbund-m-w-d-furt-am-main",
-    "title": "MLOps / DevSecOps f\u00fcr Aufkl\u00e4rungs- und Wirkverbund (m/w/d)",
-    "company": "BWI GmbH",
-    "job_id": "sem_bwi_mlops-devsecops-f-r-aufkl-rungs-und-wirkverbund_frankfurt-am-main"
   },
   {
     "slug": "data-engineer-enfurt-stadt",
@@ -1386,22 +1320,16 @@
     "job_id": "sem_ccs-connects_software-engineer-net_woerden-utrecht-nederland"
   },
   {
-    "slug": "cegeka-azure-platform-architect-ect_be-be100",
-    "title": "Cegeka - Azure Platform Architect",
-    "company": "Cegeka",
-    "job_id": "sem_cegeka_cegeka-azure-platform-architect_be-be100"
+    "slug": "ai-engineer--netherlands",
+    "title": "AI Engineer",
+    "company": "Cefetra Group BV",
+    "job_id": "sem_cefetra-group-bv_ai-engineer_rotterdam-zuid-holland-netherlands"
   },
   {
     "slug": "cegeka-data-engineer-neer_be-be21",
     "title": "Cegeka - Data Engineer",
     "company": "Cegeka",
     "job_id": "sem_cegeka_cegeka-data-engineer_be-be21"
-  },
-  {
-    "slug": "cloud-dataops-platform-engineer-data-ai--ai_be-be224",
-    "title": "Cloud DataOps Platform Engineer - Data & AI",
-    "company": "Cegeka",
-    "job_id": "sem_cegeka_cloud-dataops-platform-engineer-data-ai_be-be224"
   },
   {
     "slug": "account-executive-public-sector-germany-defense-bundeswehr-nich-germany",
@@ -1608,12 +1536,6 @@
     "job_id": "sem_celonis_strategic-account-executive-transportation-logistics_remote-germany"
   },
   {
-    "slug": "strategy-operations-working-student-nich-germany",
-    "title": "Strategy & Operations Working Student",
-    "company": "Celonis",
-    "job_id": "sem_celonis_strategy-operations-working-student_munich-germany"
-  },
-  {
     "slug": "working-student-legal-operations-and-technology-nich-germany",
     "title": "Working Student Legal Operations and Technology",
     "company": "Celonis",
@@ -1624,12 +1546,6 @@
     "title": "Data Engineer",
     "company": "CETEO GmbH",
     "job_id": "sem_ceteo_data-engineer_bundesland-wien"
-  },
-  {
-    "slug": "ai-platform-working-student-dent_cologne",
-    "title": "AI Platform Working Student",
-    "company": "CHAPTERS Group AG",
-    "job_id": "sem_chapters-group_ai-platform-working-student_cologne"
   },
   {
     "slug": "technical-consultant-architect-w-m-d-enterprise-service-mana--in_de-dea26",
@@ -1720,6 +1636,18 @@
     "title": "Data Scientist (m/w/d), Weeze",
     "company": "CHEFS CULINAR West GmbH & Co. KG",
     "job_id": "sem_chefs-culinar-west-kg_data-scientist-weeze_weeze"
+  },
+  {
+    "slug": "cheops-business-analist-list_be-be21",
+    "title": "Cheops - Business Analist",
+    "company": "Cheops",
+    "job_id": "sem_cheops_cheops-business-analist_be-be21"
+  },
+  {
+    "slug": "cheops-data-engineer-ineer_be-be1",
+    "title": "Cheops - Data Engineer",
+    "company": "Cheops",
+    "job_id": "sem_cheops_cheops-data-engineer_be-be1"
   },
   {
     "slug": "cheops-net-developer-cloud-native-ative_be-be2",
@@ -1884,6 +1812,72 @@
     "job_id": "sem_collective-work_ai-architect-hands-on-freelance-h-f_fr-fr105"
   },
   {
+    "slug": "ai-plateform-engineer-sur-de-l-azure-neo4j-openshift-freelan-h-f_fr-fr101",
+    "title": "AI Plateform Engineer sur de l'Azure / Neo4j / Openshift - Freelance (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_ai-plateform-engineer-sur-de-l-azure-neo4j-openshift-freelance-h-f_fr-fr101"
+  },
+  {
+    "slug": "appsec-freelance-h-f-h-f_fr-fr101",
+    "title": "AppSec - Freelance (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_appsec-freelance-h-f_fr-fr101"
+  },
+  {
+    "slug": "architecte-cloud-azure-junior-idf-freelance-h-f-h-f_fr-fr104",
+    "title": "Architecte Cloud Azure JUNIOR - IDF - Freelance (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_architecte-cloud-azure-junior-idf-freelance-h-f_fr-fr104"
+  },
+  {
+    "slug": "architecte-expert-cybers-curit-gcp-ia-freelance-h-f-h-f_fr-fr101",
+    "title": "Architecte Expert Cybers\u00e9curit\u00e9 GCP & IA - Freelance (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_architecte-expert-cybers-curit-gcp-ia-freelance-h-f_fr-fr101"
+  },
+  {
+    "slug": "chef-fe-de-projet-moe-freelance-h-f-h-f_fr-frg01",
+    "title": "Chef(fe) de projet MOE  - Freelance (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_chef-fe-de-projet-moe-freelance-h-f_fr-frg01"
+  },
+  {
+    "slug": "consultant-salesforce-h-f-freelance-nce_fr-frb06",
+    "title": "Consultant Salesforce (H/F) - Freelance",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_consultant-salesforce-h-f-freelance_fr-frb06"
+  },
+  {
+    "slug": "d-veloppement-java-backend-aws-freelance-h-f-h-f_fr-fr101",
+    "title": "D\u00e9veloppement Java backend (AWS) - Freelance (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_d-veloppement-java-backend-aws-freelance-h-f_fr-fr101"
+  },
+  {
+    "slug": "d-veloppeur-firmware-c-embarqu-protocoles-radio-arm-cortex-m-nce_fr-frk24",
+    "title": "D\u00e9veloppeur Firmware C embarqu\u00e9 - Protocoles Radio / ARM Cortex-M (F/H)  - Freelance",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_d-veloppeur-firmware-c-embarqu-protocoles-radio-arm-cortex-m-f-h-freelance_fr-frk24"
+  },
+  {
+    "slug": "d-veloppeur-java-spring-boot-confirm-freelance-freelance-h-f-h-f_fr-frh03",
+    "title": "D\u00e9veloppeur Java Spring Boot Confirm\u00e9 - Freelance - Freelance (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_d-veloppeur-java-spring-boot-confirm-freelance-freelance-h-f_fr-frh03"
+  },
+  {
+    "slug": "data-engineer-devops-azure-terraform-fabric-marseille-13-fre-h-f_fr-frl04",
+    "title": "Data Engineer DevOps Azure - Terraform & Fabric / Marseille (13) - Freelance (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_data-engineer-devops-azure-terraform-fabric-marseille-13-freelance-h-f_fr-frl04"
+  },
+  {
+    "slug": "data-engineer-devops-junior-1-3-ans-azure-terraform-fabric-m-h-f_fr-frl04",
+    "title": "Data Engineer DevOps Junior (1-3 ans) - Azure / Terraform / Fabric @ Marseille - Freelance (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_data-engineer-devops-junior-1-3-ans-azure-terraform-fabric-marseille-freelance-h-f_fr-frl04"
+  },
+  {
     "slug": "data-scientist-confirm-ml-ia-gen-python-r-freelance-h-f-h-f_fr-fr105",
     "title": "Data Scientist confirm\u00e9 ML / IA Gen Python & R - Freelance (H/F)",
     "company": "Collective.work",
@@ -1900,6 +1894,48 @@
     "title": "Data Scientist / ML Engineer confirm\u00e9 NLP & IA G\u00e9n\u00e9rative - Freelance (H/F)",
     "company": "Collective.work",
     "job_id": "sem_collective-work_data-scientist-ml-engineer-confirm-nlp-ia-g-n-rative-freelance-h-f_fr-fr105"
+  },
+  {
+    "slug": "devops-cdi-h-f-h-f_fr-fr101",
+    "title": "Devops - CDI (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_devops-cdi-h-f_fr-fr101"
+  },
+  {
+    "slug": "devops-s-nior-freelance-h-f-h-f_fr-fr101",
+    "title": "DevOps S\u00e9nior  - Freelance (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_devops-s-nior-freelance-h-f_fr-fr101"
+  },
+  {
+    "slug": "expert-power-bi-data-ia-freelance-h-f-h-f_fr-fr101",
+    "title": "Expert Power BI - Data & IA - Freelance (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_expert-power-bi-data-ia-freelance-h-f_fr-fr101"
+  },
+  {
+    "slug": "exploitant-informatique-exploitation-applicative-et-infrastr-h-f_fr-fri12",
+    "title": "Exploitant informatique - Exploitation applicative et infrastructure - Freelance (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_exploitant-informatique-exploitation-applicative-et-infrastructure-freelance-h-f_fr-fri12"
+  },
+  {
+    "slug": "ing-nieur-devops-gcp-s3ns-cdi-h-f-h-f_fr-fr101",
+    "title": "Ing\u00e9nieur Devops GCP (S3ns) - CDI (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_ing-nieur-devops-gcp-s3ns-cdi-h-f_fr-fr101"
+  },
+  {
+    "slug": "ing-nieur-devops-kubernetes-h-f-cdi-cdi_fr-frh03",
+    "title": "Ing\u00e9nieur DevOps Kubernetes H/F - CDI",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_ing-nieur-devops-kubernetes-h-f-cdi_fr-frh03"
+  },
+  {
+    "slug": "ing-nieur-devsecops-confirm-freelance-h-f-h-f_fr-fr101",
+    "title": "Ing\u00e9nieur DevSecOps confirm\u00e9 - Freelance (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_ing-nieur-devsecops-confirm-freelance-h-f_fr-fr101"
   },
   {
     "slug": "ing-nieur-e-ia-agentique-jumeau-num-rique-du-si-h-f-freelanc-nce_fr-fr106",
@@ -1920,10 +1956,40 @@
     "job_id": "sem_collective-work_ing-nieur-mlops-ia-freelance-h-f_fr-fr101"
   },
   {
+    "slug": "ing-nieur-prodops-homologation-kubernetes-freelance-h-f-h-f_fr-frl04",
+    "title": "Ing\u00e9nieur ProdOps / Homologation - Kubernetes - Freelance (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_ing-nieur-prodops-homologation-kubernetes-freelance-h-f_fr-frl04"
+  },
+  {
+    "slug": "ing-nieur-syst-me-s-curit-domaine-bancaire-f-h-freelance-nce_fr-frj23",
+    "title": "Ing\u00e9nieur Syst\u00e8me & S\u00e9curit\u00e9 - Domaine bancaire (F/H)  - Freelance",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_ing-nieur-syst-me-s-curit-domaine-bancaire-f-h-freelance_fr-frj23"
+  },
+  {
+    "slug": "r-f-rent-cybers-curit-produits-digitaux-data-et-ia-gcp-verte-h-f_fr-fre11",
+    "title": "R\u00e9f\u00e9rent Cybers\u00e9curit\u00e9 Produits Digitaux, Data et IA - GCP, Vertex AI et Kuberne - Freelance (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_r-f-rent-cybers-curit-produits-digitaux-data-et-ia-gcp-vertex-ai-et-kuberne-freelance-h-f_fr-fre11"
+  },
+  {
+    "slug": "r-f-rent-fonctionnel-sap-sd-mm-h-f-freelance-nce_fr-fre12",
+    "title": "R\u00e9f\u00e9rent fonctionnel SAP SD/MM (H/F) - Freelance",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_r-f-rent-fonctionnel-sap-sd-mm-h-f-freelance_fr-fre12"
+  },
+  {
     "slug": "release-delivery-manager-jumeau-num-rique-du-si-freelance-h--h-f_fr-fr106",
     "title": "Release & Delivery Manager - Jumeau num\u00e9rique du SI - Freelance (H/F)",
     "company": "Collective.work",
     "job_id": "sem_collective-work_release-delivery-manager-jumeau-num-rique-du-si-freelance-h-f_fr-fr106"
+  },
+  {
+    "slug": "release-manager-s-nior-pilotage-et-coordination-des-releases-h-f_fr-fr101",
+    "title": "Release Manager s\u00e9nior - Pilotage et coordination des releases logicielles - Freelance (H/F)",
+    "company": "Collective.work",
+    "job_id": "sem_collective-work_release-manager-s-nior-pilotage-et-coordination-des-releases-logicielles-freelance-h-f_fr-fr101"
   },
   {
     "slug": "site-reliability-engineer-sre-plateforme-jumeau-num-rique-si-h-f_fr-fr106",
@@ -1962,12 +2028,6 @@
     "job_id": "sem_commoda-kg_werkstudent-ki-automatisierung_ellwangen-jagst"
   },
   {
-    "slug": "java-analista-de-aplica-o-suporte-junior-dwide-remote",
-    "title": "Java Analista de Aplica\u00e7\u00e3o/Suporte | Junior",
-    "company": "Compass UOL",
-    "job_id": "sem_compass-uol_java-analista-de-aplica-o-suporte-junior_worldwide-remote"
-  },
-  {
     "slug": "it-security-consultant-w-m-d-weiterentwicklung-in-devsecops--e300-dea-de2",
     "title": "IT Security Consultant w/m/d Weiterentwicklung in DevSecOps & Application Security (IT-Berater/in)",
     "company": "Computacenter AG & Co. oHG",
@@ -1978,18 +2038,6 @@
     "title": "Data Engineer (w/m/d)",
     "company": "con terra",
     "job_id": "sem_con-terra_data-engineer_k-ln"
-  },
-  {
-    "slug": "dynamics-365-developer-per_be-be100",
-    "title": "Dynamics 365 Developer",
-    "company": "Connect Consulting BV",
-    "job_id": "sem_connect-consulting-bv_dynamics-365-developer_be-be100"
-  },
-  {
-    "slug": "java-cloud-engineer-eer_be-be251",
-    "title": "Java Cloud Engineer",
-    "company": "Connect Consulting BV",
-    "job_id": "sem_connect-consulting-bv_java-cloud-engineer_be-be251"
   },
   {
     "slug": "15320-cloud-devops-engineer-m-w-d-er_ulm-donau",
@@ -2094,30 +2142,6 @@
     "job_id": "sem_cronos_ai-data-engineer_be-be213"
   },
   {
-    "slug": "ibm-api-consultant-ant_be-be211",
-    "title": "IBM API Consultant",
-    "company": "CRONOS",
-    "job_id": "sem_cronos_ibm-api-consultant_be-be211"
-  },
-  {
-    "slug": "integration-engineer-eer_be-be211",
-    "title": "Integration Engineer",
-    "company": "CRONOS",
-    "job_id": "sem_cronos_integration-engineer_be-be211"
-  },
-  {
-    "slug": "kafka-engineer-eer_be-be211",
-    "title": "Kafka Engineer",
-    "company": "CRONOS",
-    "job_id": "sem_cronos_kafka-engineer_be-be211"
-  },
-  {
-    "slug": "support-engineer-identity-access-management-ent_be-be213",
-    "title": "Support engineer Identity & access management",
-    "company": "CRONOS",
-    "job_id": "sem_cronos_support-engineer-identity-access-management_be-be213"
-  },
-  {
     "slug": "data-scientist-m-w-d-t_d-sseldorf",
     "title": "Data Scientist (m/w/d)",
     "company": "CTcon",
@@ -2194,6 +2218,12 @@
     "title": "Lakebase Sales Specialist, Benelux",
     "company": "Databricks",
     "job_id": "sem_databricks_lakebase-sales-specialist-benelux_amsterdam-netherlands"
+  },
+  {
+    "slug": "lakebase-sales-specialist-nordics-dics_denmark",
+    "title": "Lakebase Sales Specialist, Nordics",
+    "company": "Databricks",
+    "job_id": "sem_databricks_lakebase-sales-specialist-nordics_denmark"
   },
   {
     "slug": "lakebase-sales-specialist-nordics-mote-denmark",
@@ -2478,12 +2508,6 @@
     "job_id": "sem_datatroniq_cloud-devops-engineer-kubernetes-edge-cloud_berlin"
   },
   {
-    "slug": "d-veloppeur-back-end-java-h-f-h-f_fr-frj13",
-    "title": "D\u00e9veloppeur Back-end Java (H/F)",
-    "company": "DAVRICOURT",
-    "job_id": "sem_davricourt_d-veloppeur-back-end-java-h-f_fr-frj13"
-  },
-  {
     "slug": "stage-data-scientist-ai-engineer-genai-retail-f-m-d--d-ascq-nord",
     "title": "Stage Data Scientist / AI Engineer - GenAI & Retail  (f/m/d)",
     "company": "Decathlontechnology",
@@ -2646,16 +2670,16 @@
     "job_id": "sem_deutsche-telekom_werkstudent-in-data-business-analytics-bei-fraenk-m-w-d-congstar_k-ln"
   },
   {
+    "slug": "embedded-controls-software-engineer-er_the-hague",
+    "title": "Embedded Controls Software Engineer",
+    "company": "DeWarmte",
+    "job_id": "sem_dewarmte_embedded-controls-software-engineer_the-hague"
+  },
+  {
     "slug": "data-analyst-m-w-d-schwerpunkt-operations-research-esearch_bonn",
     "title": "Data Analyst (m/w/d) - Schwerpunkt Operations Research",
     "company": "DHL AG Zentrale",
     "job_id": "sem_dhl-zentrale_data-analyst-schwerpunkt-operations-research_bonn"
-  },
-  {
-    "slug": "junior-experte-referent-data-analyst-ai-m-w-d-lyst-ai_bonn",
-    "title": "Junior Experte / Referent \"Data Analyst & AI\" (m/w/d)",
-    "company": "DHL AG Zentrale",
-    "job_id": "sem_dhl-zentrale_junior-experte-referent-data-analyst-ai_bonn"
   },
   {
     "slug": "praktikum-finance-business-intelligence-m-w-d-verf-gbarkeit---monate_bonn",
@@ -2718,12 +2742,6 @@
     "job_id": "sem_disco-pharmaceuticals_data-scientist_k-ln"
   },
   {
-    "slug": "praktikant-m-w-d-rpa-automatisierung-im-marketing-vollzeit-r-brid_hamburg",
-    "title": "Praktikant (m/w/d) RPA-Automatisierung im Marketing | Vollzeit | Remote oder Hybrid",
-    "company": "DIU MarTech Solutions GmbH",
-    "job_id": "sem_diu-martech-solutions_praktikant-rpa-automatisierung-im-marketing-vollzeit-remote-oder-hybrid_hamburg"
-  },
-  {
     "slug": "junior-data-engineer-gesch-ftskunden-m-w-d-unden_berlin",
     "title": "Junior Data Engineer - Gesch\u00e4ftskunden (m/w/d)",
     "company": "DKB",
@@ -2754,6 +2772,18 @@
     "job_id": "sem_docebo_account-executive-mid-market-france_paris-france"
   },
   {
+    "slug": "ai-engineer-intern-x-f-m-paris--paris_paris",
+    "title": "AI Engineer Intern (x/f/m) - Paris",
+    "company": "Doctolib",
+    "job_id": "sem_doctolib_ai-engineer-intern-x-f-m-paris_paris"
+  },
+  {
+    "slug": "stage-business-data-analyst-x-f-m-janvier-2027-r-2027_paris",
+    "title": "Stage - Business Data Analyst (x/f/m) - janvier 2027",
+    "company": "Doctolib",
+    "job_id": "sem_doctolib_stage-business-data-analyst-x-f-m-janvier-2027_paris"
+  },
+  {
     "slug": "data-scientist-tist_wolfurt",
     "title": "Data Scientist",
     "company": "Doppelmayr Seilbahnen GmbH",
@@ -2770,6 +2800,12 @@
     "title": "Data Engineer - Schwerpunkt Microsoft (m/w/d)",
     "company": "DPD Deutschland GmbH",
     "job_id": "sem_dpd-deutschland_data-engineer-schwerpunkt-microsoft_karlstein-am-main"
+  },
+  {
+    "slug": "data-ai-engineer-m-w-d-er_bielefeld",
+    "title": "Data & AI Engineer (m/w/d)",
+    "company": "Dr. August Oetker NM KG",
+    "job_id": "sem_dr-august-oetker-nm-kg_data-ai-engineer_bielefeld"
   },
   {
     "slug": "data-analyst-m-w-d-controlling-ng_stuttgart",
@@ -2802,12 +2838,6 @@
     "job_id": "sem_dymatrix_cloud-data-engineer-all-genders_stuttgart"
   },
   {
-    "slug": "werkstudent-in-digitale-transformation-und-data-engineering--g_essen-ruhr",
-    "title": "Werkstudent:in Digitale Transformation und Data Engineering (w/m/d)",
-    "company": "E.ON SE",
-    "job_id": "sem_e-on_werkstudent-in-digitale-transformation-und-data-engineering_essen-ruhr"
-  },
-  {
     "slug": "scientific-innovator-ai-driven-engineering-w-m-d-forschungs---in_de-de216",
     "title": "Scientific Innovator \u2013 AI-Driven Engineering (w/m/d) (Forschungs- und Entwicklungsingenieur/in)",
     "company": "EagleBurgmann Germany GmbH & Co. KG",
@@ -2836,12 +2866,6 @@
     "title": "Data Analyst Controlling / BI (m/w/d) 32427 Minden",
     "company": "EDEKA Minden-Hannover Zentralverwaltungsgesellschaft mbH",
     "job_id": "sem_edeka-minden-hannover-zentralverwaltungsgesellschaft-mbh_data-analyst-controlling-bi-32427-minden_minden-westfalen"
-  },
-  {
-    "slug": "applied-ai-engineer-machine-learning-engineer-m-w-d-r_essen-ruhr",
-    "title": "Applied AI Engineer / Machine Learning Engineer (m/w/d)",
-    "company": "EDGITAL GmbH",
-    "job_id": "sem_edgital_applied-ai-engineer-machine-learning-engineer_essen-ruhr"
   },
   {
     "slug": "e-commerce-marketplace-manager-m-w-d-er_stuttgart",
@@ -2874,12 +2898,6 @@
     "job_id": "sem_ekimetrics_product-owner-h-f-n_paris"
   },
   {
-    "slug": "senior-business-data-scientist-data-transformation-services-rvices_paris",
-    "title": "Senior Business Data Scientist - Data & Transformation services",
-    "company": "Ekimetrics",
-    "job_id": "sem_ekimetrics_senior-business-data-scientist-data-transformation-services_paris"
-  },
-  {
     "slug": "data-engineer-m-w-d-er_haren-ems",
     "title": "Data Engineer (m/w/d)",
     "company": "ELA Container GmbH",
@@ -2908,12 +2926,6 @@
     "title": "Consulting Architect - Security (EMEA / Public Sector eligible )",
     "company": "Elastic",
     "job_id": "sem_elastic_consulting-architect-security-emea-public-sector-eligible_germany"
-  },
-  {
-    "slug": "enterprise-account-executive-tive_austria",
-    "title": "Enterprise Account Executive",
-    "company": "Elastic",
-    "job_id": "sem_elastic_enterprise-account-executive_austria"
   },
   {
     "slug": "enterprise-account-executive-tive_germany",
@@ -2958,12 +2970,6 @@
     "job_id": "sem_elastic_sales-specialist-security_the-netherlands"
   },
   {
-    "slug": "b2b-marketing-nordics-rdics_sweden",
-    "title": "B2B Marketing - Nordics",
-    "company": "ElevenLabs",
-    "job_id": "sem_elevenlabs_b2b-marketing-nordics_sweden"
-  },
-  {
     "slug": "commercial-counsel-germany-many_germany",
     "title": "Commercial Counsel - Germany",
     "company": "ElevenLabs",
@@ -2986,12 +2992,6 @@
     "title": "Nordics Strategic Account Executive - Telecom",
     "company": "ElevenLabs",
     "job_id": "sem_elevenlabs_nordics-strategic-account-executive-telecom_sweden"
-  },
-  {
-    "slug": "research-engineer-data-infrastructure-oland-uk-usa",
-    "title": "Research Engineer - Data Infrastructure",
-    "company": "Elevenlabs",
-    "job_id": "sem_elevenlabs_research-engineer-data-infrastructure_bulgaria-poland-uk-usa"
   },
   {
     "slug": "research-engineer-ineer_poland",
@@ -3096,6 +3096,12 @@
     "job_id": "sem_eurokey-software_werkstudent-k-nstliche-intelligenz-llm-student-in_saarbr-cken"
   },
   {
+    "slug": "data-engineer-fintech-remote-w-m-d-emote_berlin",
+    "title": "Data Engineer - Fintech - remote (w/m/d)",
+    "company": "Europace Ratenkredit GmbH",
+    "job_id": "sem_europace-ratenkredit_data-engineer-fintech-remote_berlin"
+  },
+  {
     "slug": "data-engineer-fintech-remote-w-m-d-mote_cottbus",
     "title": "Data Engineer - Fintech - remote (w/m/d)",
     "company": "Europace Ratenkredit GmbH",
@@ -3120,28 +3126,28 @@
     "job_id": "sem_ev-group-e-thallner_data-analyst-m-w-x_sankt-florian-am-inn"
   },
   {
+    "slug": "software-engineer-net-platform-m-w-d-unich-hybrid",
+    "title": "Software Engineer .NET & Platform (m/w/d)",
+    "company": "Everfield",
+    "job_id": "sem_everfield_software-engineer-net-platform_germany-munich-hybrid"
+  },
+  {
     "slug": "data-engineer-a-enzersdorf",
     "title": "Data Engineer",
     "company": "EVN AG",
     "job_id": "sem_evn_data-engineer_maria-enzersdorf"
   },
   {
-    "slug": "venture-development-manager-ai-transformation-ation_munich",
-    "title": "Venture Development Manager (AI Transformation)",
-    "company": "Excelling Ventures GmbH",
-    "job_id": "sem_excelling-ventures_venture-development-manager-ai-transformation_munich"
-  },
-  {
-    "slug": "mjukvaruutvecklare-inom-c-c-om-c-c_se125",
-    "title": "Mjukvaruutvecklare inom C/C++",
-    "company": "Experis AB",
-    "job_id": "sem_experis-ab_mjukvaruutvecklare-inom-c-c_se125"
-  },
-  {
     "slug": "software-engineer-m-w-d-softwareentwickler-in--de143-de149",
     "title": "Software Engineer (m/w/d) (Softwareentwickler/in)",
     "company": "expo3 GmbH",
     "job_id": "sem_expo3_software-engineer-softwareentwickler-in_de-de143-de149"
+  },
+  {
+    "slug": "bi-development-m-w-d-mit-schwerpunkt-ki-enablement-ement_berlin",
+    "title": "BI Development (m/w/d) mit Schwerpunkt KI-Enablement",
+    "company": "EXTERNUM UG (haftungsbeschr\u00e4nkt)",
+    "job_id": "sem_externum-ug-haftungsbeschr-nkt_bi-development-mit-schwerpunkt-ki-enablement_berlin"
   },
   {
     "slug": "berater-ai-operationalization-mlops-ai-data-w-m-d-informatik--de212-de300",
@@ -3270,12 +3276,6 @@
     "job_id": "sem_fever_cybersecurity-engineer_spain"
   },
   {
-    "slug": "duales-studium-data-science-und-k-nstliche-intelligenz-2027--7-dhbw_fulda",
-    "title": "Duales Studium - Data Science und k\u00fcnstliche Intelligenz 2027 (DHBW)",
-    "company": "FFT Produktionssysteme GmbH & Co. KG",
-    "job_id": "sem_fft-produktionssysteme-kg_duales-studium-data-science-und-k-nstliche-intelligenz-2027-dhbw_fulda"
-  },
-  {
     "slug": "ingenieur-developpeur-de-plateforme-h-f-h-f_fr-fri34",
     "title": "INGENIEUR DEVELOPPEUR DE PLATEFORME H/F",
     "company": "FHF",
@@ -3336,12 +3336,6 @@
     "job_id": "sem_findic_doktorand-predictive-analytics-als-analyst-consultant-w-m-d-findic_berlin"
   },
   {
-    "slug": "ai-infrastructure-consultant-m-w-x-it-systemadministrator-in--in_de-de26b",
-    "title": "AI Infrastructure Consultant (m/w/x) (IT-Systemadministrator/in)",
-    "company": "FIS-ASP",
-    "job_id": "sem_fis-asp_ai-infrastructure-consultant-m-w-x-it-systemadministrator-in_de-de26b"
-  },
-  {
     "slug": "data-ai-engineer-m-w-d-furt-am-main",
     "title": "Data & AI Engineer (m/w/d)",
     "company": "Fitness First Germany GmbH",
@@ -3388,12 +3382,6 @@
     "title": "Sales Development Representative, Italian and Spanish Speaker",
     "company": "Fivetran",
     "job_id": "sem_fivetran_sales-development-representative-italian-and-spanish-speaker_irl-dublin-dbt"
-  },
-  {
-    "slug": "software-engineer-ii-autonomous-supply-chains-ns_amsterdam",
-    "title": "Software Engineer II: Autonomous Supply Chains",
-    "company": "Flexport",
-    "job_id": "sem_flexport_software-engineer-ii-autonomous-supply-chains_amsterdam"
   },
   {
     "slug": "ai-agent-builder-customer-service-m-f-d-rvice_lisbon",
@@ -3492,6 +3480,12 @@
     "job_id": "sem_flix_workday-consultant-automation-ai_berlin"
   },
   {
+    "slug": "d-veloppeur-angular-s-nior-h-f-h-f_fr-frk26",
+    "title": "D\u00e9veloppeur Angular S\u00e9nior (H/F)",
+    "company": "FOKUS",
+    "job_id": "sem_fokus_d-veloppeur-angular-s-nior-h-f_fr-frk26"
+  },
+  {
     "slug": "salesforce-business-analyst-admin-marketing-data-cloud-m-f-d-vor-der-h-he",
     "title": "Salesforce Business Analyst & Admin (Marketing & Data Cloud - m/f/d)",
     "company": "Fresenius SE & Co. KG aA",
@@ -3514,12 +3508,6 @@
     "title": "Data Scientist",
     "company": "Fronius International GmbH",
     "job_id": "sem_fronius-international_data-scientist_thalheim-bei-wels"
-  },
-  {
-    "slug": "technischer-systemplaner-elektrotechnik-m-w-d-chnik_berlin",
-    "title": "Technischer Systemplaner Elektrotechnik (m/w/d)",
-    "company": "GALVANY",
-    "job_id": "sem_galvany_technischer-systemplaner-elektrotechnik_berlin"
   },
   {
     "slug": "data-scientist-a-lanzendorf",
@@ -3550,12 +3538,6 @@
     "title": "GISA GmbH: Werkstudent:in Business Intelligence, Analytics und AI (m/w/d)*",
     "company": "GISA GmbH",
     "job_id": "sem_gisa_gisa-werkstudent-in-business-intelligence-analytics-und-ai_chemnitz-sachsen"
-  },
-  {
-    "slug": "gisa-gmbh-werkstudent-in-business-intelligence-analytics-und-_halle-saale",
-    "title": "GISA GmbH: Werkstudent:in Business Intelligence, Analytics und AI (m/w/d)*",
-    "company": "GISA GmbH",
-    "job_id": "sem_gisa_gisa-werkstudent-in-business-intelligence-analytics-und-ai_halle-saale"
   },
   {
     "slug": "backend-engineer-ruby-plan-spec-driven-development-emote-poland",
@@ -3672,22 +3654,22 @@
     "job_id": "sem_grafana-labs_product-marketing-operations-manager-sweden-remote_sweden-remote"
   },
   {
-    "slug": "site-reliability-engineer-ai-assisted-platform-kubernetes-m---deutschland",
-    "title": "Site Reliability Engineer  - AI Assisted Platform & Kubernetes (m/f/d)",
-    "company": "gridscale GmbH",
-    "job_id": "sem_gridscale_site-reliability-engineer-ai-assisted-platform-kubernetes_k-ln-nordrhein-westfalen-deutschland"
-  },
-  {
     "slug": "consultant-f-r-digitalisierung-und-ki-m-w-d-ne-oldenburg",
     "title": "Consultant f\u00fcr Digitalisierung und KI (m/w/d)",
     "company": "gro\u00dfe Austing GmbH",
     "job_id": "sem_gro-e-austing_consultant-f-r-digitalisierung-und-ki_lohne-oldenburg"
   },
   {
-    "slug": "estagiario-de-marketing-dwide-remote",
-    "title": "ESTAGIARIO DE MARKETING",
-    "company": "Grupo Bancorbr\u00e1s",
-    "job_id": "sem_grupo-bancorbr-s_estagiario-de-marketing_worldwide-remote"
+    "slug": "data-scientist-h-f-h-f_fr-frj11",
+    "title": "Data scientist (H/F)",
+    "company": "Groupe Talents Handicap",
+    "job_id": "sem_groupe-talents-handicap_data-scientist-h-f_fr-frj11"
+  },
+  {
+    "slug": "ing-nieur-en-intelligence-artificielle-et-machine-learning-h-h-f_fr-fre11",
+    "title": "Ing\u00e9nieur en Intelligence Artificielle et Machine Learning (H/F)",
+    "company": "Groupe Talents Handicap",
+    "job_id": "sem_groupe-talents-handicap_ing-nieur-en-intelligence-artificielle-et-machine-learning-h-f_fr-fre11"
   },
   {
     "slug": "consultant-und-support-business-intelligence-m-w-d--oberfranken",
@@ -3732,12 +3714,6 @@
     "job_id": "sem_handelsblatt_data-analyst-gn-engagement-d-sseldorf_d-sseldorf"
   },
   {
-    "slug": "sap-business-intelligence-consultant-m-w-d-datasphere-sac-denburg-oldb",
-    "title": "SAP Business Intelligence Consultant (m/w/d) \u2013 Datasphere & SAC",
-    "company": "hanfried Personaldienstleistung GmbH",
-    "job_id": "sem_hanfried-personaldienstleistung_sap-business-intelligence-consultant-datasphere-sac_oldenburg-oldb"
-  },
-  {
     "slug": "werkstudent-ki-prozessautomatisierung-einkauf-m-w-d-zentralv-dberg-bayern",
     "title": "Werkstudent KI & Prozessautomatisierung Einkauf (m/w/d), Zentralverwaltung Friedberg",
     "company": "Hans Segm\u00fcller Polsterm\u00f6belfabrik GmbH & Co. KG",
@@ -3756,28 +3732,10 @@
     "job_id": "sem_hanselmann-cie-solutions_data-analyst_stuttgart"
   },
   {
-    "slug": "forward-deployed-engineer-german-speaking-king_cologne",
-    "title": "Forward Deployed Engineer - German Speaking",
-    "company": "Happyrobot.ai",
-    "job_id": "sem_happyrobot-ai_forward-deployed-engineer-german-speaking_cologne"
-  },
-  {
-    "slug": "forward-deployed-engineer-german-speaking-aking_munich",
-    "title": "Forward Deployed Engineer - German Speaking",
-    "company": "Happyrobot.ai",
-    "job_id": "sem_happyrobot-ai_forward-deployed-engineer-german-speaking_munich"
-  },
-  {
     "slug": "it-business-intelligence-professional-w-m-d-rofessional_",
     "title": "IT Business Intelligence Professional (w/m/d)",
     "company": "Harry-Brot Group SE & Co. KG",
     "job_id": "sem_harry-brot-group-kg_it-business-intelligence-professional_"
-  },
-  {
-    "slug": "chief-information-security-officer-ciso--ciso_munich",
-    "title": "Chief Information Security Officer (CISO)",
-    "company": "Hawk",
-    "job_id": "sem_hawk_chief-information-security-officer-ciso_munich"
   },
   {
     "slug": "cloud-devops-engineer-m-w-d-er_ulm-donau",
@@ -3900,6 +3858,12 @@
     "job_id": "sem_heraeus-business-solutions-hrdirekt_werkstudent-data-ai-group-procurement_hanau"
   },
   {
+    "slug": "ai-machine-learning-engineer-m-w-d-pullach-h-im-isartal",
+    "title": "AI & Machine Learning Engineer (m/w/d), Pullach",
+    "company": "HERMES Arzneimittel Holding GmbH",
+    "job_id": "sem_hermes-arzneimittel-holding_ai-machine-learning-engineer-pullach_pullach-im-isartal"
+  },
+  {
     "slug": "business-intelligence-engineer-analytics-engineer-m-w-d-gunz-m-altm-hlsee",
     "title": "Business Intelligence Engineer/Analytics Engineer (m/w/d), Gunzenhausen",
     "company": "Hetzner Online GmbH",
@@ -3982,12 +3946,6 @@
     "title": "Expert Customer Data Analyst (m/w/d), Ismaning",
     "company": "HSE",
     "job_id": "sem_hse_expert-customer-data-analyst-ismaning_ismaning"
-  },
-  {
-    "slug": "ai-engineer-hf-rance-france",
-    "title": "AI Engineer - HF",
-    "company": "Hubvisory",
-    "job_id": "sem_hubvisory_ai-engineer-hf_paris-le-de-france-france"
   },
   {
     "slug": "open-source-machine-learning-engineer-emea-remote-paris-france",
@@ -4080,12 +4038,6 @@
     "job_id": "sem_ictjob-be_cream-consulting-data-engineer_be-be100"
   },
   {
-    "slug": "kwery-allround-system-engineer-eer_be-be251",
-    "title": "Kwery - Allround System Engineer",
-    "company": "ictjob.be",
-    "job_id": "sem_ictjob-be_kwery-allround-system-engineer_be-be251"
-  },
-  {
     "slug": "kwery-it-system-engineer-eer_be-be258",
     "title": "Kwery - IT System Engineer",
     "company": "ictjob.be",
@@ -4116,6 +4068,12 @@
     "job_id": "sem_ifm-group-services_data-scientist_essen-ruhr"
   },
   {
+    "slug": "praktikum-controlling-business-intelligence-m-w-d-nce_tettnang",
+    "title": "Praktikum Controlling (Business Intelligence) (m/w/d)",
+    "company": "ifm group services gmbh",
+    "job_id": "sem_ifm-group-services_praktikum-controlling-business-intelligence_tettnang"
+  },
+  {
     "slug": "junior-applied-ai-engineer-s-la-d-fense",
     "title": "Junior Applied AI Engineer",
     "company": "ILLUIN Technology",
@@ -4126,6 +4084,12 @@
     "title": "Architecte Backup et responsable de la Product Unit Backup - FREELANCE",
     "company": "ImaginePartners",
     "job_id": "sem_imaginepartners_architecte-backup-et-responsable-de-la-product-unit-backup-freelance_ch-tillon"
+  },
+  {
+    "slug": "contr-leur-de-gestion-finance-services-h-f-freelance-_saint-denis",
+    "title": "Contr\u00f4leur de gestion Finance Services (H/F) - FREELANCE",
+    "company": "ImaginePartners",
+    "job_id": "sem_imaginepartners_contr-leur-de-gestion-finance-services-h-f-freelance_saint-denis"
   },
   {
     "slug": "werkstudent-m-w-d-zur-einf-hrung-eines-ki-gest-tzten-qualit--ki_ammerbuch",
@@ -4284,10 +4248,28 @@
     "job_id": "sem_intercom_technical-support-engineer_dublin-ireland"
   },
   {
+    "slug": "it-support-associate-buenos-aires-dwide-remote",
+    "title": "IT Support Associate - Buenos Aires",
+    "company": "Interlaced",
+    "job_id": "sem_interlaced_it-support-associate-buenos-aires_worldwide-remote"
+  },
+  {
+    "slug": "intescia-data-scientist-h-f-stage-master-ii-6-mois-loire-france",
+    "title": "INTESCIA - DATA SCIENTIST (H/F) - Stage MASTER II (6 mois)",
+    "company": "INTESCIA GROUP",
+    "job_id": "sem_intescia-group_intescia-data-scientist-h-f-stage-master-ii-6-mois_carquefou-pays-de-la-loire-france"
+  },
+  {
     "slug": "data-engineer-m-w-d-inz-am-rhein",
     "title": "Data Engineer (m/w/d)",
     "company": "Investitions- und Strukturbank (ISB)",
     "job_id": "sem_investitions-und-strukturbank-isb_data-engineer_mainz-am-rhein"
+  },
+  {
+    "slug": "developpeur-full-stack-ia-h-f-h-f_fr-fr101",
+    "title": "Developpeur Full Stack / IA (H/F)",
+    "company": "iPepper",
+    "job_id": "sem_ipepper_developpeur-full-stack-ia-h-f_fr-fr101"
   },
   {
     "slug": "ml-ai-engineer-h-f-h-f_fr-fri12",
@@ -4332,12 +4314,6 @@
     "job_id": "sem_it-excelsus_business-intelligence-experte-in-festanstellung_frankfurt-am-main"
   },
   {
-    "slug": "data-engineer-gent-ent_be-be234",
-    "title": "Data Engineer - Gent",
-    "company": "IT-Planet",
-    "job_id": "sem_it-planet_data-engineer-gent_be-be234"
-  },
-  {
     "slug": "it-planet-data-scientist-ai-st-ai_be-be1",
     "title": "IT-Planet - Data Scientist AI",
     "company": "IT-Planet",
@@ -4356,22 +4332,10 @@
     "job_id": "sem_jenoptik_data-scientist_jena"
   },
   {
-    "slug": "categorymanager-ger_be-be256",
-    "title": "Categorymanager",
-    "company": "Jobat",
-    "job_id": "sem_jobat_categorymanager_be-be256"
-  },
-  {
     "slug": "architect-customer-demos-key-accounts-english-german-korean-_netherlands",
     "title": "Architect \u2013 Customer Demos & Key Accounts \u2013 English, German, Korean",
     "company": "Jobgether",
     "job_id": "sem_jobgether_architect-customer-demos-key-accounts-english-german-korean_netherlands"
-  },
-  {
-    "slug": "duales-studium-m-w-d-data-science-und-k-nstliche-intelligenz-027_konstanz",
-    "title": "Duales Studium (m/w/d) Data Science und K\u00fcnstliche Intelligenz (B.Sc.) in Konstanz 2027",
-    "company": "K\u00f6rber Supply Chain Logistics GmbH",
-    "job_id": "sem_k-rber-supply-chain-logistics_duales-studium-data-science-und-k-nstliche-intelligenz-b-sc-in-konstanz-2027_konstanz"
   },
   {
     "slug": "werkstudent-m-w-d-data-engineering-ng_osnabr-ck",
@@ -4416,6 +4380,12 @@
     "job_id": "sem_ka-resources_sap-bi-business-intelligence-entwickler-engineer-bei-innovativem-logistikkonzern-in-karlsr_karlsruhe-baden"
   },
   {
+    "slug": "genai-engineer-h-f-h-f_fr-fr101",
+    "title": "GenAI Engineer (H/F)",
+    "company": "Kaino",
+    "job_id": "sem_kaino_genai-engineer-h-f_fr-fr101"
+  },
+  {
     "slug": "business-intelligence-experts-w-m-d-erts_hamburg",
     "title": "Business Intelligence Experts (w/m/d)",
     "company": "Kaiser Personalberatung GmbH",
@@ -4438,6 +4408,12 @@
     "title": "Praktikant Business Intelligence - Marktforschung (m/w/d)",
     "company": "Kaufland Dienstleistung GmbH & Co. KG",
     "job_id": "sem_kaufland-dienstleistung-kg_praktikant-business-intelligence-marktforschung_neckarsulm"
+  },
+  {
+    "slug": "product-manager-ai--netherlands",
+    "title": "Product Manager AI",
+    "company": "Keylane",
+    "job_id": "sem_keylane_product-manager-ai_utrecht-netherlands"
   },
   {
     "slug": "data-engineer-m-w-d-gineer_b-nen",
@@ -4638,6 +4614,12 @@
     "job_id": "sem_leicht-digital_it-administrator-in-microsoft-365-intune-f-r-non-profits_berlin"
   },
   {
+    "slug": "platform-devops-engineer-rance-france",
+    "title": "Platform / DevOps Engineer",
+    "company": "Lemonway",
+    "job_id": "sem_lemonway_platform-devops-engineer_paris-le-de-france-france"
+  },
+  {
     "slug": "founder-s-associate-intern-intern_paris",
     "title": "Founder's Associate (Intern)",
     "company": "Lemrock",
@@ -4702,6 +4684,12 @@
     "title": "Data Scientist / Machine Learning Engineer (m/w/d) | Healthcare & Life Science",
     "company": "Limebit GmbH",
     "job_id": "sem_limebit_data-scientist-machine-learning-engineer-healthcare-life-science_berlin"
+  },
+  {
+    "slug": "product-builder-intern-growth-jan-mar-2027--2027_berlin",
+    "title": "Product Builder Intern - Growth (Jan-Mar 2027)",
+    "company": "Liqid Lig",
+    "job_id": "sem_liqid-lig_product-builder-intern-growth-jan-mar-2027_berlin"
   },
   {
     "slug": "werkstudent-ai-machine-learning-m-w-d-en-bei-trier",
@@ -4798,5 +4786,17 @@
     "title": "Junior Softwareentwickler*in (m/w/d) Erforschung KI-Anwendungen",
     "company": "Lovion GmbH",
     "job_id": "sem_lovion_junior-softwareentwickler-in-erforschung-ki-anwendungen_dortmund"
+  },
+  {
+    "slug": "werkstudent-in-m-w-d-erforschung-ki-anwendungen-gen_dortmund",
+    "title": "Werkstudent*in (m/w/d) Erforschung KI-Anwendungen",
+    "company": "Lovion GmbH",
+    "job_id": "sem_lovion_werkstudent-in-erforschung-ki-anwendungen_dortmund"
+  },
+  {
+    "slug": "stage-de-fin-d-tudes-en-ing-nierie-logicielle-et-ia-appliqu--_toulouse-31",
+    "title": "Stage de fin d\u2019\u00e9tudes en ing\u00e9nierie logicielle et IA appliqu\u00e9e aux tests automobiles",
+    "company": "Lucid Motors",
+    "job_id": "sem_lucid-motors_stage-de-fin-d-tudes-en-ing-nierie-logicielle-et-ia-appliqu-e-aux-tests-automobiles_toulouse-31"
   }
 ]
