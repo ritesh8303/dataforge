@@ -44,8 +44,12 @@ jobs:
         env:
           BRONZE_BUCKET: dataforge-bronze-dev-366945363779
           LOCAL_RUN: "false"
+        # EURES sometimes redirects every request to its outage page
+        # (sorry.ec.europa.eu, HTTP 403) for a few minutes. Retry with a
+        # pause instead of failing the whole run on a short outage.
         run: |
-          python -c "
+          for attempt in 1 2 3; do
+            if python -c "
           import sys
           sys.path.append('src')
           import ingest_eures
@@ -53,4 +57,13 @@ jobs:
           print(result)
           if result.get('statusCode') != 200:
             raise SystemExit(f\"EURES ingest failed: {result}\")
-          "
+          "; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "EURES attempt $attempt failed; retrying in 120s"
+              sleep 120
+            fi
+          done
+          echo "EURES ingest failed after 3 attempts"
+          exit 1
