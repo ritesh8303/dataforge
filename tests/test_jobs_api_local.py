@@ -129,3 +129,28 @@ def test_jobs_api_filters(mock_s3):
 
 if __name__ == "__main__":
     test_jobs_api_filters()
+
+
+@patch("jobs_api.MAX_BODY_BYTES", 1500)
+@patch("jobs_api.s3")
+def test_jobs_api_caps_response_size(mock_s3):
+    """Large pages are trimmed to stay under the Lambda payload limit."""
+    mock_obj = MagicMock()
+    mock_obj["Body"].read.return_value = MOCK_CSV.encode("utf-8")
+    mock_s3.get_object.return_value = mock_obj
+
+    res = lambda_handler({"queryStringParameters": {"limit": "2000"}}, None)
+    assert res["statusCode"] == 200
+    assert len(res["body"].encode("utf-8")) <= 1500
+    body = json.loads(res["body"])
+    assert 1 <= len(body["jobs"]) < 5
+    assert body["kpis"]["truncated"] is True
+    assert body["kpis"]["size_capped"] is True
+    assert body["kpis"]["returned"] == len(body["jobs"])
+
+    # The next page continues where the trimmed page stopped.
+    nxt = lambda_handler(
+        {"queryStringParameters": {"limit": "2000", "offset": str(len(body["jobs"]))}}, None
+    )
+    ids = [j["job_id"] for j in body["jobs"]] + [j["job_id"] for j in json.loads(nxt["body"])["jobs"]]
+    assert len(set(ids)) == len(ids)

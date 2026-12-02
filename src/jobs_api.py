@@ -10,6 +10,9 @@ s3 = boto3.client("s3")
 _cache = {"data": None, "ts": 0}
 CACHE_TTL = 300  # 5 minutes
 MAX_LIMIT = 2000
+# Lambda rejects responses over 6 MB (RequestEntityTooLarge -> API 502).
+# Keep a margin for headers and API Gateway encoding.
+MAX_BODY_BYTES = 5_500_000
 
 CORS_HEADERS = {
     "Access-Control-Allow-Origin": os.environ.get("ALLOWED_ORIGIN", "*"),
@@ -242,23 +245,38 @@ def _handle(event):
     today = __import__("datetime").date.today().isoformat()
     filtered_count = len(jobs)
     page = jobs[offset : offset + limit]
-    returned_count = len(page)
-    has_more = (offset + returned_count) < filtered_count
-    kpis = {
+    full_page_count = len(page)
+    base_kpis = {
         "total": len(all_jobs),
         "new_today": sum(1 for j in all_jobs if j.get("date_added", "") == today),
         "remote": sum(1 for j in all_jobs if _job_work_style(j) == "remote"),
         "filtered": filtered_count,
-        "returned": returned_count,
-        "truncated": has_more,
         "offset": offset,
         "limit": limit,
         "requested_limit": requested_limit,
-        "applied_limit": limit,
     }
+    cached_at = _cache.get(cache_key + "_ts", 0)
+
+    def _render(rows):
+        returned_count = len(rows)
+        kpis = dict(
+            base_kpis,
+            returned=returned_count,
+            truncated=(offset + returned_count) < filtered_count,
+            applied_limit=returned_count if returned_count < full_page_count else limit,
+            size_capped=returned_count < full_page_count,
+        )
+        return json.dumps({"jobs": rows, "kpis": kpis, "cached_at": cached_at})
+
+    body = _render(page)
+    # Shrink the page until the response fits; callers continue with offset.
+    while len(body.encode("utf-8")) > MAX_BODY_BYTES and len(page) > 1:
+        ratio = MAX_BODY_BYTES / len(body.encode("utf-8"))
+        page = page[: max(1, min(len(page) - 1, int(len(page) * ratio * 0.95)))]
+        body = _render(page)
 
     return {
         "statusCode": 200,
         "headers": CORS_HEADERS,
-        "body": json.dumps({"jobs": page, "kpis": kpis, "cached_at": _cache.get(cache_key + "_ts", 0)}),
+        "body": body,
     }
