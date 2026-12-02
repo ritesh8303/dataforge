@@ -49,10 +49,23 @@ resource "aws_iam_role_policy" "sfn_pipeline" {
   policy = data.aws_iam_policy_document.sfn_invoke.json
 }
 
+# Express workflows keep no execution history unless logging is on.
+# ERROR level records only failed runs, so cost stays near zero.
+resource "aws_cloudwatch_log_group" "sfn_medallion" {
+  name              = "/aws/vendedlogs/states/dataforge-medallion-express"
+  retention_in_days = 14
+}
+
 resource "aws_sfn_state_machine" "medallion" {
   name     = "dataforge-medallion-express"
   role_arn = aws_iam_role.sfn_pipeline.arn
   type     = "EXPRESS"
+
+  logging_configuration {
+    log_destination        = "${aws_cloudwatch_log_group.sfn_medallion.arn}:*"
+    include_execution_data = true
+    level                  = "ERROR"
+  }
 
   definition = jsonencode({
     Comment = "DataForge medallion thin proof: Silver SCD2 then Gold (ingest stays EventBridge-scheduled)"

@@ -1,0 +1,54 @@
+name: Link Health Check
+
+# Probes the apply links of current product jobs and writes link_health.csv
+# to the Gold bucket. The next Gold run merges it into the trust labels
+# (alive / stale / dead). Weekly and rate-limited to stay polite to employers.
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # Mondays 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max jobs to probe"
+        required: false
+        default: "2000"
+
+permissions:
+  id-token: write   # OIDC token for AWS role assumption
+  contents: read
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GOLD_BUCKET: dataforge-gold-dev-366945363779
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::366945363779:role/dataforge-github-actions-dev
+          aws-region: eu-central-1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Download current Gold jobs
+        run: |
+          mkdir -p data/gold
+          aws s3 cp "s3://${GOLD_BUCKET}/all_jobs.csv" data/gold/all_jobs.csv
+
+      - name: Probe apply links
+        run: |
+          python scripts/check_apply_links.py \
+            --csv data/gold/all_jobs.csv \
+            --out data/gold/link_health.csv \
+            --product-only \
+            --limit "${{ github.event.inputs.limit || '2000' }}" \
+            --delay 0.5
+
+      - name: Upload link_health.csv to Gold
+        run: aws s3 cp data/gold/link_health.csv "s3://${GOLD_BUCKET}/link_health.csv"

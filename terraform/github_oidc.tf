@@ -45,6 +45,7 @@ resource "aws_iam_role" "github_actions" {
 # Least privilege for the two workflows that touch AWS:
 #  - eures_scraper.yml writes Bronze parquet
 #  - publish_gold.yml downloads Gold CSVs
+#  - link_health.yml writes only gold/link_health.csv
 resource "aws_iam_role_policy" "github_actions" {
   name = "dataforge-github-actions-s3"
   role = aws_iam_role.github_actions.id
@@ -67,6 +68,12 @@ resource "aws_iam_role_policy" "github_actions" {
         Effect   = "Allow"
         Action   = ["s3:GetObject"]
         Resource = "${module.s3_gold.arn}/*"
+      },
+      {
+        Sid      = "GoldLinkHealthWrite"
+        Effect   = "Allow"
+        Action   = ["s3:PutObject"]
+        Resource = "${module.s3_gold.arn}/link_health.csv"
       },
       {
         Sid    = "ListBuckets"
