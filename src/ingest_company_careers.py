@@ -1039,7 +1039,7 @@ def lambda_handler(event, context):
         if col not in df.columns:
             df[col] = False if col == "remote" else ""
 
-    for col in df.select_dtypes(include="object").columns:
+    for col in df.select_dtypes(include=["object", "string"]).columns:
         df[col] = df[col].fillna("").astype(str)
     df["remote"] = df["remote"].fillna(False).astype(bool)
     df["ingested_at"] = datetime.now(timezone.utc).isoformat()

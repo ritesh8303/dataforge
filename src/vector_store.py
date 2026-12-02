@@ -30,6 +30,14 @@ def _job_id(row: dict[str, Any]) -> str:
     return str(row.get("job_id") or row.get("id") or "")
 
 
+
+def _lance_table_names(db) -> set:
+    """Table names across LanceDB versions (list_tables() replaces deprecated table_names())."""
+    if hasattr(db, "list_tables"):
+        listing = db.list_tables()
+        return set(getattr(listing, "tables", listing))
+    return set(db.table_names())
+
 class VectorStore:
     """Upsert / search job embedding vectors."""
 
@@ -42,7 +50,7 @@ class VectorStore:
         if self.uri and HAS_LANCEDB:
             try:
                 self._db = lancedb.connect(self.uri)
-                names = set(self._db.table_names())
+                names = _lance_table_names(self._db)
                 if self.table_name in names:
                     self._table = self._db.open_table(self.table_name)
                     self._hydrate_memory_from_table()
@@ -100,7 +108,7 @@ class VectorStore:
         if self._db is not None and count:
             rows = list(self._memory.values())
             try:
-                existing = set(self._db.table_names())
+                existing = _lance_table_names(self._db)
                 if self.table_name in existing:
                     self._db.drop_table(self.table_name)
                 self._table = self._db.create_table(self.table_name, data=rows, mode="overwrite")

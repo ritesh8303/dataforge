@@ -167,7 +167,7 @@ def validate_live_api(stats: dict, errors: list) -> None:
     print("\n=== LIVE METRICS API ===")
     import urllib.request
 
-    url = "https://2aww80hwgj.execute-api.eu-central-1.amazonaws.com/"
+    url = "https://xy9g3m33wj.execute-api.eu-central-1.amazonaws.com/"
     try:
         data = json.loads(urllib.request.urlopen(url, timeout=30).read())
     except Exception as e:

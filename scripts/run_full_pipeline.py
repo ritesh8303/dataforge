@@ -125,8 +125,8 @@ def main():
     import urllib.request
 
     for label, url in [
-        ("metrics", "https://2aww80hwgj.execute-api.eu-central-1.amazonaws.com/"),
-        ("jobs", "https://2amv4immb0.execute-api.eu-central-1.amazonaws.com/?limit=1"),
+        ("metrics", "https://xy9g3m33wj.execute-api.eu-central-1.amazonaws.com/"),
+        ("jobs", "https://br1sodhn2e.execute-api.eu-central-1.amazonaws.com/?limit=1"),
     ]:
         try:
             data = json.loads(urllib.request.urlopen(url, timeout=30).read())

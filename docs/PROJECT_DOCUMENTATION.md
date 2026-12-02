@@ -809,7 +809,7 @@ See Section 3.7. Gold is **denormalized analytics export**, not normalized relat
 
 ### 7.1 Metrics API
 
-**Base URL:** `https://2aww80hwgj.execute-api.eu-central-1.amazonaws.com/`  
+**Base URL:** `https://xy9g3m33wj.execute-api.eu-central-1.amazonaws.com/`  
 **Lambda:** `dataforge-metrics`  
 **Methods:** `GET`, `OPTIONS`
 
@@ -854,7 +854,7 @@ No required parameters.
 
 ### 7.2 Jobs API
 
-**Base URL:** `https://2amv4immb0.execute-api.eu-central-1.amazonaws.com/`  
+**Base URL:** `https://br1sodhn2e.execute-api.eu-central-1.amazonaws.com/`  
 **Lambda:** `dataforge-jobs-api`  
 **Methods:** `GET`, `OPTIONS`
 

@@ -801,7 +801,7 @@ def process_scd_type_2(
                 "SILVER_READ_ANOMALY: Silver partition files exist on S3 but no rows "
                 "were loaded. Refusing initial-load overwrite."
             )
-        for col in bronze_df.select_dtypes(include="object").columns:
+        for col in bronze_df.select_dtypes(include=["object", "string"]).columns:
             bronze_df[col] = bronze_df[col].astype(str)
         wr.s3.to_parquet(
             df=bronze_df.drop(columns=["is_current"], errors="ignore"),
@@ -901,7 +901,7 @@ def process_scd_type_2(
     active_df = pd.concat([unchanged_silver, new_inserts], ignore_index=True)
     active_df = active_df.sort_values(by=["job_id", "scd_start_date"], ascending=[True, False])
     active_df = active_df.drop_duplicates(subset=["job_id"], keep="first")
-    for col in active_df.select_dtypes(include="object").columns:
+    for col in active_df.select_dtypes(include=["object", "string"]).columns:
         active_df[col] = active_df[col].astype(str)
 
     wr.s3.to_parquet(
@@ -913,7 +913,7 @@ def process_scd_type_2(
 
     # Append newly expired records to False partition
     if not expired_records.empty:
-        for col in expired_records.select_dtypes(include="object").columns:
+        for col in expired_records.select_dtypes(include=["object", "string"]).columns:
             expired_records[col] = expired_records[col].astype(str)
         wr.s3.to_parquet(
             df=expired_records.drop(columns=["is_current"], errors="ignore"),
