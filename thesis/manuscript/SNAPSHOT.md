@@ -1,0 +1,1 @@
+Snapshot of `D:\DataForge_Thesis_for_Claude\final_submission\`, taken 5 Dec 2026. The working copy is still edited there; this folder is refreshed at each milestone (see `../process/10_thesis_changelog.md`).

@@ -1,0 +1,302 @@
+[
+  {
+    "query_id": "v3_skills_01",
+    "category": "skills",
+    "constraint": null,
+    "query_text": "Entry-level data analyst role using SQL and Python to build dashboards and reports"
+  },
+  {
+    "query_id": "v3_skills_02",
+    "category": "skills",
+    "constraint": null,
+    "query_text": "Junior data engineer building ETL pipelines with Python, SQL and Airflow in the cloud"
+  },
+  {
+    "query_id": "v3_skills_03",
+    "category": "skills",
+    "constraint": null,
+    "query_text": "Machine learning engineer role training and deploying models with PyTorch or scikit-learn"
+  },
+  {
+    "query_id": "v3_skills_04",
+    "category": "skills",
+    "constraint": null,
+    "query_text": "Business intelligence analyst working with Power BI or Tableau and SQL reporting"
+  },
+  {
+    "query_id": "v3_skills_05",
+    "category": "skills",
+    "constraint": null,
+    "query_text": "Data scientist role doing statistics, experimentation and predictive modelling in Python"
+  },
+  {
+    "query_id": "v3_skills_06",
+    "category": "skills",
+    "constraint": null,
+    "query_text": "Analytics engineer modelling data with dbt and SQL in a modern data warehouse"
+  },
+  {
+    "query_id": "v3_skills_07",
+    "category": "skills",
+    "constraint": null,
+    "query_text": "NLP engineer working on text classification and large language models"
+  },
+  {
+    "query_id": "v3_skills_08",
+    "category": "skills",
+    "constraint": null,
+    "query_text": "Backend software engineer in Python building APIs and data services"
+  },
+  {
+    "query_id": "v3_skills_09",
+    "category": "skills",
+    "constraint": null,
+    "query_text": "MLOps engineer automating model training and deployment with Docker and Kubernetes"
+  },
+  {
+    "query_id": "v3_skills_10",
+    "category": "skills",
+    "constraint": null,
+    "query_text": "Product analyst using SQL and A/B testing to improve a consumer app"
+  },
+  {
+    "query_id": "v3_seniority_01",
+    "category": "seniority",
+    "constraint": "working student",
+    "query_text": "Working student job in data analytics alongside my master's studies"
+  },
+  {
+    "query_id": "v3_seniority_02",
+    "category": "seniority",
+    "constraint": "working student",
+    "query_text": "Werkstudent position in software or data engineering, about 20 hours a week"
+  },
+  {
+    "query_id": "v3_seniority_03",
+    "category": "seniority",
+    "constraint": "working student",
+    "query_text": "Part-time student job in machine learning or AI while I study"
+  },
+  {
+    "query_id": "v3_seniority_04",
+    "category": "seniority",
+    "constraint": "working student",
+    "query_text": "Working student role in business intelligence or reporting"
+  },
+  {
+    "query_id": "v3_seniority_05",
+    "category": "seniority",
+    "constraint": "internship",
+    "query_text": "Internship in data science for a master's student"
+  },
+  {
+    "query_id": "v3_seniority_06",
+    "category": "seniority",
+    "constraint": "internship",
+    "query_text": "Data engineering internship (Praktikum) for three to six months"
+  },
+  {
+    "query_id": "v3_seniority_07",
+    "category": "seniority",
+    "constraint": "internship",
+    "query_text": "Machine learning internship working on real production models"
+  },
+  {
+    "query_id": "v3_seniority_08",
+    "category": "seniority",
+    "constraint": "junior",
+    "query_text": "Junior data analyst position for someone with about one year of experience"
+  },
+  {
+    "query_id": "v3_seniority_09",
+    "category": "seniority",
+    "constraint": "junior",
+    "query_text": "Graduate or entry-level role as a data engineer"
+  },
+  {
+    "query_id": "v3_seniority_10",
+    "category": "seniority",
+    "constraint": "junior",
+    "query_text": "Junior software engineer role in a data or AI team"
+  },
+  {
+    "query_id": "v3_language_01",
+    "category": "language",
+    "constraint": "English",
+    "query_text": "Data analyst job where the working language is English and no German is required"
+  },
+  {
+    "query_id": "v3_language_02",
+    "category": "language",
+    "constraint": "English",
+    "query_text": "English-speaking machine learning engineer role"
+  },
+  {
+    "query_id": "v3_language_03",
+    "category": "language",
+    "constraint": "English",
+    "query_text": "Data engineer position in an international team that works in English"
+  },
+  {
+    "query_id": "v3_language_04",
+    "category": "language",
+    "constraint": "English",
+    "query_text": "Software engineer role for an English speaker without German skills"
+  },
+  {
+    "query_id": "v3_language_05",
+    "category": "language",
+    "constraint": "English",
+    "query_text": "BI analyst job with English as the company language"
+  },
+  {
+    "query_id": "v3_language_06",
+    "category": "language",
+    "constraint": "German",
+    "query_text": "Data analyst role for someone with fluent German (C1)"
+  },
+  {
+    "query_id": "v3_language_07",
+    "category": "language",
+    "constraint": "German",
+    "query_text": "Deutschsprachige Stelle als Data Analyst oder BI Analyst"
+  },
+  {
+    "query_id": "v3_language_08",
+    "category": "language",
+    "constraint": "German",
+    "query_text": "Data engineer job where German is the main working language"
+  },
+  {
+    "query_id": "v3_language_09",
+    "category": "language",
+    "constraint": "German",
+    "query_text": "Machine-Learning-Entwickler mit sehr guten Deutschkenntnissen"
+  },
+  {
+    "query_id": "v3_language_10",
+    "category": "language",
+    "constraint": "German",
+    "query_text": "Customer or support analytics role that requires German and English"
+  },
+  {
+    "query_id": "v3_location_01",
+    "category": "location",
+    "constraint": "Berlin",
+    "query_text": "Data analyst job in Berlin"
+  },
+  {
+    "query_id": "v3_location_02",
+    "category": "location",
+    "constraint": "Berlin",
+    "query_text": "Machine learning engineer working on-site or hybrid in Berlin"
+  },
+  {
+    "query_id": "v3_location_03",
+    "category": "location",
+    "constraint": "Berlin",
+    "query_text": "Data engineering role based in Berlin"
+  },
+  {
+    "query_id": "v3_location_04",
+    "category": "location",
+    "constraint": "Munich",
+    "query_text": "Data scientist position in Munich (Muenchen)"
+  },
+  {
+    "query_id": "v3_location_05",
+    "category": "location",
+    "constraint": "Hamburg",
+    "query_text": "Data or BI analyst role in Hamburg"
+  },
+  {
+    "query_id": "v3_location_06",
+    "category": "location",
+    "constraint": "Frankfurt",
+    "query_text": "Data analyst or data engineer in Frankfurt am Main"
+  },
+  {
+    "query_id": "v3_location_07",
+    "category": "location",
+    "constraint": "Cologne",
+    "query_text": "Data job in Cologne (Koeln)"
+  },
+  {
+    "query_id": "v3_location_08",
+    "category": "location",
+    "constraint": "London",
+    "query_text": "Data analyst or analytics engineer role in London"
+  },
+  {
+    "query_id": "v3_location_09",
+    "category": "location",
+    "constraint": "remote",
+    "query_text": "Fully remote data engineering job"
+  },
+  {
+    "query_id": "v3_location_10",
+    "category": "location",
+    "constraint": "remote Germany",
+    "query_text": "Remote machine learning role open to people living in Germany"
+  },
+  {
+    "query_id": "v3_visa_01",
+    "category": "visa",
+    "constraint": "visa sponsorship",
+    "query_text": "Data analyst job in Germany that offers visa sponsorship"
+  },
+  {
+    "query_id": "v3_visa_02",
+    "category": "visa",
+    "constraint": "Blue Card",
+    "query_text": "Data engineer role where the employer supports an EU Blue Card"
+  },
+  {
+    "query_id": "v3_visa_03",
+    "category": "visa",
+    "constraint": "relocation and visa support",
+    "query_text": "Machine learning engineer job with relocation and visa support"
+  },
+  {
+    "query_id": "v3_visa_04",
+    "category": "visa",
+    "constraint": "visa sponsorship",
+    "query_text": "Software engineer role that sponsors work visas for non-EU candidates"
+  },
+  {
+    "query_id": "v3_visa_05",
+    "category": "visa",
+    "constraint": "work permit support",
+    "query_text": "Data scientist position where the company helps with the work permit"
+  },
+  {
+    "query_id": "v3_visa_06",
+    "category": "visa",
+    "constraint": "visa sponsorship",
+    "query_text": "BI analyst job open to international applicants who need sponsorship"
+  },
+  {
+    "query_id": "v3_visa_07",
+    "category": "visa",
+    "constraint": "visa support",
+    "query_text": "Data role with visa support for applicants from outside the EU"
+  },
+  {
+    "query_id": "v3_visa_08",
+    "category": "visa",
+    "constraint": "relocation support",
+    "query_text": "Analytics engineer role that offers a relocation package"
+  },
+  {
+    "query_id": "v3_visa_09",
+    "category": "visa",
+    "constraint": "visa sponsorship",
+    "query_text": "Backend or data platform engineer job with visa sponsorship in Europe"
+  },
+  {
+    "query_id": "v3_visa_10",
+    "category": "visa",
+    "constraint": "visa sponsorship",
+    "query_text": "Product analyst role with sponsorship for a residence permit"
+  }
+]

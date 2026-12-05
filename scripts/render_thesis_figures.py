@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FIG_DIR = ROOT / "docs" / "thesis" / "latex" / "figures"
+FIG_DIR = ROOT / "thesis" / "legacy" / "latex" / "figures"
 PACKAGING_PATH = ROOT / "evals" / "results" / "matching_eval_packaging.json"
 CI_PATH = ROOT / "evals" / "results" / "matching_eval.json"
 
@@ -140,8 +140,8 @@ def main() -> int:
 
     # Keep Overleaf pack copies in sync when present
     for alt in (
-        ROOT / "docs" / "thesis" / "_overleaf_pack" / "figures",
-        ROOT / "docs" / "thesis" / "dist" / "ue_thesis_overleaf" / "figures",
+        ROOT / "thesis" / "legacy" / "_archive" / "overleaf_pack" / "figures",
+        ROOT / "thesis" / "legacy" / "dist" / "ue_thesis_overleaf" / "figures",
     ):
         if alt.exists() or (alt.parent.exists()):
             alt.mkdir(parents=True, exist_ok=True)

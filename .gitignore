@@ -22,18 +22,34 @@ terraform/modules/lambda/*.zip
 # Installed pip packages bundled into src/ for Lambda deployment
 src/*.dist-info/
 src/annotated_types/
+src/anyio/
 src/certifi/
 src/charset_normalizer/
+src/fastapi/
 src/idna/
+src/mangum/
 src/pydantic/
 src/pydantic_core/
 src/requests/
+src/sniffio/
+src/starlette/
 src/typing_extensions.py
 src/typing_inspection/
 src/urllib3/
 src/bin/
 src/*.so
 src/*.pyd
+
+# LaTeX / local thesis build noise (sources + PDFs kept)
+docs/thesis/overleaf/*.aux
+docs/thesis/overleaf/*.log
+docs/thesis/overleaf/*.toc
+docs/thesis/overleaf/*.lof
+docs/thesis/overleaf/*.lot
+docs/thesis/overleaf/*.out
+docs/thesis/overleaf/*.blg
+docs/thesis/overleaf/compile*.log
+docs/thesis/overleaf/bib.log
 
 # Local pipeline outputs (small Gold aggregates in data/gold/ are committed intentionally)
 data/bronze/
@@ -74,3 +90,12 @@ dbt/.user.yml
 
 # Never vendor requests into Lambda zip (shadows AWSSDKPandas layer)
 src/requests/
+
+all-keys-do-not-commit.env
+
+# local key files
+apikey.env
+*.env
+
+# Full live Jobs API dump for v3 (large; frozen snapshot is in git)
+evals/data/v3/live_all_jobs_raw_v3.json

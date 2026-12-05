@@ -72,6 +72,6 @@ Heuristic beats dense (+0.05) on **8 / 103** queries; BM25 beats dense on **8 / 
 
 ## Related artefacts
 
-- Bar chart: `docs/thesis/latex/figures/rq3_comparison.svg`
-- PNG: `docs/thesis/latex/figures/rq3_bars.png` via `py -3 scripts/render_thesis_figures.py --source packaging`
+- Bar chart: `thesis/legacy/latex/figures/rq3_comparison.svg`
+- PNG: `thesis/legacy/latex/figures/rq3_bars.png` via `py -3 scripts/render_thesis_figures.py --source packaging`
 - Enrichment rules (same fixture pass): field/seniority macro-F1 = 1.0 (consistency check), visa macro-F1 = 0.77
