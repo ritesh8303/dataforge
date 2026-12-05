@@ -1,0 +1,158 @@
+%% IEEE conference paper — Proposal Revised 2.0 / DataForge
+%% Format: IEEEtran [conference] (IEEE Author Center conference template).
+%% v3 DRAFT (5 Dec 2026): method updated to the v3 evaluation; results, discussion and conclusion
+%% are filled in after the v3 grades exist. The v2 paper is kept as ieee_paper.tex.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{url}
+\usepackage{booktabs}
+
+\begin{document}
+
+\title{When Semantic Job Matching Helps, and When It Does Not:\\
+Evidence from DataForge}
+
+\author{
+\IEEEauthorblockN{Ritesh Rakesh Jadhav}
+\IEEEauthorblockA{
+\textit{Department of Data Science}\\
+\textit{University of Europe for Applied Sciences}\\
+Potsdam, Germany
+}
+}
+
+\maketitle
+
+\begin{abstract}
+Short job lists help only if hard rules stay visible.
+Meaning-based matching can still promote ads that break city, seniority, language, or visa constraints.
+We study that trade-off on DataForge, a live European early-career data and AI job store built before this study.
+On a frozen snapshot of 500 complete job advertisements and 50 natural seeker queries in five categories, we compare a keyword Career Matching Wizard, term frequency--inverse document frequency (TF-IDF) and OpenAI text-embedding-3-small embeddings, with BM25 as a supplementary control.
+Relevance labels for all 1{,}633 pooled query--job pairs come from a blind language-model judge and are validated against two human raters on a random sample.
+The primary metric is normalized discounted cumulative gain at rank 10 (nDCG@10), tested with paired randomization tests.
+We also count constraint-breaking adverts in each method's top 10 and check language-model enrichment fields against a human reading.
+\textbf{[Results to be added after the v3 grading, December 2026.]}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Information retrieval, job matching, nDCG, semantic embeddings, TF-IDF.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{J}{ob} advertisements in Europe sit across many sites with uneven fields and wording.
+A seeker still needs a short ranked list of suitable roles.
+Keyword methods score shared words and are easy to explain.
+Semantic embeddings compare meaning and can recover paraphrases, but they may underweight hard rules written as short tokens in the advert.
+
+DataForge is the case system: a seeker-facing early-career data and artificial-intelligence job store with a lakehouse backend, a keyword Career Matching Wizard, and an embedding Match path.
+The engineering system is prior work.
+The research claim is a locked comparison of ranking methods.
+
+A pilot set of 103 queries and 96 jobs showed only small, non-significant gaps between the wizard, TF-IDF, and OpenAI embeddings.
+A first full evaluation then turned out to rest on relevance labels produced by a keyword-overlap rule and on cut advert texts, which favours keyword methods by construction.
+This paper therefore reports a repeated evaluation with complete adverts, natural queries and human-validated labels.
+
+The contributions are:
+\begin{enumerate}
+\item a typed comparison of wizard, TF-IDF, BM25 and semantic embeddings on 500 complete adverts;
+\item a labelling design in which a language-model judge is validated against two human raters;
+\item a count of constraint-breaking adverts in each method's short list;
+\item a human check of language-model enrichment fields and a filter-then-rank comparison.
+\end{enumerate}
+The study does not rebuild the lakehouse, compare many model providers, or rank candidates for employers.
+
+\section{Related Work}
+Job recommenders are often grouped into content-based, collaborative, and hybrid families~\cite{alotaibi2012,deruijt2021}.
+Person-job fit models learn joint representations of curricula vitae and ads~\cite{qin2018,zhu2018}.
+Dense document methods have also been used for job postings~\cite{elsafty2018}.
+Sparse retrieval baselines such as TF-IDF and BM25 remain strong when exact tokens matter~\cite{salton1988,robertson2009}, and BM25 is robust when dense models are applied zero-shot to new domains~\cite{thakur2021}.
+Dense job matching improves clearly when the encoder is fine-tuned on job data~\cite{lavi2021}, and recent work applies large language models to job recommendation on large platforms~\cite{wu2024}.
+Sentence embeddings and dense passage retrieval support paraphrase-style ranking~\cite{reimers2019,karpukhin2020}.
+This paper uses nDCG for graded short-list quality~\cite{jarvelin2002}, pooled relevance judgments~\cite{zobel1998} and paired significance testing for information-retrieval comparisons~\cite{smucker2007}.
+Large language models can produce relevance judgments that rank systems similarly to human assessors~\cite{upadhyay2024}, but they can be biased and still need human validation~\cite{faggioli2023,clarke2024}.
+Unlike employer talent-search ranking~\cite{geyik2019}, DataForge provides seeker-facing advice only.
+
+\section{System Under Test}
+DataForge stores public European job ads in Bronze, Silver, and Gold layers and serves a public site and application programming interfaces.
+The Career Matching Wizard uses token overlap with weights of about 60\% skills, 20\% title, and 20\% location.
+The Match path can rank by dense embeddings.
+Language-model enrichment fields exist in the product but are excluded from the main ranking comparison.
+They appear only in the field-correctness check.
+
+\section{Evaluation Method}
+\subsection{Data and Queries}
+From 10{,}875 live adverts, the 4{,}904 data and AI adverts form a pool from which 500 are drawn with fixed quotas for 14 groups (for example working student, visa-related, German-language, Berlin, remote).
+Full text was recovered from the advert page where the stored text was cut; no description in the frozen snapshot is cut (861--19{,}097 characters, median 5{,}295).
+Fifty natural queries are written, ten each for skills, seniority, language, location and visa; two are in German.
+Each constraint query names one hard constraint, such as ``working student'', ``English'', ``Munich'' or ``visa sponsorship''.
+
+\subsection{Ranking Methods}
+\begin{itemize}
+\item \emph{Wizard:} product keyword rule (skills/title/location at 60/20/20);
+\item \emph{TF-IDF:} local TF-IDF cosine ranking over title, location, description and tags;
+\item \emph{BM25} (supplementary): $k_1=1.2$, $b=0.75$~\cite{robertson2009};
+\item \emph{Semantic:} OpenAI text-embedding-3-small~\cite{openai2024} cosine ranking over title, company, location, tags and description (no text cut).
+\end{itemize}
+For RQ3, two further lists filter the semantic ranking by rule-based or by model-extracted fields before ranking.
+
+\subsection{Pooling and Labels}
+The top 10 of all six lists are pooled per query, giving 1{,}633 query--job pairs (390 adverts); every reported score at depth 10 is fully judged.
+Each pair is graded for skill fit (0--3) and, for constraint queries, whether the advert meets, does not meet or does not state the constraint; the final grade is the skill grade if the constraint is met and 0 otherwise.
+GPT-4o grades all pairs blind at temperature 0 from the rubric, the query and the whole advert.
+The author grades a random sample of 350 pairs (70 per category) and an independent second rater grades 150 of them, both before any model grade is seen.
+Cohen's $\kappa$ and the method order on the human sample are reported; if author--model agreement is below $\kappa=0.6$, the human-sample results lead.
+All inputs were frozen with SHA-256 checksums before grading began.
+
+\subsection{Metrics and Significance}
+The primary metric is nDCG@10 with gain $2^{g}-1$; Precision@5 and Recall@20 treat grades $\geq 2$ as relevant.
+The three overall comparisons among wizard, TF-IDF and semantic ranking use a two-sided paired randomization test (100{,}000 sign flips) with Bonferroni correction, a bootstrap 95\% confidence interval and the rank-biserial effect size~\cite{smucker2007}; the Wilcoxon test is a secondary check.
+BM25 comparisons are supplementary, and per-category tests are exploratory with Holm correction.
+
+\subsection{Constraint Violations and Field Check}
+For each constraint query, the adverts marked ``not met'' in each method's top 10 are counted, for queries that semantic ranking loses and, as a control, for those it does not lose.
+GPT-4o-mini extracts seniority, language, city, visa stance and work mode from each whole advert; on 40 randomly drawn adverts, the model fields and a deterministic DE/EN rule set are compared with the author's reading of the advert.
+
+\section{Results}
+\textbf{[To be written from the v3 results.]}
+
+\section{Discussion}
+\textbf{[To be written from the v3 results.]}
+The discussion will relate the findings to dense retrieval in new domains~\cite{thakur2021} and to fine-tuned job encoders~\cite{lavi2021}.
+
+\section{Conclusion}
+\textbf{[To be written from the v3 results.]}
+
+\section*{Acknowledgment}
+The author thanks Prof.\ Dr.\ Iftikhar Ahmed and Dr.\ Ila Chandrakar for supervision, and the second rater for the validation grades.
+
+\begin{thebibliography}{00}
+\bibitem{alotaibi2012} S.~T. Al-Otaibi and M.~Ykhlef, ``A survey of job recommender systems,'' \emph{Int. J. Phys. Sci.}, vol.~7, no.~29, pp.~5127--5142, Jul.\ 2012.
+\bibitem{deruijt2021} C.~De Ruijt and S.~Bhulai, ``Job recommender systems: A review,'' arXiv:2111.13576, 2021.
+\bibitem{elsafty2018} A.~Elsafty, M.~Riedl, and C.~Biemann, ``Document-based recommender system for job postings using dense representations,'' in \emph{Proc. NAACL-HLT (Industry Papers)}, 2018, pp.~216--224.
+\bibitem{geyik2019} S.~C. Geyik, S.~Ambler, and K.~Kenthapadi, ``Fairness-aware ranking in search \& recommendation systems with application to LinkedIn talent search,'' in \emph{Proc. KDD}, 2019, pp.~2221--2231.
+\bibitem{jarvelin2002} K.~J{\"a}rvelin and J.~Kek{\"a}l{\"a}inen, ``Cumulated gain-based evaluation of IR techniques,'' \emph{ACM Trans. Inf. Syst.}, vol.~20, no.~4, pp.~422--446, Oct.\ 2002.
+\bibitem{karpukhin2020} V.~Karpukhin \emph{et al.}, ``Dense passage retrieval for open-domain question answering,'' in \emph{Proc. EMNLP}, 2020, pp.~6769--6781.
+\bibitem{qin2018} C.~Qin \emph{et al.}, ``Enhancing person-job fit for talent recruitment: An ability-aware neural network approach,'' in \emph{Proc. SIGIR}, 2018, pp.~25--34.
+\bibitem{reimers2019} N.~Reimers and I.~Gurevych, ``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' in \emph{Proc. EMNLP-IJCNLP}, 2019, pp.~3982--3992.
+\bibitem{robertson2009} S.~Robertson and H.~Zaragoza, ``The probabilistic relevance framework: BM25 and beyond,'' \emph{Found. Trends Inf. Retr.}, vol.~4, no.~1--2, pp.~1--174, 2009.
+\bibitem{salton1988} G.~Salton and C.~Buckley, ``Term-weighting approaches in automatic text retrieval,'' \emph{Inf. Process. Manage.}, vol.~24, no.~5, pp.~513--523, 1988.
+\bibitem{smucker2007} M.~D. Smucker, J.~Allan, and B.~Carterette, ``A comparison of statistical significance tests for information retrieval evaluation,'' in \emph{Proc. CIKM}, 2007, pp.~623--632.
+\bibitem{thakur2021} N.~Thakur, N.~Reimers, A.~R{\"u}ckl{\'e}, A.~Srivastava, and I.~Gurevych, ``BEIR: A heterogeneous benchmark for zero-shot evaluation of information retrieval models,'' in \emph{Proc. NeurIPS Datasets and Benchmarks Track}, 2021.
+\bibitem{lavi2021} D.~Lavi, V.~Medentsiy, and D.~Graus, ``conSultantBERT: Fine-tuned Siamese Sentence-BERT for matching jobs and job seekers,'' in \emph{Proc. RecSys in HR Workshop}, CEUR-WS vol.~2967, 2021.
+\bibitem{wu2024} L.~Wu, Z.~Qiu, Z.~Zheng, H.~Zhu, and E.~Chen, ``Exploring large language model for graph data understanding in online job recommendations,'' in \emph{Proc. AAAI}, vol.~38, 2024, pp.~9178--9186.
+\bibitem{zhu2018} C.~Zhu \emph{et al.}, ``Person-job fit: Adapting the right talent for the right job with joint representation learning,'' \emph{ACM Trans. Manage. Inf. Syst.}, vol.~9, no.~3, 2018.
+\bibitem{zobel1998} J.~Zobel, ``How reliable are the results of large-scale information retrieval experiments?'' in \emph{Proc. SIGIR}, 1998, pp.~307--314.
+\bibitem{upadhyay2024} S.~Upadhyay \emph{et al.}, ``A large-scale study of relevance assessments with large language models: An initial look,'' arXiv:2411.08275, 2024.
+\bibitem{faggioli2023} G.~Faggioli \emph{et al.}, ``Perspectives on large language models for relevance judgment,'' in \emph{Proc. ICTIR}, 2023, pp.~39--50.
+\bibitem{clarke2024} C.~L.~A. Clarke and L.~Dietz, ``LLM-based relevance assessment still can't replace human relevance assessment,'' arXiv:2412.17156, 2024.
+\bibitem{openai2024} OpenAI, ``New embedding models and API updates,'' Jan.\ 25, 2024. [Online]. Available: https://openai.com/index/new-embedding-models-and-api-updates/
+\end{thebibliography}
+
+\end{document}

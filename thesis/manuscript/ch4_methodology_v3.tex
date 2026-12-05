@@ -1,0 +1,319 @@
+\chapter{Methodology}
+
+\section{Research design}
+I treat this as design science on one running system \citep[cf.][pp.~75--105]{hevner2004dsr}; \citep[cf.][pp.~45--77]{peffers2007dsrm}.
+DataForge is the artefact, and the contribution is a careful evaluation of the ranking methods it already uses.
+The claim is a fixed comparison of the rankers, a check of how often each method breaks a hard constraint, and a check of the language-model field tags.
+
+A single case is enough here.
+I am not ranking every European job board; I want to know when one method helps on this store \citep[cf.][]{yin2018case}.
+Only the three overall comparisons between the wizard, TF-IDF and semantic ranking carry the confirmatory claim at $\alpha=0.05$.
+BM25 is a supplementary control, and the results per query category are exploratory.
+The snapshot, the queries, the rankings, the enrichment fields and the rubric were frozen on 3 December 2026, before any relevance grade existed (Section~\ref{sec:run_order}).
+Every difference from the approved proposal is listed in Section~\ref{sec:deviations}.
+
+\section{The first evaluation and why it was replaced}
+\label{sec:first_eval}
+A first evaluation was run in October and November 2026 on 120 jobs and 50 template queries.
+A check of its code and data in December showed three problems that made its results unsafe to report as the main findings.
+First, all 737 relevance grades had been produced by a keyword-overlap rule and were never changed by a person; my own manual grades agreed with them only at chance level ($\kappa=-0.03$, $n=20$).
+Because the rule itself counts shared words, it favours keyword rankers by construction.
+Second, 98 of the 120 adverts were stored in cut form (72 at 4{,}000 characters and 26 at 300 characters), so lines about language or visa near the end of an advert were often missing.
+Third, the queries followed a fixed template that repeated the constraint word, which also helps exact-match methods.
+I therefore repeated the evaluation with complete adverts, natural queries and relevance grades that are checked by people.
+The ranking methods themselves were not changed between the two evaluations.
+The first evaluation is reported only as a lesson in Section~\ref{sec:validity}, and its result files are kept in the repository.
+
+\section{Choice of method and alternatives}
+\label{sec:method_choice}
+Several research methods could answer the question of when semantic matching helps. I chose an offline test-collection evaluation inside a design-science case study, and this section explains why, with the main alternatives and their costs.
+
+\paragraph{Online A/B test or user study.}
+A live test with real seekers would measure what matters most in the end: whether people find and apply to suitable jobs. It is also the only way to see effects that an offline score cannot show, because offline and online results can disagree \citep[cf.][pp.~169--176]{garcin2014offline}. It was not chosen for three reasons. DataForge does not yet have enough traffic for a powered experiment within the 16-week thesis period, a live test with personal data would need consent and data-protection work \citep[cf.][]{eu2016gdpr}, and the results would mix ranking quality with interface effects. A live study is therefore future work (Chapter~7).
+
+\paragraph{Literature-only thesis.}
+A structured literature review would avoid data collection entirely, but it could not say how the three methods behave on this store, with its German--English adverts and early-career constraints. The research gap in Chapter~2 is exactly that missing case evidence.
+
+\paragraph{Training a new neural model.}
+A trained person-job model or a fine-tuned encoder could perform better \citep[cf.][pp.~25--34]{qin2018personjob}; \citep[cf.][]{lavi2021consultantbert}, but it needs large labelled data that a small seeker-facing store does not have, and it would turn the thesis into model engineering instead of an evaluation of the methods the product already uses.
+
+\paragraph{Offline test-collection evaluation (chosen).}
+A frozen set of jobs, a fixed set of typed queries and graded relevance judgements make the comparison reproducible and fair to every method \citep[cf.][pp.~355--370]{voorhees2001philosophy}. Its main weaknesses are known. Judging only the pooled top results can underestimate methods that find unjudged relevant jobs \citep[cf.][pp.~307--314]{zobel1998reliable}, offline scores are not online behaviour, and the labels depend on who or what judges relevance. Language models can now produce such judgements cheaply, but they need validation against human grades before they can be trusted \citep[cf.][pp.~39--50]{faggioli2023perspectives}; \citep[cf.][]{clarke2024llmjudge}. The study answers these weaknesses with pooling over all compared methods, a language-model judge that is checked against two human raters, and explicit limits in Chapter~6.
+
+The design-science frame \citep[cf.][pp.~75--105]{hevner2004dsr}; \citep[cf.][pp.~45--77]{peffers2007dsrm} fits because the artefact already exists and the question is its usefulness for a stated purpose. The case-study frame \citep[cf.][]{yin2018case} fits because the evidence is bounded by one store and one snapshot, which also limits how far the results can be generalised.
+
+\section{Case system: DataForge}
+Jobs sit in a lakehouse on S3 in Frankfurt \citep[cf.][]{armbrust2021lakehouse}, in three layers that the project names Bronze (raw), Silver (cleaned) and Gold (serving).
+The product already offers the keyword Career Matching Wizard and a Match path that can use dense embeddings.
+That engineering is prior work: it is the case setting, not the thesis deliverable.
+Structured language-model tags (seniority, visa stance, language, city, work mode) are not used by the RQ1 rankers; they are used only in RQ3.
+
+The platform around the evaluation was made more robust during the thesis period (state on 5 December 2026).
+The OpenAI and Match API keys are now stored only in AWS Systems Manager Parameter Store as encrypted values; the Terraform configuration no longer contains them.
+Terraform manages only the configuration of the Lambda functions, and the code is deployed by a separate script that bundles the Python dependencies.
+If the Match API cannot read its key, it now refuses requests (status code 503) instead of running without authentication.
+Failed pipeline runs in AWS Step Functions are logged as errors, and email alerts are active.
+Jobs API responses are split into pages so that each response stays under the 6~MB limit of AWS Lambda.
+
+Two data-quality signals are shown to users.
+A job counts as stale when it is older than 14 days.
+A job that is stale and also has a dead link is placed in the ``dead'' trust tier, because a dead link is the stronger signal, and the platform reports a breakdown so that the counts add up (on 5 December 2026: 737 stale jobs, of which 710 are in the stale tier and 27 have a dead link).
+Link health is now checked every week by a scheduled GitHub Action.
+Before this change the last check was about two months old and had found 3 dead links; the first weekly check found 32.
+None of these changes affects the evaluation, because it reads frozen snapshots (Section~\ref{sec:datasets}).
+
+\section{Datasets}
+\label{sec:datasets}
+\paragraph{Job snapshot.}
+On 3 December 2026 I exported all 10{,}875 live adverts from the DataForge Jobs API and kept the 4{,}904 that belong to data and AI work.
+From this pool a script drew 500 adverts (seed 20261203) using fixed quotas for 14 groups, so that every query category has enough adverts to find: working student 45, internship 40, junior 45, visa-related 90, German-language 45, English-only 25, Berlin 40, Munich 20, Hamburg 20, Frankfurt 15, Cologne 12, London 25, remote 40 and other 38.
+Where the API text was cut, the script fetched the full text from the advert page; 25 candidates whose full text could not be recovered were replaced by others from the same group.
+Left-over HTML was removed from 330 descriptions.
+In the frozen snapshot no description is cut; lengths range from 861 to 19{,}097 characters (median 5{,}295).
+The sources are company career pages (301), Arbeitnow (86), the Federal Employment Agency (78), EURES (17), Himalayas (11), Jobicy (5) and Remotive (2).
+The adverts mix German and English, often within one text.
+
+\paragraph{Queries.}
+I wrote 50 new queries, ten per category: skills, seniority, language, location and visa.
+They are phrased as a seeker would type them, without a template; two are in German.
+Each constraint query names one hard constraint: working student (4), internship (3) or junior (3); English (5) or German (5); a city (8) or remote work (2); and visa, Blue Card, work-permit or relocation support (10).
+Table~\ref{tab:example_queries} shows two examples per category, and Appendix~\ref{app:replication} lists all 50.
+
+\begin{table}[ht]
+\centering
+\caption{Example queries (two per category; 10 per category, 50 in total).}
+\label{tab:example_queries}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{2.5cm}|Y|}
+\hline
+\textbf{ID} & \textbf{Constraint} & \textbf{Query text} \\
+\hline
+\texttt{v3\_skills\_01} & (none) & Entry-level data analyst role using SQL and Python to build dashboards and reports \\
+\hline
+\texttt{v3\_skills\_06} & (none) & Analytics engineer modelling data with dbt and SQL in a modern data warehouse \\
+\hline
+\texttt{v3\_seniority\_02} & working student & Werkstudent position in software or data engineering, about 20 hours a week \\
+\hline
+\texttt{v3\_seniority\_05} & internship & Internship in data science for a master's student \\
+\hline
+\texttt{v3\_language\_01} & English & Data analyst job where the working language is English and no German is required \\
+\hline
+\texttt{v3\_language\_07} & German & Deutschsprachige Stelle als Data Analyst oder BI Analyst \\
+\hline
+\texttt{v3\_location\_04} & Munich & Data scientist position in Munich (Muenchen) \\
+\hline
+\texttt{v3\_location\_09} & remote & Fully remote data engineering job \\
+\hline
+\texttt{v3\_visa\_02} & Blue Card & Data engineer role where the employer supports an EU Blue Card \\
+\hline
+\texttt{v3\_visa\_08} & relocation support & Analytics engineer role that offers a relocation package \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_pipeline_v3.pdf}
+\caption{Evaluation pipeline: frozen snapshot and queries, four rankers and two filter variants, pooling, language-model judge with human validation, and the analyses for RQ1--RQ3.}
+\label{fig:pipeline}
+\end{figure}
+
+Figure~\ref{fig:pipeline} shows the whole pipeline.
+
+\section{Relevance rubric}
+Every query--job pair is graded in two steps (rubric DF-SR-2026-12, which keeps the decision rule of the earlier protocol v2.2).
+First, the rater grades skill fit from 0 to 3 (Table~\ref{tab:relevance_rubric}).
+Second, for constraint queries, the rater records whether the advert \emph{meets}, \emph{does not meet} or \emph{does not state} the hard constraint.
+The final grade is the skill grade when the constraint is met, and 0 when it is not met or not stated; for skills queries the final grade is the skill grade.
+Because ``not stated'' may be too strict for a seeker, a sensitivity variant gives such pairs at most grade~1, and its results are reported separately.
+Raters judge only from the advert text, read the whole advert, and never see which method found the job.
+
+\begin{table}[ht]
+\centering
+\caption{Skill-fit scale of the rubric.}
+\label{tab:relevance_rubric}
+\small
+\begin{tabularx}{\textwidth}{|c|Y|}
+\hline
+\textbf{Grade} & \textbf{Meaning} \\
+\hline
+0 & Not relevant: a different field (for example a legal or marketing role for a data query) \\
+\hline
+1 & Weak: an adjacent field, or only a small part of the work matches \\
+\hline
+2 & Good fit: the main tasks and tools match the query \\
+\hline
+3 & Excellent fit: role, tasks and tools match closely \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Ranking methods}
+All methods rank all 500 adverts for every query, and the top 20 are stored.
+Ties are broken by job identifier.
+
+\paragraph{Keyword wizard.}
+The product's Career Matching Wizard scores token overlap: skills 60\%, title 20\% and location 20\%.
+Tokens are lower-case strings of at least two letters or digits after German character folding, so short tokens such as AI, ML, BI, DE and EN are kept.
+
+\paragraph{TF-IDF.}
+A local TF-IDF model with the same tokeniser reads title, location, description and tags; terms are weighted as in Equation~\eqref{eq:tfidf} and compared by cosine similarity (Equation~\eqref{eq:cosine}) \citep[cf.][pp.~513--523]{salton1988termweighting}.
+
+\paragraph{BM25 (supplementary).}
+BM25 with the usual settings $k_1=1.2$ and $b=0.75$ \citep[cf.][pp.~1--174]{robertson2009bm25} reads the same tokens.
+It is added because BM25 is the standard sparse baseline in retrieval research and a strong one in zero-shot settings \citep[cf.][]{thakur2021beir}, but it is not part of the confirmatory comparisons.
+
+\paragraph{Semantic embeddings.}
+OpenAI \texttt{text-embedding-3-small} embeds each query and each advert (title, company, location, tags and description), and adverts are ranked by cosine similarity \citep[cf.][]{openai2024embeddings}; \citep[cf.][pp.~3982--3992]{reimers2019sbert}.
+The input is capped at 24{,}000 characters to stay inside the model's input limit; no advert in the snapshot is longer, so no text is cut.
+
+\paragraph{Filter variants for RQ3.}
+For the 40 constraint queries, two further lists apply a hard filter before semantic ranking: one uses the rule-based fields and one uses the language-model fields (Section~\ref{sec:rq3method}).
+
+\section{Pooling and relevance labels}
+\label{sec:labelling}
+Grading all $50 \times 500$ pairs is not possible, so I used pooling \citep[cf.][pp.~307--314]{zobel1998reliable}.
+The top 10 of each of the six lists (four methods and two filter variants) were merged for every query, which gives 1{,}633 query--job pairs covering 390 distinct adverts.
+Every score at depth 10 is therefore fully judged.
+Unjudged adverts deeper in a list count as not relevant.
+
+\paragraph{Main labels from a language-model judge.}
+OpenAI \texttt{gpt-4o} grades all 1{,}633 pairs with the same rubric at temperature 0.
+It receives the rubric, the query and the whole advert (up to 20{,}000 characters) and returns the skill grade and the constraint status as JSON.
+It never sees which method found the advert.
+Studies at TREC report that such judgements can rank systems in an order close to human judgements \citep[cf.][]{upadhyay2024llmjudge}, but they can also be biased and should not replace human checks \citep[cf.][pp.~39--50]{faggioli2023perspectives}; \citep[cf.][]{clarke2024llmjudge}.
+They are therefore used here only together with the human validation below.
+
+\paragraph{Human validation.}
+A random sample of 350 pooled pairs (70 per category) is graded by me, and a random subset of 150 of these (30 per category) by a second, independent rater.
+Both use an offline grading tool that hides the method, and both grade before any language-model grade is seen.
+The second rater does not see my grades.
+I report exact agreement and Cohen's $\kappa$ (Equation~\eqref{eq:kappa}; unweighted for the final grade and the constraint status, linear-weighted for the 0--3 skill grade) \citep[cf.][pp.~37--40]{cohen1960kappa} for three pairs of raters: author and language model, author and second rater, and second rater and language model.
+I also compare the order of the methods on the human sample with their order under the language-model labels, using the mean human grade of the sampled pairs inside each method's top 10.
+The decision rule was fixed in advance: if agreement between my grades and the language-model grades is poor ($\kappa<0.6$), the thesis reports this and leads with the results on the human sample.
+
+\section{Metrics and significance}
+Primary metric: nDCG@10 on the final grades \citep[cf.][pp.~422--446]{jarvelin2002ndcg}.
+Support metrics: Precision@5 and Recall@20, for which a grade of 2 or more counts as relevant.
+For a document $d$ with term frequency $c(t,d)$, length $|d|$, collection size $N$ and document frequency $\mathrm{df}(t)$,
+\begin{equation}
+\label{eq:tfidf}
+\mathrm{tf\text{-}idf}(t,d)=\frac{c(t,d)}{|d|}\left(\log\frac{1+N}{1+\mathrm{df}(t)}+1\right).
+\end{equation}
+Cosine similarity between query vector $q$ and document vector $d$ is
+\begin{equation}
+\label{eq:cosine}
+\cos(q,d)=\frac{q\cdot d}{\|q\|\,\|d\|}.
+\end{equation}
+With graded relevance $rel_i$ at rank $i$ and cut-off $k$, this thesis uses the common exponential-gain form of discounted cumulative gain \citep[cf.][pp.~89--96]{burges2005ranknet}, a variant of J\"arvelin and Kek\"al\"ainen's measure, which uses the grade itself as the gain and a log-base-$b$ discount \citep[cf.][pp.~422--446]{jarvelin2002ndcg}:
+\begin{equation}
+\label{eq:ndcg}
+\mathrm{DCG@}k=\sum_{i=1}^{k}\frac{2^{rel_i}-1}{\log_2(i+1)},\qquad
+\mathrm{nDCG@}k=\frac{\mathrm{DCG@}k}{\mathrm{IDCG@}k},
+\end{equation}
+where $\mathrm{IDCG@}k$ is the ideal DCG@$k$ obtained by sorting the graded relevants for that query in descending order and truncating at $k$.
+Precision and recall at cut-offs are
+\begin{equation}
+\label{eq:pr}
+\mathrm{P@}k=\frac{|\{\text{relevant}\}\cap \mathrm{Top}\text{-}k|}{k},\qquad
+\mathrm{R@}k=\frac{|\{\text{relevant}\}\cap \mathrm{Top}\text{-}k|}{|\{\text{relevant}\}|}.
+\end{equation}
+Second-rater agreement uses Cohen's $\kappa$ \citep[cf.][pp.~37--40]{cohen1960kappa}.
+For two raters with observed agreement $p_o$ and chance agreement $p_e$,
+\begin{equation}
+\label{eq:kappa}
+\kappa=\frac{p_o-p_e}{1-p_e}.
+\end{equation}
+The ideal ranking is built from all judged adverts of the query.
+Queries without any advert graded 1 or higher carry no information about the order of the methods; they are left out of means and tests, and their number is reported.
+
+The confirmatory test for each of the three overall comparisons (semantic--wizard, semantic--TF-IDF, wizard--TF-IDF) is a two-sided paired randomization test on the per-query nDCG@10 differences, with 100{,}000 random sign flips (seed 42) \citep[cf.][pp.~623--632]{smucker2007significance}.
+A Bonferroni correction for the three comparisons is applied ($\alpha/3$).
+Each comparison also reports a bootstrap 95\% confidence interval of the mean difference ($B=2000$, seed 42), the rank-biserial correlation as effect size, and the numbers of wins, losses and ties.
+The Wilcoxon signed-rank test named in the proposal is reported as a secondary check \citep[cf.][pp.~80--83]{wilcoxon1945}.
+Comparisons with BM25 are supplementary.
+Per-category tests (semantic against TF-IDF and against the wizard) are exploratory and use a Holm correction over the five categories; with ten queries per category they have low power, so a non-significant result does not show that two methods are equal.
+\FloatBarrier
+
+\section{RQ2: constraint violations}
+RQ2 asks whether semantic ranking fails mainly by ignoring hard constraints.
+For every constraint query, I count the adverts in each method's top 10 whose constraint status is ``not met''.
+The semantic count is compared with that of each other method with the same paired randomization test.
+To avoid a circular argument, the same count is reported both for queries on which semantic ranking loses to TF-IDF or the wizard and, as a control, for queries on which it does not.
+The constraint status comes from the main labels, so no extra judgement is added after the rankings are known.
+
+\section{RQ3: enrichment fields and filters}
+\label{sec:rq3method}
+OpenAI \texttt{gpt-4o-mini} extracts five fields from each of the 500 adverts: seniority, language, city, visa stance and work mode.
+It reads the whole advert (capped at 20{,}000 characters; no advert is cut), at temperature 0 and with JSON output.
+A deterministic German--English rule set extracts the same fields as a second reference.
+Accuracy is measured against a human reading: I read 40 adverts, drawn at random across the 14 snapshot groups (seed 20261205), and record what each advert actually says, choosing ``unclear'' or ``not mentioned'' when it says nothing.
+This reading is done without seeing the model or rule values.
+For each field I report the share of adverts on which the model, and the rules, match the human value.
+The proposal names seniority, language, city and visa stance; work mode is reported in addition because the product shows it.
+Because the rules can only name six cities, ``other'' and ``unclear'' are treated as the same value when city values are compared.
+
+For the filter example, the two filter lists are compared with plain semantic ranking on all 40 constraint queries, using the main labels.
+Because the filter lists are part of the pool, these scores are fully judged as well.
+I report the mean nDCG@10 of each list and the queries on which a filter empties a short list that plain semantic ranking had filled with relevant adverts.
+
+\section{Model choice, cost and ethics}
+\label{sec:model_cost}
+The semantic method is fixed to OpenAI \texttt{text-embedding-3-small}, as in the proposal; comparing providers is not a research question.
+Embedding the 500 adverts and 50 queries took 11 API calls (599{,}065 tokens, about US\$0.012).
+Extracting the fields from the 500 adverts with \texttt{gpt-4o-mini} took 634{,}617 input tokens (about US\$0.11), and all 500 answers were valid JSON.
+The language-model judge is estimated at US\$8--11 for all 1{,}633 pairs; the exact cost is reported with the results.
+All semantic scores in this thesis come from the OpenAI API.
+The product also has a local substitute, called \texttt{local-tfidf}, which is a hashed bag-of-words model and therefore a keyword method; the evaluation scripts never use it, and they stop if the OpenAI API does not answer correctly.
+
+The adverts are public, and no seeker data is used.
+The second rater receives only the rubric and the grading tool and grades public adverts.
+I study short-list advice on one case, not hiring decisions.
+GDPR and the EU AI Act matter for later product use \citep[cf.][]{eu2016gdpr}; \citep[cf.][]{eu2024aiact}; this chapter only records the evaluation design.
+
+\section{How the run was ordered}
+\label{sec:run_order}
+The order of the steps protects the labels from the results.
+On 3 December 2026 the snapshot, the queries, the field extraction and the rankings were produced, and the pool and the grading files were built.
+At that point a manifest recorded a SHA-256 checksum of the snapshot, the queries, the rankings, the fields and the rubric, and the pooling script refuses to run on changed files.
+The human grading and the field check followed in December 2026, before any language-model grade was opened.
+The language-model judge then graded the pool, and only after that were the scores and tests computed.
+This order is the practical form of the design-science evaluate step \citep[cf.][pp.~45--77]{peffers2007dsrm}; \citep[cf.][pp.~75--105]{hevner2004dsr}.
+
+Replication material (snapshot, queries, rankings, fields, grades, scripts and result files) is stored under \texttt{evals/v3/} and \texttt{evals/data/v3/} in the DataForge repository; Appendix~\ref{app:replication} lists it.
+
+\section{Deviations from the registered plan}
+\label{sec:deviations}
+Table~\ref{tab:deviations} lists every point at which the executed study differs from the approved proposal.
+Each deviation is taken into account in the interpretation in Chapter~6.
+
+\begin{table}[ht]
+\centering
+\caption{Deviations from the registered plan.}
+\label{tab:deviations}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|Y|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|}
+\hline
+\textbf{Change} & \textbf{Reason} & \textbf{When} & \textbf{Affected} \\
+\hline
+Evaluation repeated on a new snapshot with new queries & The first run had rule-made labels, cut adverts and template queries (Section~\ref{sec:first_eval}) & After the first results & All RQs \\
+\hline
+Main labels from a language-model judge, validated on a human sample, instead of author labels for every pair & Grading all 1{,}633 pairs by hand was not possible in the time; supervisor informed on 4 December 2026 & Before grading & All scores \\
+\hline
+BM25 added as a supplementary method & Standard sparse baseline expected by readers & Before freezing & Supplementary only \\
+\hline
+Paired randomization test as primary test; Wilcoxon kept as secondary check & Smucker et al.\ (2007) advise against the Wilcoxon test for IR & Before grading & All significance tests \\
+\hline
+RQ3 filter uses rule and model fields, not human-checked fields & Only 40 adverts have a human reading & Before freezing & RQ3 filter example \\
+\hline
+Scripts stop at once when the OpenAI API rejects the key & Robustness fix; no result changes, because the frozen data contain no failed calls & 5 Dec.\ 2026 & None \\
+\hline
+\end{tabularx}
+\end{table}
+
+The new queries were written after the results of the first evaluation were known.
+This is a risk, because I could have written queries that suit one method.
+To limit it, the queries describe typical early-career searches for each category, and the ranking methods were not changed between the two evaluations.
+

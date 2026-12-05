@@ -11,14 +11,14 @@
 | Source of the "local smoke" note | `evals/results/final_matching_eval.json` (30 Nov 19:16) | `embedder_semantic: local-tfidf (smoke; not main semantic claim)`, provider `local`, cost 0, semantic nDCG@10 0.1741. `data/final/DECISIONS.md` l. 28 refers to this file | Smoke file only; **never cited in the thesis** |
 | CI matching eval | `evals/results/matching_eval.json` | Uses `local-tfidf` on purpose so that CI is repeatable | Must never be cited as semantic (rule added to `CLAUDE.md`) |
 
-## Remaining risk, and the proposed fix (not yet applied)
+## Remaining risk, and the fix (applied 5 Dec after approval)
 `v3_rq3.py` (`llm_fields`) and `v3_llm_judge.py` (`judge`) retry and then write `unclear` / `None` when the API answers 401 or 403. The frozen fields were not affected (see above), but the coming LLM-judge run could be. The proposed fix adds two lines before the success check in each function:
 
 ```python
 if r.status_code in (401, 403):
     raise SystemExit(f"OpenAI auth error {r.status_code}: check OPENAI_API_KEY in .env (stopping; nothing written)")
 ```
-It changes no result: it only stops a run that could not produce results. After approval it is recorded in the deviations table as a robustness fix.
+It changes no result: it only stops a run that could not produce results. It is recorded in the v3 deviations table (Section 4.14 of `main_v3.tex`) as a robustness fix.
 
 ## Thesis text added (5 Dec)
 - Section 4.3 (Case system): secrets in SSM, fail-closed Match API, Terraform for configuration vs a deployment script, error logging and alerts, paged API responses; stale definition and breakdown; weekly link health.

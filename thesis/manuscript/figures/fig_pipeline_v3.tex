@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\sffamily\small
+\begin{tikzpicture}[
+  box/.style={draw=black!70, rounded corners=2pt, align=center, inner sep=4pt, text width=#1, fill=white, minimum height=1.1cm},
+  box/.default=3.4cm,
+  hum/.style={box=#1, fill=black!8},
+  hum/.default=3.4cm,
+  arr/.style={-{Stealth[length=5pt]}, thick, black!70}]
+% columns x = 0, 4.6, 9.2 ; rows y = 0, -2, -4, -6, -8.2
+\node[box] (live)  at (0,0)    {Live Jobs API\\10{,}875 adverts};
+\node[box] (snap)  at (4.6,0)  {Frozen snapshot: 500\\complete adverts};
+\node[box] (q)     at (9.2,0)  {50 natural queries\\(10 per category)};
+\node[box=3.0cm] (fields)at (-0.2,-2)   {Field extraction\\gpt-4o-mini, rules};
+\node[box=4.0cm] (rank) at (4.6,-2) {Wizard, TF-IDF, BM25,\\semantic; semantic after\\rule or model filter};
+\node[box=4.0cm] (pool)  at (4.6,-4.2) {Pool: top 10 of every list\\1{,}633 pairs, frozen\\3 Dec 2026 (SHA-256)};
+\node[hum] (fh)    at (0,-6.4) {Human field check\\40 adverts (RQ3)};
+\node[box] (llm)   at (4.6,-6.4) {LLM judge (gpt-4o)\\all 1{,}633 pairs, blind};
+\node[hum] (human) at (9.2,-6.4) {Author: 350 pairs\\second rater: 150\\blind, human only};
+\node[box=13.4cm, minimum height=1.2cm] (eval) at (4.6,-8.6) {nDCG@10, P@5, R@20 \;$\cdot$\; paired randomization tests \;$\cdot$\; agreement ($\kappa$)\\
+ RQ1: methods \quad RQ2: constraint violations \quad RQ3: field accuracy and filters};
+\draw[arr] (live) -- (snap);
+\draw[arr] (snap) -- (rank);
+\draw[arr] (q) |- (rank);
+\draw[arr] (snap.south west) -- (fields.north east);
+\draw[arr] (fields) -- (fh);
+\draw[arr] (fields) -- (rank);
+\draw[arr] (rank) -- (pool);
+\draw[arr] (pool) -- (llm);
+\draw[arr] (pool.east) -| (human);
+\draw[arr, dashed] (human) -- node[below, font=\footnotesize]{validates} (llm);
+\draw[arr] (fh) -- (fh |- eval.north);
+\draw[arr] (llm) -- (eval);
+\draw[arr] (human) -- (human |- eval.north);
+\end{tikzpicture}
+\end{document}

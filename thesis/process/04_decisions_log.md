@@ -40,3 +40,9 @@ Each entry: date · decision · options considered · reason · consequence.
 - Reason: author's decision; supervisor discretion is explicitly allowed by the Handreichung.
 
 **D10 (5 Dec): Length (A1) is left until the Phase 3 rewrite; the author's own rewrite (A11) happens at the end.**
+
+**D11 (5 Dec): Two manuscript files.** `main.tex` stays the consistent v2 draft; `main_v3.tex` is the working file for the final thesis (new Chapter 4 in `ch4_methodology_v3.tex`, Chapters 1–3 cut). Reason: Chapters 5–7 can only be rewritten once the v3 grades exist; mixing v3 methods with v2 results in one file would be inconsistent.
+
+**D12 (5 Dec): Scripts stop on HTTP 401/403.** Applied to `v3_rq3.py` and `v3_llm_judge.py`; `v3_llm_judge.py --test` makes one tiny call to check the key without grading any pair. Reason: a rejected key would otherwise write "unclear" fields or empty grades. Tested offline with a fake key (both stop after the first call). Recorded in the v3 deviations table; no result changes ([13](13_provider_check.md)).
+
+**D13 (5 Dec): Length cut in Chapter 2.** 36,591 → 28,329 characters by removing repetition (method details repeated from Chapter 4, duplicated Garcin/Elsafty/Qin passages, the "why this method fits" subsection already covered in 4.3). No source dropped (checked: same citation keys before and after).

@@ -1,6 +1,7 @@
 """v3 LLM relevance judge: grades every pooled pair with the frozen rubric.
 
     python -m evals.v3.v3_llm_judge          # needs OPENAI_API_KEY; JUDGE_MODEL (default gpt-4o)
+    python -m evals.v3.v3_llm_judge --test   # one tiny call to prove the key and model work (no pair is graded)
 
 Blind: the model sees the rubric, the query and the full advert, never the method.
 Resumable (cache). Writes evals/data/v3/llm_hidden/grades_llm.csv; do NOT open it
@@ -55,6 +56,8 @@ def judge(args):
                   "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}]},
             timeout=120,
         )
+        if r.status_code in (401, 403):
+            raise SystemExit(f"OpenAI auth error {r.status_code}: check OPENAI_API_KEY in .env (stopping; nothing written)")
         if r.status_code == 200:
             d = r.json()
             try:
@@ -77,6 +80,18 @@ def main() -> int:
     _load_dotenv()
     if not os.environ.get("OPENAI_API_KEY"):
         raise SystemExit("OPENAI_API_KEY missing in .env")
+    if "--test" in sys.argv:
+        import requests
+
+        r = requests.post(
+            "https://api.openai.com/v1/chat/completions",
+            headers={"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"},
+            json={"model": MODEL, "temperature": 0, "max_tokens": 5,
+                  "messages": [{"role": "user", "content": "Reply with the word ok."}]},
+            timeout=60,
+        )
+        print(f"Key test with {MODEL}: HTTP {r.status_code} ({'works' if r.status_code == 200 else 'FAILED'})")
+        return 0 if r.status_code == 200 else 1
     OUT.mkdir(exist_ok=True)
     rubric = (V3 / "RUBRIC_v3.md").read_text(encoding="utf-8")
     queries = {q["query_id"]: q for q in json.loads((V3 / "queries_v3.json").read_text(encoding="utf-8"))}
