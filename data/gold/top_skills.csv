@@ -1,21 +1,21 @@
 ﻿skill,job_count
-Machine Learning,79
-Databricks,62
-OpenAI,24
-Azure,21
+Machine Learning,75
+Databricks,58
+Azure,31
+OpenAI,25
 Grafana,20
-LLM,18
-AWS,16
-Python,13
-RAG,13
+LLM,13
+AWS,13
+Kubernetes,12
 Generative AI,12
-SQL,10
-Power BI,10
-Kubernetes,8
-Computer Vision,8
-Java,8
+Python,11
+Power BI,11
+Go,10
+RAG,9
+Java,9
+SQL,8
 GCP,8
 dbt,6
-Go,6
 LangChain,5
-Snowflake,4
+Computer Vision,4
+Snowflake,3
