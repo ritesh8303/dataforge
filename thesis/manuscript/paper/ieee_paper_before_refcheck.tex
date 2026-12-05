@@ -1,0 +1,222 @@
+%% IEEE conference paper — Proposal Revised 2.0 / DataForge
+%% Format: IEEEtran [conference] (IEEE Author Center conference template).
+%% Numbers: final live eval only (evals/results/final_matching_eval_live.md, rq2/rq3).
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{url}
+\usepackage{booktabs}
+
+\begin{document}
+
+\title{When Semantic Job Matching Helps, and When It Does Not:\\
+Evidence from DataForge}
+
+\author{
+\IEEEauthorblockN{Ritesh Rakesh Jadhav}
+\IEEEauthorblockA{
+\textit{Department of Data Science}\\
+\textit{University of Europe for Applied Sciences}\\
+Potsdam, Germany
+}
+}
+
+\maketitle
+
+\begin{abstract}
+Short job lists help only if hard rules stay visible.
+Meaning-based matching can still promote ads that break city, seniority, language, or visa constraints.
+We study that trade-off on DataForge, a live European early-career data and AI job store built before this study.
+On a frozen live snapshot of 50 typed queries and 120 full job descriptions, three distinct rankers are compared: a keyword Career Matching Wizard, term frequency--inverse document frequency (TF-IDF), and OpenAI text-embedding-3-small embeddings.
+The primary metric is normalized discounted cumulative gain at rank 10 (nDCG@10).
+TF-IDF scores highest (0.496), then semantic embeddings (0.403), then the wizard (0.282).
+All overall paired differences are statistically significant, also after a Bonferroni correction and after removing eight queries on which every method scores zero.
+An exploratory per-category test shows that language queries are the only type on which semantic ranking is clearly worse than TF-IDF (0 wins in 10; Holm-adjusted $p=0.010$).
+Constraint-linked patterns appear in 96\% of constraint-category semantic losses, but also in half of the constraint queries that semantic ranking did not lose.
+Language-model enrichment fields are structurally present on a 40-job sample, but they agree with a deterministic DE/EN rule reference on only 76.9\% of values.
+On this case, sparse keyword methods are safer defaults for hard constraints, and semantic ranking is not a free upgrade.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Information retrieval, job matching, nDCG, semantic embeddings, TF-IDF.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{J}{ob} advertisements in Europe sit across many sites with uneven fields and wording.
+A seeker still needs a short ranked list of suitable roles.
+Keyword methods score shared words and are easy to explain.
+Semantic embeddings compare meaning and can recover paraphrases, but they may underweight hard rules written as short tokens in the advert.
+
+DataForge is the case system: a seeker-facing early-career data and artificial-intelligence job store with a lakehouse backend, a keyword Career Matching Wizard, and an embedding Match path.
+The engineering system is prior work.
+The research claim is a locked comparison of ranking methods.
+
+A pilot set of 103 queries and 96 jobs showed only small, non-significant gaps between the wizard, TF-IDF, and OpenAI embeddings.
+That near-tie motivates a typed re-test, not a forced win for semantic matching.
+This paper reports the final live evaluation under the registered study plan (Proposal Revised 2.0).
+
+The contributions are:
+\begin{enumerate}
+\item a typed comparison of wizard, TF-IDF, and semantic embeddings on a new live labelled set;
+\item overall paired significance tests with descriptive category tables;
+\item a miss review when semantic ranking loses, focused on hard constraints;
+\item a small enrichment-field correctness check and filter-then-rank example.
+\end{enumerate}
+The study does not rebuild the lakehouse, compare many model providers, or rank candidates for employers.
+
+\section{Related Work}
+Job recommenders are often grouped into content-based, collaborative, and hybrid families~\cite{alotaibi2012,deruijt2021}.
+Person-job fit models learn joint representations of curricula vitae and ads~\cite{qin2018,zhu2018}.
+Dense document methods have also been used for job postings~\cite{elsafty2018}.
+Sparse retrieval baselines such as TF-IDF and BM25 remain strong when exact tokens matter~\cite{salton1988,robertson2009}, and BM25 is robust when dense models are applied zero-shot to new domains~\cite{thakur2021}.
+Dense job matching improves clearly when the encoder is fine-tuned on job data~\cite{lavi2021}, and recent work applies large language models to job recommendation on large platforms~\cite{wu2024}.
+Sentence embeddings and dense passage retrieval support paraphrase-style ranking~\cite{reimers2019,karpukhin2020}.
+This paper uses nDCG for graded short-list quality~\cite{jarvelin2002} and paired significance testing for information-retrieval comparisons~\cite{smucker2007}.
+Unlike employer talent-search ranking~\cite{geyik2019}, DataForge provides seeker-facing advice only.
+
+\section{System Under Test}
+DataForge stores public European job ads in Bronze, Silver, and Gold layers and serves a public site and application programming interfaces.
+The Career Matching Wizard uses token overlap with weights of about 60\% skills, 20\% title, and 20\% location.
+The Match path can rank by dense embeddings.
+Language-model enrichment fields exist in the product but are excluded from the main ranking comparison.
+They appear only in the field-correctness check.
+
+\section{Evaluation Method}
+\subsection{Data}
+Live jobs are pulled and a snapshot of 120 ads with complete descriptions is frozen.
+Fifty new queries are written, about ten in each category: skills, seniority, language, location, and visa.
+Relevance requires skill fit plus the category rule when the advert states that rule.
+Silent constraints are marked unclear.
+Grades use the scale 0--3.
+Grades are generated by a deterministic keyword-overlap rule with regular-expression constraint checks; no grade was reviewed by hand. On a 40-pair sample the author's manual grades agree with these labels only at chance level ($\kappa=-0.03$, $n=20$), so all scores measure agreement with the rule. Most stored descriptions are cut at 4,000 or 300 characters.
+A second rater labels a 40-judgment pack with the same rules, without access to the author grades.
+The pilot 103$\times$96 labels are closed and are not used in the main tables.
+
+\subsection{Ranking Methods}
+Three methods stay distinct:
+\begin{itemize}
+\item \emph{Wizard:} product keyword rule (skills/title/location at about 60/20/20);
+\item \emph{TF-IDF:} local TF-IDF cosine ranking over job text;
+\item \emph{Semantic:} OpenAI text-embedding-3-small cosine ranking.
+\end{itemize}
+The three rankers do not use enrichment fields as filters or features; the semantic index may also embed short model-generated summaries stored with the job.
+Tokenisation, job-text construction and the wizard location list were aligned after labelling; these changes are reported as deviations in the thesis.
+
+\subsection{Metrics and Significance}
+The primary metric is nDCG@10.
+Precision@5 and Recall@20 are reported as support metrics.
+For overall method pairs, the study uses a paired bootstrap 95\% confidence interval on the mean nDCG@10 difference and a Wilcoxon signed-rank test at $\alpha=0.05$.
+Category breakdowns are descriptive; an exploratory per-category Wilcoxon test with Holm correction and a sensitivity analysis without all-zero queries are added as supplementary analyses.
+
+\subsection{Constraint Miss Review and Field Check}
+When semantic ranking loses to the wizard and/or TF-IDF, the evaluation script tags top-10 lists for constraint-failing jobs and for constraint-OK relevant jobs buried relative to keyword lists; the same tags are computed on non-losing queries as a control.
+On 40 enriched jobs, seniority, language, location (city), and visa fields are compared with deterministic DE/EN text-check rules (agreement, not accuracy against a human reading); work mode is reported as a support field.
+On eight constraint queries balanced across seniority, language, location, and visa, three short lists are compared: full semantic ranking, rule-field filter then semantic ranking, and model-field filter then semantic ranking.
+
+\section{Results}
+\subsection{Overall Comparison}
+\begin{table}[t]
+\centering
+\caption{Overall Scores on the Live Final Set (50 Queries, 120 Jobs)}
+\label{tab:overall}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & nDCG@10 & P@5 & R@20 \\
+\midrule
+Wizard & 0.282 & 0.280 & 0.347 \\
+TF-IDF & \textbf{0.496} & 0.508 & 0.488 \\
+Semantic & 0.403 & 0.428 & 0.367 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+TF-IDF leads on all three metrics (Table~\ref{tab:overall}).
+Semantic embeddings rank second overall; the wizard ranks third.
+Paired overall differences are significant: semantic minus wizard mean $+0.121$, 95\% CI $[0.065,0.177]$, $p\approx0.0002$; semantic minus TF-IDF mean $-0.094$, CI $[-0.154,-0.036]$, $p\approx0.0034$; wizard minus TF-IDF mean $-0.214$, CI $[-0.270,-0.162]$, $p<0.001$.
+
+\subsection{Category View}
+\begin{table}[t]
+\centering
+\caption{nDCG@10 by Query Category (Descriptive)}
+\label{tab:cat}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Category & Wizard & TF-IDF & Semantic \\
+\midrule
+Skills & 0.329 & 0.621 & 0.607 \\
+Seniority & 0.460 & 0.668 & 0.614 \\
+Language & 0.201 & 0.499 & 0.289 \\
+Location & 0.405 & 0.525 & 0.488 \\
+Visa & 0.016 & 0.169 & 0.016 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Semantic ranking is closest to TF-IDF on skills ($-0.015$), location ($-0.037$) and seniority ($-0.054$), where it wins three or four of ten queries and no difference is significant (Table~\ref{tab:cat}).
+It loses all ten language queries ($-0.210$; Holm-adjusted $p=0.010$).
+Seven of ten visa queries score zero for every method, so the visa row rests on three informative queries.
+The hypothesis that semantic embeddings beat both keyword methods on skills is not supported on this set.
+
+\subsection{Constraint Miss Review}
+Semantic ranking loses to the wizard and/or TF-IDF on 33 of 50 queries.
+Among 26 constraint-category losses, 96\% show at least one constraint-linked pattern.
+Overlapping tag counts are: buried constraint-OK 24; constraint-fail in the semantic top-10 16; skills weak 7; other 1.
+However, 7 of the 14 constraint queries that semantic ranking did not lose also show such a pattern, so the tags describe the losses rather than fully explain them.
+
+\subsection{Enrichment Fields and Filters}
+On 40 jobs, format presence is 100\%.
+Mean agreement with the rule reference on the four proposal constraint fields is 76.9\% (seniority 52.5\%, visa 82.5\%, language 77.5\%, location 95.0\%; work-mode support 70.0\%).
+On eight balanced constraint queries, mean nDCG@10 is 0.451 for full semantic ranking, 0.571 after a rule-field filter, and 0.554 after a model field filter then semantic ranking.
+These full-semantic scores match the live RQ1 semantic nDCG@10 values query-for-query.
+
+\subsection{Inter-Rater Agreement}
+Against the grades used in the main tables, agreement is only fair (exact $54.5\%$, Cohen's $\kappa=0.257$, $n=11$ overlapping items).
+Against a separate same-pack re-grading by the author it is moderate (exact $77.5\%$, $\kappa=0.599$, $n=40$).
+The pack was completed in about ten minutes and is a re-labelling by the rater of an earlier pack, not an independent check, so it is a weak check of label quality.
+Silent visa and remote wording remains a labelled limitation.
+
+\section{Discussion}
+On this case, semantic matching is not the best default short-list method.
+Sparse methods keep hard tokens visible; the clearest dense failure is language, where a short requirement phrase carries little weight in one pooled embedding of a long, mixed German--English advert.
+Person-job fit literature reports neural gains on large platforms with trained or fine-tuned models~\cite{qin2018,zhu2018,lavi2021}; the zero-shot commercial embedder used here behaves more like the dense models that fall behind BM25 on new domains~\cite{thakur2021}.
+
+Hypothesis outcomes on this set: the skills win for semantic ranking is not supported; constraint categories favour keyword methods in the means, but clearly only on language; field filtering can raise mean short-list quality but can also empty a list and may be partly circular; valid structure does not imply agreement with the reference.
+As a support note only, the live ranking re-run used 170 OpenAI embedding calls at about US\$0.00145 logged application programming interface cost.
+
+The main threat is that the labels come from a keyword-overlap rule, which favours sparse rankers by construction; further threats include truncated adverts, a fixed query template with repeated constraint tokens, implementation changes after labelling, and weak second-rater evidence. Further limits are one snapshot, one embedding model, no online user study, no BM25 arm, and no multi-provider comparison.
+
+\section{Conclusion}
+For DataForge, TF-IDF outperforms OpenAI embeddings and the keyword wizard on overall nDCG@10, with significant paired gaps.
+Semantic ranking is competitive on skills, location and seniority but loses every language query; constraint-linked misses are frequent but not unique to losses.
+Enrichment fields need correctness checks, not only valid structure.
+Practical advice is to keep sparse baselines, treat semantic lists as optional exploration with constraint warnings, and not equate JSON validity with truth.
+Future work includes a human field check, an independent re-grading of the main labels, free-form queries, a BM25 control, a fine-tuned job encoder, filter-then-rank hybrids, and careful online tests.
+
+\section*{Acknowledgment}
+The author thanks Prof.\ Dr.\ Iftikhar Ahmed and Dr.\ Ila Chandrakar for supervision, and the second rater for the agreement pack.
+
+\begin{thebibliography}{00}
+\bibitem{alotaibi2012} S.~T. Al-Otaibi and M.~Ykhlef, ``A survey of job recommender systems,'' \emph{Int. J. Phys. Sci.}, vol.~7, no.~29, pp.~5127--5142, Jul.\ 2012.
+\bibitem{deruijt2021} C.~De Ruijt and S.~Bhulai, ``Job recommender systems: A review,'' arXiv:2111.13576, 2021.
+\bibitem{elsafty2018} A.~Elsafty, M.~Riedl, and C.~Biemann, ``Document-based recommender system for job postings using dense representations,'' in \emph{Proc. NAACL-HLT (Industry Papers)}, 2018, pp.~216--224.
+\bibitem{geyik2019} S.~C. Geyik, S.~Ambler, and K.~Kenthapadi, ``Fairness-aware ranking in search \& recommendation systems with application to LinkedIn talent search,'' in \emph{Proc. KDD}, 2019, pp.~2221--2231.
+\bibitem{jarvelin2002} K.~J{\"a}rvelin and J.~Kek{\"a}l{\"a}inen, ``Cumulated gain-based evaluation of IR techniques,'' \emph{ACM Trans. Inf. Syst.}, vol.~20, no.~4, pp.~422--446, Oct.\ 2002.
+\bibitem{karpukhin2020} V.~Karpukhin \emph{et al.}, ``Dense passage retrieval for open-domain question answering,'' in \emph{Proc. EMNLP}, 2020, pp.~6769--6781.
+\bibitem{qin2018} C.~Qin \emph{et al.}, ``Enhancing person-job fit for talent recruitment: An ability-aware neural network approach,'' in \emph{Proc. SIGIR}, 2018, pp.~25--34.
+\bibitem{reimers2019} N.~Reimers and I.~Gurevych, ``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' in \emph{Proc. EMNLP-IJCNLP}, 2019, pp.~3982--3992.
+\bibitem{robertson2009} S.~Robertson and H.~Zaragoza, ``The probabilistic relevance framework: BM25 and beyond,'' \emph{Found. Trends Inf. Retr.}, vol.~4, no.~1--2, pp.~1--174, 2009.
+\bibitem{salton1988} G.~Salton and C.~Buckley, ``Term-weighting approaches in automatic text retrieval,'' \emph{Inf. Process. Manage.}, vol.~24, no.~5, pp.~513--523, 1988.
+\bibitem{smucker2007} M.~D. Smucker, J.~Allan, and B.~Carterette, ``A comparison of statistical significance tests for information retrieval evaluation,'' in \emph{Proc. CIKM}, 2007, pp.~623--632.
+\bibitem{thakur2021} N.~Thakur, N.~Reimers, A.~R{\"u}ckl{\'e}, A.~Srivastava, and I.~Gurevych, ``BEIR: A heterogeneous benchmark for zero-shot evaluation of information retrieval models,'' in \emph{Proc. NeurIPS Datasets and Benchmarks Track}, 2021.
+\bibitem{lavi2021} D.~Lavi, V.~Medentsiy, and D.~Graus, ``conSultantBERT: Fine-tuned Siamese Sentence-BERT for matching jobs and job seekers,'' in \emph{Proc. RecSys in HR Workshop}, CEUR-WS vol.~2967, 2021.
+\bibitem{wu2024} L.~Wu, Z.~Qiu, Z.~Zheng, H.~Zhu, and E.~Chen, ``Exploring large language model for graph data understanding in online job recommendations,'' in \emph{Proc. AAAI}, vol.~38, 2024, pp.~9178--9186.
+\bibitem{zhu2018} C.~Zhu \emph{et al.}, ``Person-job fit: Adapting the right talent for the right job with joint representation learning,'' \emph{ACM Trans. Manage. Inf. Syst.}, vol.~9, no.~3, 2018.
+\end{thebibliography}
+
+\end{document}

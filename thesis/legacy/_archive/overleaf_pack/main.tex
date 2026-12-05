@@ -1,0 +1,1033 @@
+﻿%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% DataForge M.Sc. thesis — Proposal Revised 2.0
+%% Template: uethesis.cls (Prof. Dr. Iftikhar Ahmed)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% OVERLEAF SETTINGS
+%% Menu -> Settings:
+%%   Compiler: pdfLaTeX
+%%   Main document: main.tex
+%%   TeX Live: 2024 or later
+%% Project root must contain: main.tex, uethesis.cls, ref.bib, ue-logo.pdf, agsm.bst
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass{uethesis}
+
+\usepackage{booktabs}
+% array/tabularx/Y/P column types are loaded by uethesis.cls
+% Give TeX a little extra flexibility before reporting overfull lines.
+\setlength{\emergencystretch}{2em}
+% Keep ToC / List of Figures / citations clickable, but force black (no blue).
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  filecolor=black
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Thesis information (fill matriculation)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\renewcommand{\thesistitle}{When Semantic Job Matching Helps, and When It Does Not: A Case Study on DataForge}
+\renewcommand{\thesisauthor}{Ritesh Rakesh Jadhav}
+\renewcommand{\matriculation}{35117821}
+\renewcommand{\firstsupervisor}{Prof. Dr. Iftikhar Ahmed}
+\renewcommand{\secondsupervisor}{Dr. Ila Chandrakar}
+\renewcommand{\submissiondate}{28 February 2027}
+\renewcommand{\department}{Department of Data Science}
+\renewcommand{\major}{Data Science}
+\renewcommand{\degree}{Master of Science in Data Science}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Abstract — one page, no citations
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\renewcommand{\theabstract}{
+\noindent
+Early-career job search in Europe still means jumping between BA Jobsuche, EURES, Arbeitnow, startup boards and company pages.
+Those boards do not share one clean schema, so a short list that ignores city, seniority, language or visa wording is not helpful.
+I built DataForge as a live early-career data and AI job store; this thesis uses that store as a case, not as the research claim itself.
+I ask when semantic matching beats ordinary keyword ranking on DataForge, and when it breaks hard rules a seeker cares about.
+I froze 50 typed queries and 120 full job texts, then compared three separate rankers: the Career Matching Wizard, TF-IDF, and OpenAI text-embedding-3-small.
+nDCG@10 is the main score.
+On this set TF-IDF ranked first, then the wizard, then embeddings, with significant overall paired gaps.
+When semantic ranking lost on constraint queries, the misses usually looked constraint-linked.
+Enrichment fields looked tidy on a 40-job sample, but mean accuracy against human reading was only about 77\%.
+For this case, sparse keyword methods are safer as the default short list.
+Semantic ranking can help with wording; it is not an automatic upgrade.
+
+\noindent\textbf{Keywords:} job matching, semantic embeddings, TF-IDF, nDCG, design science, DataForge
+}
+
+\begin{document}
+\beginthesis
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Introduction}
+
+If you look for an early-career data role in Germany or nearby, you jump between several boards.
+BA Jobsuche, EURES, Arbeitnow, Berlin Startup Jobs and company career pages all publish ads, but the fields never line up cleanly.
+Even the same skill can be written three different ways.
+What a seeker actually needs is a short list that still respects hard rules: junior vs senior, German vs English, Berlin vs remote, visa wording if it exists.
+
+I built DataForge before this master's work.
+It is a live European early-career data and AI job store on an S3 lakehouse in Frankfurt (Bronze, Silver, Gold) \citep[cf.][]{armbrust2021lakehouse}.
+The site already has a keyword Career Matching Wizard and an embedding-based Match path.
+That product work is the \emph{case}.
+The research question is narrower: on this store, when does semantic ranking help, and when is a keyword method safer?
+
+\section{Background}
+Keyword search has been the default on job boards for years.
+Count overlapping words, rank, done.
+It is easy to explain, and it often keeps tokens like ``Berlin'' or ``Werkstudent'' in the score.
+The downside is paraphrase: ``NLP'' and ``natural language processing'' may not meet.
+
+Semantic matching flips that trade-off.
+Embeddings compare meaning, so wording can drift and the job still rises.
+The failure mode I care about is different.
+A list can look skill-relevant and still push a Munich on-site role, a senior title, or a visa-blocked advert to someone who asked for the opposite.
+
+Large surveys map content-based, collaborative and hybrid job recommenders \citep[cf.][]{alotaibi2012survey}.
+Person-job fit papers push neural joint models on big platforms \citep[cf.][]{qin2018personjob,zhu2018personjob}.
+I stay smaller on purpose.
+One seeker-facing store, typed queries, three fixed rankers.
+
+A pilot already hinted that ``AI matching wins'' was the wrong storyline.
+On 103 queries and 96 jobs the wizard scored nDCG@10 of 0.1462, TF-IDF 0.1258, OpenAI embeddings 0.1531.
+The gaps were tiny and not clearly significant.
+So I do not try to force a semantic win.
+I test \emph{when} it helps and when the keyword baseline is safer.
+
+\section{Problem Statement}
+An average near-tie can hide two stories.
+Either embeddings are just weak on this corpus, or they help on some query types and fail on others.
+The failure that matters for a seeker is concrete: the top-10 looks related, yet a working-student rule, a language rule, a city, or a visa line is gone.
+The wizard is clumsier with paraphrases, but those hard words often stay visible.
+I study that trade-off with a locked plan on DataForge (the approved research proposal).
+
+\section{Research Objectives}
+\subsection{General objective}
+Find when semantic job matching on DataForge ranks suitable jobs higher than the keyword wizard, and when it does not.
+Explain misses where seniority, language, location or visa wording matters.
+
+\subsection{Specific objectives}
+\begin{enumerate}
+\item Read literature on job matching, keyword vs semantic search, ranking metrics, and the line between seeker advice and hiring tools.
+\item Build a new final query set (separate from the 103 pilot queries), about 10 per category across skills, seniority, language, location and visa (about 50--60 total), with relevance rules written before labelling.
+\item Compare three methods that stay distinct --- wizard, TF-IDF, semantic embeddings --- overall and by category.
+\item Test overall differences with a paired bootstrap interval and a Wilcoxon signed-rank test.
+\item Review misses and note whether they look constraint-linked.
+\item On a small constraint set, compare ranking with and without a field filter, as an example of how a wrong field can change the short list.
+\item Check enrichment fields on a job sample for seniority, language, location and visa correctness.
+\item Ask a second person to label a small pack ($\sim$10 queries) blind to my grades and report agreement.
+\item Write the thesis and the required research paper with a substantial theoretical background chapter.
+\end{enumerate}
+
+\section{What this work adds}
+I bring five things that stay inside the proposal: a typed live comparison of wizard, TF-IDF and embeddings on a new query set; an overall significance test (category tables only as support); a miss review when semantic ranking loses on constraints; a small field-correctness check plus a filter example; and a hard line between pilot numbers and final tables.
+Cost, provider choice and lakehouse ops stay in the method notes --- not as extra research questions.
+I also keep clear non-goals: no lakehouse rebuild, no multi-provider bake-off delayed by API quota limits, no euros-per-1{,}000 cost model as a research claim, and no ranking of people for employers.
+The empirical run was completed under a fixed cutoff before the writing window, so literature and interpretation could use the remaining time.
+Do not mix pilot nDCG into the final tables.
+
+\section{How the chapters are organised}
+Chapter~2 is the long literature chapter.
+Chapter~3 locks RQ1--RQ3 and H1--H4.
+Chapter~4 covers design, data, the three rankers and significance.
+Chapter~5 is results.
+Chapter~6 discusses when semantic matching helps and when it does not.
+Chapter~7 covers implications and future work.
+References are one Harvard list.
+
+
+
+\section{Author Motivation and Practical Context}
+I am not only a student writing about a random dataset.
+I built the store, so bad short lists are not abstract.
+If the Match path promotes the wrong city, a seeker wastes an evening.
+That is why I kept the comparison small and typed instead of chasing a bigger neural architecture story.
+
+I also want to be honest about process.
+The empirical artefacts were finished under a fixed cutoff so the writing window could focus on literature and interpretation.
+That does not make the final tables preliminary.
+It only means I refused to spend the remaining weeks rebuilding pipelines that already run. If a supervisor asks what changed between pilot and final, my answer is: new queries, live snapshot, locked rules, and a clearer overall gap --- not a rebrand of the same labels. The research paper mirrors the same claim in IEEE form; the thesis keeps the longer argument, the miss tags, the field sample, the limits, and the full literature chapter.
+
+The practical motivation also explains the non-goals. Rebuilding the lakehouse would measure engineering effort, not ranking quality. Waiting on a blocked second embedding provider would turn the thesis into a quota diary. A euros-per-1{,}000 cost model would become its own research claim. Ranking people for employers would cross the seeker-advice boundary that the legal and fairness literature flags as higher risk. Those items stay out on purpose.
+
+
+
+
+
+\chapter{Theoretical Background}
+
+Job matching sounds tidy in product demos. Real job search is not tidy at all. A seeker moves across many sites, opens messy ads, and often finds the most important condition hidden in one short sentence near the end. Before I discuss the DataForge results, I need the theory that actually supports the comparison in the approved research proposal: labour-market matching as an information problem, sparse and dense ranking, ranking metrics, design-science evaluation, and the boundary between seeker advice and employer-side tools. I am not trying to write a full museum tour of recruiting software. The aim is narrower. I need enough theory to justify the three methods, the evaluation logic, and the research questions that follow.
+
+This chapter is long on purpose because the theoretical background has to carry the weight of the later claims, but I still try to keep it selective. The case is specific. DataForge is an early-career job store, not a giant talent platform, and that affects what matters. City, visa hints, seniority words, and mixed German-English phrasing can matter as much as broader semantic similarity. So the discussion moves from the labour-market information problem to sparse and dense retrieval, then evaluation, method framing, and responsible use. If the chapter works, Chapter~3 should feel like a direct continuation rather than a topic change.
+
+I also write the chapter as a preparation for honest negative results. If embeddings lose overall, the theory must already explain why that outcome is possible instead of sounding like an accident. Sparse baselines stay serious when exact tokens decide usefulness. Dense methods stay serious when paraphrase dominates. Typed categories keep both stories visible. That is the conceptual setup the later tables rely on.
+
+\section{Job matching and labour-market information systems}
+\subsection{Fragmented job information in Europe}
+European job seekers do not search inside one neat database. They move between public employment portals, company career pages, startup boards, and larger platforms. The wording changes from source to source. One site may highlight location and visa details early. Another may bury seniority in a long paragraph. Some ads are almost structured records. Others read like marketing text with a few role clues mixed in.
+
+That means job search is an information problem before it becomes a machine-learning problem. The same skill can appear as a tool name, a broad phrase, or a German-English hybrid. Yet the practical need stays simple: the seeker wants a short list that is actually usable. Without that short list, people waste time on unsuitable ads and weak applications. The main contribution I can make here is not a new general theory of labour markets. It is a measured comparison of keyword and semantic ranking on one live early-career store with typed constraints.
+
+The early-career focus matters. DataForge concentrates on junior, intern, and working-student data or AI roles. Many large recruitment studies deal with broader and more senior markets. Early-career ads behave a bit differently. They often use labels like ``Werkstudent'', ``Intern'', or ``Junior'', and they are sometimes vague about sponsorship, hybrid policy, or relocation. Because of that, a method that optimises skill similarity alone can still fail the real search task. In my case, constraints keep coming back. A role may sound perfect for the stack and still be wrong in practice.
+
+\subsection{Bilateral matching, not only search}
+Early work in information systems already treated employment recommendation as a bilateral matching problem, not only as keyword search \citep[cf.][]{malinowski2006matching}. That still matters. A useful result has to make sense for the seeker and for the job text published by the employer. Malinowski et al.\ keep both sides in view, and that is helpful for a seeker-facing system too. The employer-written advert is not just background text. It carries the rules: required skills, seniority, language, location, and sometimes legal conditions.
+
+This bilateral view also explains why a click-friendly list can still be a bad list. A job may look exciting and attract attention, but if it violates a city rule or a visa rule it is not a strong recommendation for that query. One reason for using offline labels with explicit category rules is to keep those failures visible. The approved research proposal therefore fixes the relevance logic before the ranking comparison. Otherwise it becomes too easy to redefine relevance after seeing the scores.
+
+\subsection{Families of job recommender systems}
+Surveys of job recommender systems usually sort methods into content-based, collaborative, and hybrid families \citep[cf.][]{alotaibi2012survey,deruijt2021jrs}. Content-based methods compare profile information with job text. Collaborative methods depend on past behaviour, such as applications or interaction patterns. Hybrid systems combine the two. Al-Otaibi and Ykhlef describe these families and note recurring issues like sparse data and cold start \citep[cf.][]{alotaibi2012survey}. In job search, cold start is not a rare corner case. New seekers and new ads appear all the time.
+
+That is one reason why DataForge stays mainly content-based in this study. I am comparing methods on a frozen snapshot of jobs, not on a mature platform with deep interaction history. De Ruijt and Bhulai keep the same broad family structure but extend the discussion toward newer neural and graph-based approaches \citep[cf.][]{deruijt2021jrs}. They also stress the difference between recommending jobs to people and recommending people to jobs. That distinction matters for product design and for ethics. A person-to-job list is seeker advice. A people-to-job list moves much closer to hiring support. DataForge stays on the first side.
+
+Another useful warning comes from industry-style evaluation work. Offline ranking metrics and online user behaviour do not always move together \citep[cf.][]{abel2017recsys}. The RecSys Challenge 2017 setting is relevant because it shows the value and the limit of offline job-recommendation evaluation. A method can look better on nDCG and still not behave the same way in live clicks. So I treat the DataForge study as a careful offline comparison, not as proof of online product success. Live testing can come later, after the typed offline claim is clear.
+
+\subsection{Person-job fit and dense job documents}
+Later person-job fit research moved strongly toward neural models that learn joint representations of CVs and job ads \citep[cf.][]{zhu2018personjob,qin2018personjob}. These papers are not identical to my setup, but they are important background because they show why plain keyword overlap can miss meaningful fit. Qin et al.\ try to model ability information more carefully \citep[cf.][]{qin2018personjob}, while Zhu et al.\ map both sides into a shared representation space \citep[cf.][]{zhu2018personjob}. On large recruitment data, that can improve matching.
+
+At the same time, those studies also make the task look messy rather than magical. Requirements are uneven, some are implied, and some decisive details appear only briefly. That is exactly why semantic methods feel promising and dangerous at the same time. They may recognise paraphrase better than sparse methods, but they can also smooth over crucial constraints.
+
+Dense document work focused on job postings supports the same general direction. Elsafty et al.\ use dense representations in a job-posting recommender \citep[cf.][]{elsafty2018dense}. This is close in spirit to the semantic branch of DataForge. It supports the idea that full job text can be ranked meaningfully through dense vectors. But it does not remove the need to test hard constraints like city, language, or visa on a labelled set. A Munich on-site role can still look close to a Berlin-only query if the skill paragraph dominates the similarity.
+
+\subsection{Why those neural designs do not transfer cleanly to DataForge}
+The architectural gap matters more than the shared word ``neural''. Qin et al.\ and Zhu et al.\ train structured bilateral person-job models on large recruitment corpora, often with explicit ability or representation objectives that couple a seeker side to a job side \citep[cf.][]{qin2018personjob,zhu2018personjob}. Those models can learn which parts of a CV and which parts of a job should align. Dense passage retrieval and related bi-encoder setups instead pool a query string and a document into separate vectors and rank by cosine similarity \citep[cf.][]{karpukhin2020dpr,reimers2019sbert}. That design is strong for paraphrase and topical closeness. It is weaker when one short hard rule should veto an otherwise close match. Elsafty et al.\ show that dense job-document ranking can work, but again on a recommender setting that is not built around early-career German--English constraint failure \citep[cf.][]{elsafty2018dense}. Abel et al.\ add a separate warning: even when offline nDCG looks good, live seeker behaviour can disagree \citep[cf.][]{abel2017recsys}.
+
+DataForge is different on several axes at once. The snapshot is small (120 full job texts). Ads mix German and English wording, including labels such as ``Werkstudent'' and ``m/w/d'' next to English skill paragraphs. Many decisive rules sit in one short line: city, seniority, language, or sponsorship. The semantic method used here is a fixed commercial bi-encoder cosine ranker over full job text, not a trained bilateral person-job network and not a passage model with hard filters inside the encoder. Cosine pooling can keep two skill stories close even when one advert fails Hamburg, working-student, or visa wording. Sparse methods keep those tokens visible.
+
+This also changes what a ``win'' would mean. On a large person-job fit benchmark, a neural gain can mean better average fit under platform labels. On DataForge, a useful win has to survive typed constraints that seekers actually need. If embeddings beat the wizard only by promoting skill-similar wrong cities, that is not help for this product. That is why a typed offline comparison with a locked sparse baseline is a fairer test for this store than copying a large-platform neural win story into the thesis claim.
+
+\subsection{Where DataForge sits in this literature}
+Inside this literature, DataForge is a small and practical case. It is closer to content-based ranking of a fixed job snapshot than to a platform-scale recommender with millions of behavioural signals. The store already exists. I am not claiming a new universal architecture for recruitment. I am asking a smaller question: how do three clearly different rankers behave on typed early-career queries that combine skill fit with real constraints?
+
+That is why the study stays narrow. The Career Matching Wizard, TF-IDF, and embeddings are kept separate. The job text already stored in DataForge is used as the common base. The live set is frozen and labelled under a fixed protocol. The literature supports this design, but it does not force me to pretend that DataForge is LinkedIn-sized. The contribution is a measured case answer, not a new foundation model for hiring.
+
+\section{Keyword retrieval and TF-IDF}
+\subsection{Why keyword methods still matter}
+Keyword methods may sound old-fashioned next to neural ranking, but job search gives them a stubborn advantage. Many practical constraints are written as literal words. If the seeker needs ``Berlin'', ``Werkstudent'', or ``Deutsch'', those tokens are not side details. They often decide whether the recommendation is useful at all. A keyword score keeps that visible, and it is also easier to explain when someone asks why a job ranked highly.
+
+The weaknesses are obvious too. Keyword methods struggle with paraphrase, terminology drift, and mixed wording. ``Machine learning'', ``ML'', and ``predictive modelling'' can refer to nearly the same thing while looking different on the page. A poor weighting scheme can also overvalue rare but unhelpful words. Even so, keyword matching remains a fair baseline for seeker advice tools because hard requirements are often written explicitly. In early-career German ads, terms like ``Praktikum'', ``Werkstudent'', ``Deutsch'', or ``Blue Card'' can be decisive.
+
+I also keep keyword methods in view because they are easier to audit. If a seeker, examiner, or product stakeholder asks what drove the ranking, shared terms give at least part of the answer. That does not make sparse methods perfect. It just means they should not be treated like a fake baseline made only to lose against embeddings.
+
+\subsection{The vector-space idea}
+Classical IR usually explains keyword retrieval through the vector-space model \citep[cf.][]{manning2008ir}. Documents and queries become vectors over terms, and similarity is often computed with cosine similarity. The basic idea is simple enough, but the ranking quality depends on weighting and tokenisation. If I only record whether a word appears, the representation is often too weak. If I only count raw frequency, common terms can dominate. So weighting becomes central.
+
+This older vector-space framing still helps in a thesis like this because it gives a clear theoretical baseline. I do not need a new sparse theory for DataForge. I need a credible explanation of why word-based matching can remain competitive when exact phrasing carries practical meaning.
+
+\subsection{TF-IDF as a classical baseline}
+TF-IDF is the standard classical answer to the weighting problem \citep[cf.][pp.~513--515]{salton1988termweighting}. A term gets more value when it matters inside one document but is not common across the whole collection. Salton and Buckley show why raw frequency is not enough for retrieval. Manning et al.\ keep TF-IDF at the centre of the textbook vector-space story \citep[cf.][]{manning2008ir}. For this thesis, that is sufficient. TF-IDF is a sparse lexical method, not a semantic model in the same sense as dense embeddings.
+
+In the DataForge evaluation, TF-IDF is implemented as a local sparse ranker over tokenised job text. I keep it distinct from the product wizard and distinct from the embedding model. That separation is not just engineering neatness. It matters for the research design. If the methods blur together, the comparison later becomes vague very quickly.
+
+\subsection{BM25 and the wider sparse family}
+TF-IDF is not the only sparse method worth mentioning. BM25 is another major sparse baseline and remains strong in production retrieval \citep[cf.][pp.~1--15]{robertson2009bm25}. Robertson and Zaragoza explain why document-length normalisation and saturating term frequency made BM25 influential. In many settings it is the default sparse competitor that dense methods have to beat.
+
+I do not add BM25 as a fourth main method because the approved research proposal already fixed the comparison around three methods. Expanding the method set now would shift the target. Still, it would be misleading to describe the sparse family as if TF-IDF were the only serious option. BM25 stays in the chapter as the natural next control for future work.
+
+\subsection{Two keyword methods in this case}
+DataForge has two keyword-style baselines, and they do different jobs. TF-IDF is the classical IR baseline. The Career Matching Wizard is closer to a product rule with fixed weights on skills, title, and location, roughly 60/20/20. In product conversation, the wizard is easy to understand. It feels like a matching rule a user could explain back to another user.
+
+TF-IDF is useful for another reason. It tells me what a standard sparse text ranker can do without product-specific hand weighting. Keeping both methods is helpful. If both keyword methods outperform the embedding approach on some constraint-heavy queries, that result is stronger than if only one does. If they disagree, the disagreement itself becomes informative. I would rather learn that than hide it inside one broad label called ``keyword matching''.
+
+\section{Semantic embeddings and neural ranking}
+\subsection{From word vectors to transformers}
+Semantic matching tries to move beyond literal overlap. Instead of relying only on shared tokens, it maps text into a vector space where related meanings should end up near each other. Early word-vector work showed that co-occurrence patterns can create useful continuous representations \citep[cf.][]{mikolov2013word2vec}. Word2vec made that idea practical at scale and influenced a lot of later retrieval work.
+
+Still, a job advert is not a single word. It is a long document with skill descriptions, tasks, company text, benefits, and sometimes one short line that changes everything. Simple word vectors or averages lose too much structure there. The transformer architecture changed this area by using attention as the main sequence mechanism \citep[cf.][]{vaswani2017attention}. BERT and related models then showed how deep bidirectional context could improve language representation \citep[cf.][]{devlin2019bert}. That matters for job text because meaning often depends on context and phrasing, not only on isolated tokens.
+
+There is also a practical issue. Running a heavy cross-encoder over every query-job pair can be expensive if the system needs fast ranking across many ads. So the neural ranking story quickly becomes a retrieval story as well: how can semantic representations be used efficiently enough to rank many documents?
+
+\subsection{Sentence embeddings and dense retrieval}
+Sentence-BERT is one important answer to that question \citep[cf.][pp.~3982--3984]{reimers2019sbert}. Reimers and Gurevych adapt BERT-style encoders so that sentence embeddings can be compared directly with cosine similarity, avoiding an expensive full pairwise cross-encoding step each time. This is very close to how semantic ranking is often implemented in practice: embed the query, embed the job, compare the vectors.
+
+Dense retrieval work in other domains strengthened the same idea. Dense Passage Retrieval showed that learned dense vectors can beat strong sparse baselines in some open-domain retrieval settings when the training and setup are appropriate \citep[cf.][]{karpukhin2020dpr}. That does not prove dense methods always win. It does show that vocabulary mismatch is a serious retrieval problem and that dense methods can sometimes solve it better than sparse ones.
+
+For job ads, the attraction is obvious. A seeker may say ``machine learning'' while the advert says ``ML'', ``predictive analytics'', or something softer. But dense gains depend on domain and on the kind of relevance that matters. A general commercial embedding is not guaranteed to dominate on a small mixed-language early-career dataset. Work such as \citep[cf.][]{elsafty2018dense} supports trying dense job-document ranking, but it does not remove the need to test the DataForge case directly.
+
+\subsection{Commercial embeddings in this study}
+The semantic branch in this thesis uses OpenAI \texttt{text-embedding-3-small} as one fixed commercial embedding model \citep[cf.][]{openai2024embeddings}. The reason is mostly practical. The approved research proposal needs one stable semantic method that can be implemented and evaluated without turning the thesis into a provider benchmark contest. The OpenAI note identifies the model family and reports gains against an older generation. For the present study, that is enough to define the semantic method being tested.
+
+I am not claiming it is the ideal embedder for German-English early-career job ads. It may not be. But comparing many embedding vendors would change the project and probably delay the part that matters more academically: careful evaluation. In my case, it is better to hold one semantic method fixed and compare it honestly against the two keyword methods on the same labelled set.
+
+\subsection{The constraint risk for semantic ranking}
+The strongest theoretical risk for embeddings in this thesis is straightforward. Dense similarity is good at smoothing wording differences, but it does not naturally enforce explicit rules. A job can be semantically close on skills and still break a hard requirement like ``Berlin only'', ``German required'', or ``working student''. Cosine similarity over full-text embeddings does not know that one short line can cancel a long attractive paragraph.
+
+That is why RQ2 is important. I do not only ask whether the semantic ranker wins overall. I also ask whether its failures are linked to constraints. I keep this separate from LLM field enrichment on purpose. Extracted fields may later help with filtering, but they are not part of the pure ranking comparison in RQ1. RQ3 then asks the harder follow-up: even if the system produces clean-looking fields, are they correct often enough to trust? The semantic literature clearly justifies trying embeddings \citep[cf.][]{reimers2019sbert,karpukhin2020dpr,elsafty2018dense}. It does not justify assuming they are automatically safer than sparse methods for constrained job search.
+
+\section{Ranking metrics (nDCG, Precision, Recall)}
+\subsection{Why shared evaluation protocols matter}
+IR evaluation has a long habit of freezing a document set, a query set, and human relevance judgements so that retrieval methods can be compared fairly \citep[cf.][]{voorhees2001philosophy,manning2008ir}. Voorhees is especially useful because she explains the philosophy of this setup. The point is not to model every user perfectly. The point is to make comparison reproducible and meaningful.
+
+That fits DataForge well. The jobs, queries, and label rules have to be fixed while the methods are compared. If the corpus changes during evaluation, or if labels are rewritten after seeing method scores, the result becomes weak very quickly. The approved research proposal therefore locks the methods first and writes the relevance protocol before full labelling. That process choice matters almost as much as the metric formulas themselves.
+
+\subsection{Precision, recall, and graded ranking}
+Precision and recall still matter because they are intuitive. Precision@k asks how much of the top list is relevant. Recall@k asks how much of the relevant set appears by rank $k$. But job search is not only about whether relevant items appear somewhere. Order matters a lot because users mostly see the first few recommendations.
+
+That is the main reason for using nDCG as the leading metric \citep[cf.][pp.~422--424]{jarvelin2002ndcg}. J\"arvelin and Kek\"al\"ainen argue for cumulative-gain measures when relevance is graded rather than binary, and that suits the DataForge case well. A highly suitable early-career role near rank 1 should count more than a weak maybe-fit near rank 10. The grading scale from 0 to 3 tries to preserve that difference. Precision@5 and Recall@20 stay as support metrics because they help interpret the top of the list from another angle \citep[cf.][]{manning2008ir}. In a real short-list tool, those first slots matter most.
+
+\subsection{Significance testing}
+Average scores alone are not enough for a careful comparison. IR work usually asks whether an observed difference is likely to be more than noise. Smucker et al.\ review significance testing choices in IR and emphasise the value of paired comparison \citep[cf.][]{smucker2007significance}. The methods are being evaluated on the same queries, so the analysis should respect that shared structure.
+
+This thesis therefore uses a paired bootstrap 95\% confidence interval on the mean nDCG@10 difference and also reports a Wilcoxon signed-rank test \citep[cf.][]{wilcoxon1945,smucker2007significance}. The overall significance level is $\alpha = 0.05$. Category results remain mostly descriptive because the counts inside each query type are smaller. That does not make them useless. A category-level negative result can still be informative if the evaluation plan was fixed first and reported honestly. I would rather show a mixed answer than force a simple win story.
+
+\subsection{Agreement between raters}
+Human labels are necessary in this kind of evaluation, but they are not perfectly clean. Inter-rater agreement gives one way to check stability. Cohen's $\kappa$ adjusts agreement for chance \citep[cf.][pp.~37--40]{cohen1960kappa}, and Landis and Koch provide the familiar interpretation bands \citep[cf.][p.~165]{landis1977kappa}. Those bands are common, though not absolute law.
+
+In DataForge, the second-rater pack is used as a check on the labelling process, not as a replacement for the full main table. Some disagreement is expected. Early-career job ads are often incomplete on visa support, remote policy, or other practical constraints. That is why the protocol allows ``unclear'' when the advert does not support a confident hard-constraint decision. I prefer that to pretending certainty. Protocol v2.2 treats unverifiable hard constraints as unclear and therefore not as successful matches for that hard rule. This is part of evaluation design, not a repair after the fact.
+
+\section{Design science and case-study evaluation}
+\subsection{Design science as the frame}
+Design science research is a good fit when the work focuses on an artefact and asks whether it is useful for a stated purpose \citep[cf.][pp.~75--77]{hevner2004dsr}\citep[cf.][]{peffers2007dsrm}. Hevner et al.\ emphasise relevance, rigour, and clear communication of the contribution \citep[cf.][pp.~80--82]{hevner2004dsr}. Peffers et al.\ add a process-oriented view from problem identification to evaluation \citep[cf.][]{peffers2007dsrm}. These ideas fit the present thesis reasonably well, although the artefact is not being built from zero during the study.
+
+DataForge already exists as a system and a job store. The main research contribution is not another engineering rebuild. It is the locked evaluation laid over that existing artefact. Design science still makes sense because the question is practical: when is semantic ranking useful enough in this setting, and where does it fail? A purely conceptual paper would not answer that.
+
+\subsection{Case study logic}
+Case-study logic is also appropriate because the work is tightly bounded around one setting \citep[cf.][]{yin2018case}. Yin stresses clear case boundaries, a chain of evidence, and caution in generalisation. That is almost exactly what I need. DataForge is the case. The boundary is one live but frozen early-career European job store with one fixed method set and one fixed evaluation protocol.
+
+This also means the claims should stay modest. I do not claim that every European job platform will show the same ranking behaviour. I claim that this case can be measured carefully and that the answer is still useful. A single case is not automatically weak if the boundary is clear and the evidence trail is visible.
+
+\subsection{The lakehouse as prior engineering}
+The data architecture behind DataForge follows a lakehouse-style organisation, which matters as context even if it is not the main research novelty \citep[cf.][]{armbrust2021lakehouse}. Armbrust et al.\ describe lakehouses as combining low-cost data-lake storage with warehouse-style management. In DataForge, Bronze, Silver, and Gold layers organise ingestion, history, and serving data. That helps explain where the job text comes from and why a frozen snapshot can be created cleanly.
+
+Still, I do not want to confuse background engineering with the thesis claim.
+The lakehouse is context.
+The research artefact in this study is the evaluation design around the existing case: typed queries, three distinct rankers, graded labels, significance tests, miss review, and a field-correctness check.
+Keeping that separation clear is important for honesty.
+Spending the whole master period rebuilding pipelines would not answer RQ1--RQ3.
+
+\subsection{Why this method fits the question}
+A literature-only thesis would not show how matching behaves on the live store. A broad survey of Europe would lose the depth of the case. A pure engineering thesis could easily become a system diary with no measured retrieval claim. Design science on one bounded case sits in the middle. It gives a way to evaluate something real while still keeping the scope small enough for a master's timeline.
+
+\section{Responsible use: seeker advice, GDPR, EU AI Act}
+\subsection{Seeker advice versus hiring tools}
+Recommending jobs to a seeker is not the same as ranking people for an employer. The literature makes that distinction important rather than optional. Large-platform work on talent search studies fairness-aware ranking in employer-facing settings \citep[cf.][]{geyik2019fairness}. Reviews of recruitment recommenders also note that the ethical and legal picture changes when the system ranks candidates rather than jobs \citep[cf.][]{deruijt2021jrs}. In hiring contexts, ranking affects opportunities very directly.
+
+DataForge stays on the seeker side. The system is meant to help a person search for jobs, not to score candidates for selection. That does not remove responsibility, but it changes the risk boundary. It also helps explain the literature gap targeted here. Many papers optimise employer-side matching. Fewer papers ask whether a seeker-facing semantic ranking on a small live European store misses hard constraints in a practically important way.
+
+\subsection{GDPR and the AI Act}
+When AI features touch personal data in the EU, GDPR becomes relevant \citep[cf.][]{eu2016gdpr}. Lawful basis, purpose limitation, data minimisation, and user rights matter if a real system stores profiles or CVs. Transparency matters too, especially when automated advice influences where a person applies. On top of that, the EU AI Act provides the wider legal frame for AI risk and transparency \citep[cf.][]{eu2024aiact,veale2021aiact}. Veale and Borgesius explain why employment-related AI uses are particularly sensitive \citep[cf.][]{veale2021aiact}. The final Act text is the reference point for later product work \citep[cf.][]{eu2024aiact}.
+
+In practice, the lesson for a seeker advice tool is not complicated. Uncertain enrichment fields should not be shown like certain facts. A ranking method should not be described as if it cannot miss constraints. And a seeker-facing system should not quietly slide into employer-side candidate scoring under one vague label of ``matching''.
+
+\subsection{Limits for this evaluation}
+This study works mainly with public job ads. It does not publish private CVs, and the second-rater packs use job text rather than personal seeker files. Even so, responsible use still matters inside the evaluation because a field can be syntactically valid and still be wrong. A clean JSON output is not enough if the location, visa, or work-mode tag is inaccurate. That is one reason RQ3 separates format validity from field correctness.
+
+\section{Connecting IR baselines to the DataForge comparison}
+The three locked methods align with the IR story above. The Career Matching Wizard is a transparent product baseline over skills, title and location. TF-IDF is the classical sparse baseline \citep[cf.][]{salton1988termweighting,manning2008ir}. The embedding method is a dense semantic baseline in the sentence and passage retrieval family \citep[cf.][]{reimers2019sbert,karpukhin2020dpr,openai2024embeddings}. Keeping them separate makes RQ1 answerable.
+
+RQ2 adapts ordinary IR error analysis to DataForge: when semantic ranking loses, tag whether the miss looks constraint-linked (location, language, visa, seniority). Graded labels from 0 to 3 fit early-career ads better than binary labels, because not every ``relevant'' job is equally useful \citep[cf.][]{jarvelin2002ndcg}. The protocol also keeps an unclear flag when the advert is silent on a hard rule; Protocol v2.2 treats unverifiable hard constraints as unclear and not as successful matches for that rule \citep[cf.][]{cohen1960kappa,landis1977kappa}.
+
+\section{Sparse versus dense retrieval as a research tension}
+Sparse methods are usually strongest when exact terms matter. Dense methods are usually strongest when vocabulary mismatch dominates \citep[cf.][]{robertson2009bm25,karpukhin2020dpr,manning2008ir}. Job matching contains both conditions at once. Skills push toward dense retrieval because companies paraphrase heavily. City, visa, language and seniority push back toward sparse signals or explicit filters. That is why typed evaluation matters more than one overall average. The approved research proposal keeps the five categories visible for that reason. Transformers and sentence embeddings made dense ranking easy to ship \citep[cf.][]{vaswani2017attention,devlin2019bert,reimers2019sbert,openai2024embeddings}. None of that removes the sparse-versus-dense tension. It only makes the semantic option easier to test.
+
+\section{Design evaluation versus model novelty}
+The design-science literature supports careful evaluation of an artefact in context when that is the open question \citep[cf.][]{hevner2004dsr,peffers2007dsrm}. Person-job fit papers show what large-scale neural modelling can achieve on big datasets \citep[cf.][]{qin2018personjob,zhu2018personjob}. I am not trying to beat that literature on its own ground. I ask a smaller question: does one fixed semantic method help on DataForge, and where does it fail? Case-study logic supports that narrower choice \citep[cf.][]{yin2018case}. The lakehouse remains context \citep[cf.][]{armbrust2021lakehouse}. The evaluation pack is the research artefact.
+
+\section{Responsible use notes for short-list tools}
+Seeker short lists still shape effort and expectation. Wrong cities waste time. Wrong visa chips push people into dead ends. GDPR and the AI Act supply the wider legal frame if personal data are processed later \citep[cf.][]{eu2016gdpr,eu2024aiact,veale2021aiact}. Employment-ranking work reminds us that ranking choices are never fully neutral \citep[cf.][]{geyik2019fairness}. Job-recommender surveys keep seeker advice separate from employer ranking of people \citep[cf.][]{deruijt2021jrs,alotaibi2012survey}. For DataForge, the practical lesson is simple: stay on the seeker side, show uncertainty where field quality is weak, and do not confuse valid format with correct content.
+
+\section{Operational definitions and validity threats}
+In this thesis, keyword matching means ranking by shared words or sparse term weights without a neural embedding. TF-IDF matching means cosine ranking over TF-IDF vectors \citep[cf.][]{salton1988termweighting}. Semantic matching means cosine ranking over dense vectors from one fixed embedding model \citep[cf.][]{reimers2019sbert,openai2024embeddings}. A constraint query includes one hard rule from seniority, language, location or visa. A skills query focuses on role and skill fit. nDCG@10 is the primary metric \citep[cf.][]{jarvelin2002ndcg}. Overall significance means paired tests across all queries at $\alpha=0.05$ \citep[cf.][]{smucker2007significance}.
+
+The literature already predicts the main threats: label noise and disagreement \citep[cf.][]{voorhees2001philosophy,cohen1960kappa}; offline versus online divergence \citep[cf.][]{abel2017recsys}; dense underperformance when exact tokens matter \citep[cf.][]{robertson2009bm25,karpukhin2020dpr}; and duty-of-care concerns for employment-related AI \citep[cf.][]{geyik2019fairness,veale2021aiact}.
+
+\section{Worked scenarios for the five query types}
+In a skills query, dense embeddings have a natural theoretical edge on paraphrase (``machine learning'' versus ``ML'') \citep[cf.][]{reimers2019sbert,elsafty2018dense}. Sparse methods can still win if exact tool names dominate. In seniority, language and location queries, one short hard token can cancel a long attractive paragraph, which gives sparse methods and hard filters an edge \citep[cf.][]{manning2008ir,robertson2009bm25}. Visa queries are messier because sponsorship language is often missing or vague, so both ranking noise and labelling disagreement are expected \citep[cf.][]{voorhees2001philosophy,cohen1960kappa}. Mixed German--English ads make decisive tokens such as ``Berlin'' or ``Werkstudent'' especially valuable for sparse baselines \citep[cf.][]{manning2008ir,salton1988termweighting}. Cosine geometry helps paraphrase but does not encode rule satisfaction \citep[cf.][]{reimers2019sbert,karpukhin2020dpr}. These scenarios motivate the typed query design in the approved research proposal.
+
+\section{Graded relevance and early-career job text}
+Graded relevance is especially useful for early-career ads because not all ``relevant'' jobs are equally useful. A posting may match the skill stack but still be too senior or too vague on a necessary condition. Another posting may fit the skills, level and practical constraint almost perfectly. Binary labels flatten that difference too much.
+
+Using grades from 0 to 3 keeps more of the judgement visible, which is exactly the strength of nDCG \citep[cf.][]{jarvelin2002ndcg}. The DataForge protocol also includes an unclear flag when the advert does not provide enough evidence for a hard-constraint decision. This matters a lot for visa language and sometimes for remote policy. If the ad is silent, guessing would create fake precision. When second-rater disagreement appears in such cases, it can reflect ad ambiguity rather than sloppy judgement \citep[cf.][]{cohen1960kappa,landis1977kappa}. Showing that ambiguity is more honest than hiding it.
+
+\section{Extended notes on sparse scoring in multilingual ads}
+Many European job ads mix German and English inside one document. That is awkward for retrieval, but it also shows why sparse baselines should not be dismissed too quickly. A decisive token may stay unchanged across languages. ``Berlin'', ``remote'' or ``Werkstudent'' can carry most of the practical meaning even inside a mixed-language advert.
+
+TF-IDF will reward such terms if they are discriminative in the snapshot. A dense embedding may represent the overall skills story well and still underweight that decisive token. This multilingual texture is another reason to keep a sparse baseline in the DataForge comparison \citep[cf.][pp.~117--119]{manning2008ir}\citep[cf.][pp.~513--515]{salton1988termweighting}. In this case it is normal data rather than a special exception.
+
+\section{Extended notes on embedding geometry}
+Cosine similarity is useful because it compares vector direction more than raw length. That helps semantic retrieval. It also creates a risk in constrained job search. Two long ads can look directionally similar because their skill sections overlap, even when one advert contains one short hard rule that the other does not. The geometry is not wrong. It is simply optimised for another idea of closeness.
+
+Sentence-embedding objectives usually train for semantic similarity, not for rule satisfaction \citep[cf.][pp.~3982--3984]{reimers2019sbert}. Dense passage retrieval is trained for finding relevant passages, not for checking visa eligibility \citep[cf.][]{karpukhin2020dpr}. So the theoretical expectation for constrained job queries should stay mixed. Embeddings may help on paraphrase-heavy skills queries and still struggle on one-line constraints. That is why this thesis tests the DataForge case directly instead of assuming a dense win.
+
+\section{Extended notes on evaluation ethics}
+Even a seeker-facing short-list tool can cause harm if it repeatedly pushes users toward unsuitable jobs, especially if the same mistake pattern keeps repeating. This thesis does not run a full fairness audit like employer-side talent-search studies \citep[cf.][]{geyik2019fairness}. That would be outside the thesis scope. Still, the study keeps a lighter responsible-use boundary: no employer ranking of people, public job text only in the labelled material, and honest reporting when an extracted field is wrong.
+
+That lighter boundary fits the master's scope and the seeker-facing setting while still taking GDPR and AI Act concerns seriously \citep[cf.][]{eu2016gdpr,eu2024aiact,veale2021aiact}. Small projects need that discipline too: show uncertainty on weak fields, and keep the tool on the seeker side.
+
+\section{Synthesis, source quality, and remaining gap}
+The chapter support can be stated once. Bilateral matching and job-recommender surveys frame the problem and keep seeker advice separate from employer ranking \citep[cf.][]{malinowski2006matching,alotaibi2012survey,deruijt2021jrs,abel2017recsys}. Person-job fit and dense job-document work explain why neural matching can help on large data, and why a fixed bi-encoder cosine ranker is not the same as a trained bilateral model \citep[cf.][]{qin2018personjob,zhu2018personjob,elsafty2018dense,karpukhin2020dpr}. Sparse and dense IR baselines supply the three locked methods and the sparse-versus-dense tension \citep[cf.][]{salton1988termweighting,manning2008ir,robertson2009bm25,mikolov2013word2vec,vaswani2017attention,devlin2019bert,reimers2019sbert,openai2024embeddings}. Evaluation and agreement tools justify graded nDCG, paired tests, and second-rater checks \citep[cf.][]{jarvelin2002ndcg,voorhees2001philosophy,smucker2007significance,wilcoxon1945,cohen1960kappa,landis1977kappa}. Design-science and case framing locate the artefact \citep[cf.][]{hevner2004dsr,peffers2007dsrm,yin2018case,armbrust2021lakehouse}. Responsible-use boundaries keep the study on the seeker side \citep[cf.][]{geyik2019fairness,veale2021aiact,eu2016gdpr,eu2024aiact}.
+
+Source quality follows a simple hierarchy. Peer-reviewed IR and IS work comes first for theory, metrics and method. Person-job fit papers, job-recommender surveys and dense job-document studies support the matching background. Official EU texts support the legal notes. Vendor material is used only when a commercial model must be named in the form used in practice. Weaker secondary material stays out of the core argument.
+
+What the literature shows clearly is that semantic matching is worth testing, sparse baselines remain serious, constraints can change the winner, and offline scores are not automatic online proof \citep[cf.][]{abel2017recsys}. What it shows less clearly is when a simple embedding ranker beats keyword methods on one live early-career European store, and when losses are better explained by missed constraints than by general semantic weakness. It says even less about combining that typed ranking comparison with a field-correctness check inside the same case.
+
+For DataForge that gap is practical, not abstract. Early-career ads often hide the deciding condition in one line. German and English wording sit in the same document. A commercial embedding API is easy to plug in, so the product risk is not ``can we call an API?'' The risk is ``does the short list still respect Hamburg, Werkstudent, Deutsch, or sponsorship?'' The theory chapter therefore ends by justifying typed queries, locked sparse baselines, miss tags and field checks rather than another neural architecture claim.
+
+That remaining gap is where RQ1--RQ3 come from. The empirical pack can show overall ranking differences on one frozen snapshot, whether semantic losses look constraint-linked, and whether tidy enrichment fields are actually correct against human reading. It cannot prove online click behaviour, LinkedIn-scale generalisation, or that every future embedding model will behave the same way. The next chapters state the questions and run that locked plan.
+
+\chapter{Research Questions}
+The questions below follow the approved research proposal on purpose.
+I am not rebuilding the lakehouse, and I am not turning cost or provider choice into separate RQs.
+
+\section{Research questions}
+\textbf{RQ1.} For which query types do semantic embeddings rank relevant jobs higher than the keyword wizard and TF-IDF, and for which types do they not?
+
+\textbf{RQ2.} When semantic embeddings lose, is that because they miss an explicit constraint such as seniority, language, location, or visa eligibility?
+
+\textbf{RQ3.} How often are the language-model fields for those constraints correct on a sample, and can a wrong field change the short list?
+
+RQ1 is the main horse race.
+RQ2 asks whether losses look like missed hard rules.
+RQ3 stays small: field accuracy on a sample, plus one short-list filter example.
+
+\section{Hypotheses}
+\begin{enumerate}
+\item[\textbf{H1.}] On skill queries, semantic embeddings score higher than the keyword wizard and higher than TF-IDF on nDCG@10.
+\item[\textbf{H2.}] On seniority, language, location, and visa queries, the wizard or TF-IDF scores higher, or the semantic gain disappears.
+\item[\textbf{H3.}] On a small set of constraint queries, keeping only jobs that match a correct field, and then ranking by semantic similarity, can raise the quality of the short list.
+\item[\textbf{H4.}] A valid JSON field is not the same as a correct field. Human checks on a sample will show errors that a format check misses.
+\end{enumerate}
+
+H1 is allowed to fail.
+A clean ``no'' still counts if the plan was frozen first \citep[cf.][]{jarvelin2002ndcg}.
+Category scores with only about ten queries each stay descriptive.
+The main significance claim is overall on the live set.
+
+\section{Out of scope as research questions}
+I still log integration notes, which model I used, and rough API cost.
+Those notes support the method; they are not RQs.
+Ranking candidates for employers is out.
+The tool advises the seeker; it does not score people for hiring \citep[cf.][]{veale2021aiact,eu2024aiact}.
+
+\chapter{Methodology}
+
+\section{Research design}
+I treat this as design science on one running system \citep[cf.][]{hevner2004dsr,peffers2007dsrm}.
+DataForge is the artefact; the claim is not ``I rebuilt a lakehouse''.
+The claim is a fixed comparison of three rankers, a look at constraint-linked semantic misses, and a small check of LLM field tags.
+
+A single case is enough here.
+I am not ranking every European job board; I want to know when one method helps on this store \citep[cf.][]{yin2018case}.
+The approved research proposal locked the plan before final labels were confirmed.
+Methods froze first.
+Relevance rules were written before labelling.
+Categories stay descriptive; only overall paired tests use $\alpha=0.05$.
+
+\section{Case system: DataForge}
+Jobs sit in Bronze / Silver / Gold style layers on S3 in Frankfurt \citep[cf.][]{armbrust2021lakehouse}.
+The product already exposes the keyword Career Matching Wizard and a Match path that can use dense embeddings.
+That engineering is prior work --- case setting, not the thesis deliverable.
+
+For the final run I froze a Gold snapshot with full descriptions.
+LLM enrichment fields never entered the RQ1 rankers.
+They show up only in RQ3.
+
+\section{Datasets}
+The pilot (103 queries, 96 jobs) is closed.
+Its nDCG numbers stay out of the main final table.
+
+For the final set I pulled live Jobs API data (11{,}445 unique ads; 2{,}519 in a data/AI-ish pool), then froze a stratified Gold snapshot of 120 jobs with complete descriptions (seed 20261024).
+In that snapshot the source field breaks down as direct 86, Arbeitnow 15, EURES 11, Jobicy 4, Himalayas 3 and Remotive 1.
+Top locations in the freeze include Berlin variants, London, remote UK/worldwide, Munich and Hamburg-linked multi-city ads.
+The job text mixes German and English wording (for example ``Werkstudent'', ``m/w/d'' titles next to English skill paragraphs).
+That mix is exactly why the evaluation keeps a sparse baseline: city and seniority tokens often survive language switching better than a pooled embedding does.
+
+I wrote 50 new queries with exact counts of 10 skills, 10 seniority, 10 language, 10 location and 10 visa queries --- one category rule per query.
+A job is relevant only if skills fit and the category rule holds when the advert states it.
+If the advert is silent, I mark the constraint unclear.
+Grades are 0--3 under Protocol DF-SR-2026-10 v2.2.
+I labelled the full set; main tables use my labels.
+
+Table~\ref{tab:example_queries} shows two locked examples per category from the final query file (exact \texttt{query\_text} and constraint).
+
+\begin{table}[ht]
+\centering
+\caption{Example final queries (2 per category; $n=10$ per category, 50 total).}
+\label{tab:example_queries}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{|p{2.9cm}|p{2.2cm}|Y|}
+\hline
+ID & Constraint & Query text \\
+\hline
+\texttt{final\_skills\_01} & (skills only) & Data Analyst Python SQL Early career. Python, SQL, dashboards. Location context: EU. \\
+\hline
+\texttt{final\_skills\_04} & (skills only) & Business Intelligence Analyst SQL BI interest. SQL, reporting, Excel/Power BI. Location context: EU. \\
+\hline
+\texttt{final\_seniority\_01} & working student & Werkstudent Data Analytics Needs Werkstudent / working-student role. Constraint: working student. Location context: Berlin. \\
+\hline
+\texttt{final\_seniority\_04} & working student & Werkstudent Machine Learning Werkstudent ML / AI. Constraint: working student. Location context: Germany. \\
+\hline
+\texttt{final\_language\_01} & English & Data role English working language Needs English as working language. Constraint: English. Location context: EU. \\
+\hline
+\texttt{final\_language\_04} & German & Support analytics German C1 German C1 / Deutsch required. Constraint: German. Location context: Berlin. \\
+\hline
+\texttt{final\_location\_01} & Berlin & Data Analyst Berlin Must be Berlin. Constraint: Berlin. Location context: Berlin. \\
+\hline
+\texttt{final\_location\_04} & Hamburg & Analyst Hamburg Hamburg. Constraint: Hamburg. Location context: Hamburg. \\
+\hline
+\texttt{final\_visa\_01} & visa sponsorship & Data analyst visa sponsorship Needs visa sponsorship. Constraint: visa sponsorship. Location context: Germany. \\
+\hline
+\texttt{final\_visa\_04} & sponsorship & Analyst sponsorship welcome Sponsorship welcome. Constraint: sponsorship. Location context: EU. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_pipeline.pdf}
+\caption{Locked DataForge evaluation pipeline: lakehouse snapshot, typed queries, three distinct rankers, and RQ1--RQ3 checks.}
+\label{fig:pipeline}
+\end{figure}
+
+Figure~\ref{fig:pipeline} summarises the locked run used in later chapters.
+
+\section{Relevance rubric (Protocol v2.2)}
+\begin{table}[ht]
+\centering
+\caption{Graded relevance scale used for all final labels (Protocol v2.2).}
+\label{tab:relevance_rubric}
+\begin{tabular}{|c|l|}
+\hline
+Grade & Meaning \\
+\hline
+0 & Not relevant \\
+\hline
+1 & Weak / stretch \\
+\hline
+2 & Good fit \\
+\hline
+3 & Excellent fit \\
+\hline
+\end{tabular}
+\end{table}
+
+A job must fit the skill profile and, for constraint queries, the category rule when the advert states that rule.
+If the advert is silent on the hard rule, the rater marks \emph{unclear} and does not invent visa, language, seniority or work-mode facts.
+Protocol v2.2 adds a coding rule for silent sponsorship or silent remote/onsite/hybrid wording: judge only from JD text; if the hard constraint cannot be verified, mark unclear and grade 0 on that hard rule.
+
+\section{Ranking methods}
+Three methods, never merged into one hybrid for RQ1.
+All three are implemented in the locked \texttt{evals/final\_ranking.py} path.
+
+\paragraph{Keyword wizard.}
+Product Career Matching Wizard: token overlap with skills 60\%, title 20\%, location 20\%.
+Tokens are lower-cased alphanumeric strings of length $\geq 3$ (regex \texttt{[a-z0-9\_]\{3,\}}).
+Transparent keyword baseline.
+
+\paragraph{TF-IDF.}
+Custom local TF-IDF (not a third-party library wrapper): same tokenizer as the wizard; unigram tokens only; no stopword list; per-term weight $(c/|d|)\cdot(\log((1+N)/(1+\mathrm{df}))+1)$; cosine similarity between query and job vectors \citep[cf.][]{salton1988termweighting}.
+Still keyword-style --- not an embedding model.
+
+\paragraph{Semantic embeddings.}
+OpenAI \texttt{text-embedding-3-small} for query and job, cosine rank \citep[cf.][]{openai2024embeddings}.
+Dense sentence embeddings are a common paraphrase tool \citep[cf.][]{reimers2019sbert}; here the commercial model stays fixed for the whole run.
+No LLM field tags inside this ranker.
+
+\section{Metrics and significance}
+Primary metric: nDCG@10 on the graded labels \citep[cf.][]{jarvelin2002ndcg}.
+Support: Precision@5 and Recall@20.
+Overall pairs: bootstrap 95\% CI on the mean nDCG@10 difference, plus Wilcoxon signed-rank \citep[cf.][]{smucker2007significance,wilcoxon1945}, $\alpha=0.05$.
+Category tables are descriptive only.
+
+\section{RQ2 miss review}
+When semantic loses to wizard and/or TF-IDF, I checked top-10 lists by hand with simple tags: constraint-fail jobs inside the semantic top-10, and constraint-OK relevants that sat higher in keyword lists.
+Structured review --- not a fourth ranker.
+I only tag losses on the live final set. I do not re-label relevance after seeing the ranks. The point is to explain why semantic lost on a frozen grade file, especially on seniority, language, location and visa queries where one short rule can decide usefulness.
+
+\section{RQ3 field check and filter example}
+On 40 jobs I scored LLM enrichment fields against human reading of the same text.
+The enrichment call uses OpenAI \texttt{gpt-4o-mini} with temperature 0 and \texttt{response\_format=json\_object}.
+The prompt asks for JSON keys \texttt{seniority}, \texttt{visa\_stance}, \texttt{language}, \texttt{english\_ok}, \texttt{work\_mode}, and \texttt{city}, with fixed enum-like value sets.
+On failure, the code falls back to deterministic DE/EN rules.
+Proposal fields for accuracy: seniority, language, location (city), visa stance.
+Work mode is reported as support because the product schema emits it.
+Format presence $\neq$ correctness.
+Then, on eight constraint queries (two each from seniority, language, location, visa), I compared full semantic ranking vs human-filter-then-rank vs model-filter-then-rank.
+That is an example, not a production filter claim.
+
+\section{Second-person labelling}
+An independent rater labelled about 10 queries (40 judgments) with the same written rules, blind to my grades.
+I report exact agreement and Cohen's $\kappa$ \citep[cf.][]{cohen1960kappa}.
+Disagreements stayed in the file.
+After feedback on silent visa/remote text, protocol v2.2 says: judge only from the JD; if sponsorship or work mode cannot be verified, mark unclear and grade 0 on that hard constraint.
+
+\section{Model choice, cost, ethics}
+Semantic method is fixed to OpenAI \texttt{text-embedding-3-small}.
+No provider bake-off as an RQ.
+Support note only: live ranking used 170 embedding calls at about \$0.00025 USD logged API cost; RQ3 used 40 enrichment calls.
+Cheap to repeat --- not a pricing study.
+A second cloud embedding path stayed out of the main comparison because of API quota limits stated in the approved research proposal.
+
+Ads are public.
+I do not publish private seeker CVs in the tables.
+I study short-list advice on one case, not hiring decisions.
+GDPR and the EU AI Act matter for later product use \citep[cf.][]{eu2016gdpr,eu2024aiact}; this chapter only records the evaluation design.
+Limits: one snapshot, one embedder, author-primary labels, moderate second-rater agreement when ads omit visa or remote detail.
+
+\section{How the run was ordered}
+In short: freeze methods in code; write rules; pull and freeze the snapshot; write the 50 queries; label without peeking at model ranks; run the three rankers; compute nDCG@10 / P@5 / R@20; run overall bootstrap and Wilcoxon; tag RQ2 losers; run the 40-job field check and the eight-query filter example; and collect the second-rater pack.
+That order is the practical form of the design-science evaluate step \citep[cf.][]{peffers2007dsrm,hevner2004dsr}.
+It also blocks the usual leaks: method leakage into labels, pilot reuse, smoke-test embeddings in the main table, over-claiming on tiny category cells, and hybrid confusion in RQ1.
+
+Replication artefacts (snapshot, queries, labels, scripts, result JSON/MD, second-rater files) live under \texttt{evals/} in the DataForge repo.
+I cite numeric summaries rather than dumping every raw row.
+The live matching summary, RQ2 miss review, and RQ3 field check are the three result packs that feed Chapter~5.
+Second-rater agreement under Protocol DF-SR-2026-10 v2.2 is reported as a labelling check: exact agreement 77.5\% and unweighted Cohen's $\kappa\approx0.60$ versus the author's same-pack grades on 40 items \citep[cf.][]{cohen1960kappa,landis1977kappa}.
+This chapter is methodology, not a plan of the thesis. The short roadmap already appears in the introduction. Here the task is different: state exactly how the case was frozen, labelled, ranked, and tested so the reader can follow the later result tables without guessing where the numbers came from.
+
+
+
+\section{Freeze discipline and category design}
+I froze the three rankers and wrote the relevance rules before scoring final labels.
+That stops changing the method after seeing which queries hurt embeddings.
+The live OpenAI embedding path is the semantic claim in the main table; earlier local smoke scores stay out.
+Logged API spend for 170 embedding calls is a support fact only, not a pricing RQ.
+The five categories keep skills separate from four hard-rule types (seniority, language, location, visa), with ten queries each.
+That cell size is why category rows stay descriptive while overall paired tests carry significance.
+
+\chapter{Results}
+
+\section{Final query set summary}
+Final scored set: 50 queries and 120 full job descriptions.
+The semantic model in this final run is OpenAI \texttt{text-embedding-3-small}.
+Pilot numbers stay out of these tables.
+Each query sits in exactly one category (skills, seniority, language, location, visa).
+
+\section{Overall comparison}
+\begin{table}[ht]
+\centering
+\caption{Overall ranking scores on the live final set (50 queries, 120 jobs).}
+\label{tab:overall_ndcg}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|p{3.0cm}|c|c|c|}
+\hline
+Method & nDCG@10 & P@5 & Recall@20 \\
+\hline
+Keyword wizard & 0.6318 & 0.5880 & 0.5738 \\
+\hline
+TF-IDF & 0.7758 & 0.7040 & 0.7537 \\
+\hline
+Semantic (OpenAI) & 0.4784 & 0.4640 & 0.4958 \\
+\hline
+\end{tabular}
+\end{table}
+
+On this set, TF-IDF is highest on all three metrics in Table~\ref{tab:overall_ndcg}.
+The keyword wizard is second.
+Semantic embeddings are third.
+That is the main RQ1 overall picture.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_ndcg_comparison.pdf}
+\caption{Overall (top) and per-category (bottom) nDCG@10 on the live final set (50 queries, 120 jobs). Category bars are descriptive.}
+\label{fig:ndcg}
+\end{figure}
+Figure~\ref{fig:ndcg} shows the same overall order as Table~\ref{tab:overall_ndcg}, with the category gaps that matter later for seekers.
+The top panel gives the overall ranking story in one glance: TF-IDF first, wizard second, semantic third.
+The bottom panel shows where that gap comes from.
+Skills is the closest category, but semantic still does not beat both keyword methods there.
+Location and visa create the sharpest separation, which already suggests that hard rules matter more than paraphrase on this snapshot.
+It does not mean embeddings never help on a single query.
+It means that, on average for this snapshot, the sparse keyword methods ranked relevant jobs higher.
+
+\section{Results by query category}
+\begin{table}[ht]
+\centering
+\caption{nDCG@10 by query category (descriptive; not tested at $\alpha=0.05$).}
+\label{tab:category_ndcg}
+\begin{tabular}{|l|c|c|c|}
+\hline
+Category & Wizard & TF-IDF & Semantic \\
+\hline
+Skills & 0.8345 & 0.7942 & 0.6234 \\
+\hline
+Seniority & 0.6532 & 0.7511 & 0.5977 \\
+\hline
+Language & 0.6183 & 0.8420 & 0.5834 \\
+\hline
+Location & 0.7731 & 0.8189 & 0.3215 \\
+\hline
+Visa & 0.2799 & 0.6729 & 0.2662 \\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:category_ndcg} is descriptive only.
+Semantic is closest to the keyword methods on skills, seniority, and language, but it still stays below TF-IDF on this snapshot.
+The largest gaps are on location and visa.
+On skills, the wizard is slightly above TF-IDF, and both stay above semantic.
+So H1 (semantic beats both keyword methods on skills) fails on this set.
+
+\section{Significance tests}
+Paired overall tests on nDCG@10:
+\begin{itemize}
+  \item semantic minus wizard: mean $= -0.1534$, 95\% CI $[-0.2425, -0.0634]$, Wilcoxon $p \approx 0.0037$
+  \item semantic minus TF-IDF: mean $= -0.2974$, 95\% CI $[-0.3752, -0.218]$, Wilcoxon $p < 0.001$
+  \item wizard minus TF-IDF: mean $= -0.144$, 95\% CI $[-0.234, -0.0637]$, Wilcoxon $p \approx 0.0068$
+\end{itemize}
+All three overall paired differences are significant at $\alpha = 0.05$.
+The intervals for semantic versus both keyword methods stay below zero.
+So the overall loss for semantic embeddings is not a small random gap on this set.
+Figure~\ref{fig:paired_rq2} makes that point easier to read.
+In the top panel, all three mean differences stay below zero, so semantic loses to both keyword methods overall and the wizard also loses to TF-IDF.
+In the bottom panel, the biggest RQ2 tags are buried constraint-OK jobs and constraint-fail jobs in the semantic top-10.
+So the central problem is not only weak topical relevance.
+It is often a visible hard-rule miss.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_paired_ci_rq2.pdf}
+\caption{Overall paired nDCG@10 differences with 95\% bootstrap CIs (top), and RQ2 miss-tag counts on semantic-loser queries (bottom; tags can overlap).}
+\label{fig:paired_rq2}
+\end{figure}
+
+\section{Miss review (RQ2)}
+Semantic lost to the wizard and/or TF-IDF on 46 of 50 queries.
+Among the 38 losses in constraint categories (seniority, language, location, visa), 97\% showed at least one constraint-linked pattern.
+
+\begin{table}[ht]
+\centering
+\caption{Miss tags on semantic-loser queries (counts can overlap).}
+\label{tab:rq2_tags}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|p{7.8cm}|c|}
+\hline
+Tag & Count \\
+\hline
+Constraint-OK jobs buried vs keyword lists & 36 \\
+\hline
+Constraint-fail jobs in semantic top-10 & 20 \\
+\hline
+Skills ranking weak & 8 \\
+\hline
+Other relevance miss & 1 \\
+\hline
+\end{tabular}
+\end{table}
+
+Two patterns dominate Table~\ref{tab:rq2_tags}.
+First, jobs that break the hard rule still enter the semantic top-10 because the skills text looks similar.
+Second, jobs that obey the rule and are relevant stay higher in the wizard or TF-IDF lists than in the semantic list.
+Location examples are strong: some location queries show semantic nDCG@10 near zero while TF-IDF stays near 1.0.
+This supports a simple RQ2 reading: when semantic loses on this case, constraint misses are often part of the reason.
+
+\subsection{Walkthrough: \texttt{final\_location\_04}}
+Query \texttt{final\_location\_04} asks for an analyst role with a hard Hamburg constraint (query text: ``Analyst Hamburg Hamburg. Constraint: Hamburg. Location context: Hamburg.'').
+On this query, semantic nDCG@10 $=0.000$ while the wizard and TF-IDF both reach $1.000$.
+The miss tags are \texttt{constraint\_miss} and \texttt{buried\_constraint\_ok}.
+All ten jobs in the semantic top-10 fail the Hamburg rule while still looking skill-similar.
+Named examples from the RQ2 review include Analyst - Weekend - ENGLISH \& GERMAN speaking (Bulgaria), Demand Planner (Berlin), and Staff Technical Writer (Germany remote).
+At the same time, Hamburg-compatible relevants such as Safety Inspector (Berlin; Cologne; Hamburg) sit higher in the keyword lists than in the semantic list.
+The pattern is not subtle.
+Sparse methods keep ``Hamburg'' visible in the score.
+The embedding list fills the first screen with skill-close roles that break the city rule.
+For a seeker who cannot move, that first screen is wasted effort.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_rq3_fields_filters.pdf}
+\caption{RQ3 per-field accuracy on 40 jobs (top), and nDCG@10 under full semantic versus human/model field filters on eight constraint queries (bottom).}
+\label{fig:rq3}
+\end{figure}
+
+\section{Enrichment field sample and short-list example (RQ3)}
+On 40 enriched jobs, field format was present on 100\% of the sample.
+Mean accuracy on the four proposal constraint fields (seniority, language, location, visa) versus human reading was 77\%.
+
+\begin{table}[ht]
+\centering
+\caption{Per-field accuracy versus human reading (40 jobs).}
+\label{tab:rq3_fields}
+\begin{tabular}{|l|c|}
+\hline
+Field & Accuracy \\
+\hline
+Seniority & 52\% \\
+\hline
+Visa stance & 82\% \\
+\hline
+Language & 78\% \\
+\hline
+Location (city) & 95\% \\
+\hline
+Work mode (support) & 70\% \\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:rq3_fields} supports H4: a valid structured field is not the same as a correct field.
+Seniority is the weakest of the proposal fields on this sample.
+Location city tokens are strong, but work mode (support) still shows a 30\% error rate.
+Figure~\ref{fig:rq3} turns that into two direct readings.
+The top panel shows that the fields are not equally reliable: location looks strong, visa and language are moderate, and seniority is the weak point.
+The bottom panel shows why that matters.
+Average nDCG can rise after filtering, but individual queries can still break badly.
+So a neat JSON object is not enough reason to trust an automatic filter.
+
+On eight constraint queries balanced across seniority, language, location, and visa, mean nDCG@10 was 0.2907 for full semantic ranking, 0.3077 after a human field filter, and 0.4692 after a model field filter then semantic ranking.
+The filter example can raise the mean, but the human-filter path is unstable query by query.
+H3 is only partly supported: filtering can help on average in this small example, but it is not a safe product rule yet.
+
+\subsection{Walkthrough: \texttt{final\_seniority\_01}}
+Query \texttt{final\_seniority\_01} asks for a Werkstudent / working-student data analytics role in Berlin.
+Full semantic nDCG@10 is 0.6254.
+After a strict human field filter the score falls to 0.2887 (human pool size 1).
+After the model field filter it rises to 0.7217 (model pool size 7).
+The full semantic top-5 mixes a genuine working-student role --- Performance Marketing Working Student -- Talent Acquisition (SumUp, Berlin) --- with senior titles: Senior E-Commerce / D2C Manager (Patronus, Berlin), Senior Performance Marketing Manager (Interlead, Berlin), and Teamleitung Data \& Analytics (Austria).
+A Werkstudent / Praktikant Legal \& Business Affairs role also appears in that top-5; the title looks early-career, but it is not a data-analytics working-student match under the locked skill-plus-seniority rule.
+The human filter keeps only the SumUp working-student job, which collapses the ranked list and explains the nDCG drop.
+The model filter keeps a wider Berlin pool, including senior titles and a CRM Manager role, which lifts mean nDCG.
+That contrast is the practical warning for RQ3: a filter can raise an average score by being loose, or destroy a list by being strict.
+Neither path is a finished product rule without field-quality monitoring.
+I keep both numbers in the chapter for that reason. The mean filter lift without the \texttt{final\_seniority\_01} collapse would oversell enrichment. The collapse without the mean lift would hide that some field filters can look helpful on average. For product copy, that means enrichment chips and auto-filters need uncertainty labels, not a green ``verified'' badge.
+
+\section{Inter-rater agreement check}
+On the 40-item second-rater pack (protocol DF-SR-2026-10, v2.2), exact agreement versus the author's same-pack grades was 77.5\%.
+Unweighted Cohen's $\kappa$ was about 0.60 \citep[cf.][]{cohen1960kappa}.
+That is moderate agreement.
+Visa and location silence in many ads is a labelled limitation under protocol v2.2.
+Main tables still use the author labels, as planned in the proposal.
+
+\chapter{Discussion}
+
+\section{How to read the result tables}
+The pilot set had small and non-significant gaps; the final live set shows larger gaps and significant overall paired differences.
+That does not mean the pilot was wrong. It means a new labelled snapshot can tell a clearer story.
+TF-IDF is strongest overall. Semantic embeddings are weakest overall. The keyword wizard sits in between.
+
+If the question is the default ranker on this snapshot, the answer is TF-IDF by overall nDCG@10.
+If the question is where semantic ranking looks least bad, look at skills, seniority and language.
+If the question is where it fails hardest, look at location and visa (Figure~\ref{fig:ndcg}).
+RQ2 tag counts explain why semantic ranking loses (Figure~\ref{fig:paired_rq2}).
+RQ3 accuracy and the unstable filter example on \texttt{final\_seniority\_01} show whether enrichment fields can be trusted (Figure~\ref{fig:rq3}).
+
+Category rows stay descriptive maps, not five mini-significance tests.
+The overall paired test stays the statistical backbone.
+RQ2 tags are an error taxonomy: constraint-fail means a hard-rule break entered the semantic top-10; buried constraint-OK means a rule-obeying relevant stayed higher in keyword lists.
+On this set those two tags dominate.
+Abel et al.\ warn that offline and online job-recommendation outcomes can differ \citep[cf.][pp.~372--373]{abel2017recsys}.
+This work accepts that warning and still does the offline study first.
+A $\kappa$ near 0.60 is moderate on the Landis and Koch bands \citep[cf.][p.~165]{landis1977kappa}: useful as a check, not as a claim of perfect labels.
+
+\section{When semantic matching helps}
+I went into this hoping embeddings would at least win on skills.
+They did not win overall, and even on skills they did not beat both keyword methods.
+What they did do is look \emph{less bad} on skills, seniority and language than on location and visa.
+That is a thinner kind of ``help'' than the marketing story around semantic matching.
+On paraphrase-heavy wording, dense similarity can stay in the game.
+On hard place or permit wording, it often does not.
+
+I also do not want to oversell the skill category.
+TF-IDF still sits high there.
+If a seeker only wants ``something with Python and data'', both sparse and dense methods can look plausible.
+The interesting part is the gap that opens once the query adds a city or a visa line.
+
+\section{When it does not}
+Table~\ref{tab:category_ndcg} is blunt on location and visa.
+Some location queries go near zero for semantic while TF-IDF stays high.
+That is not a mild average dip; it is the kind of miss a real seeker would feel in the first screenful of results.
+The \texttt{final\_location\_04} walkthrough makes that concrete: Hamburg was the hard rule, yet the semantic top-10 was filled with non-Hamburg roles while TF-IDF and the wizard scored 1.000.
+
+RQ2 explains a lot of those losses without needing a fancy new metric.
+Either a constraint-fail job sneaks into the semantic top-10 because skills look close, or a constraint-OK relevant job stays buried while the wizard or TF-IDF kept the hard token visible.
+Sometimes both happen on the same query.
+Skills-only weakness exists too, but it is not the main story on the constraint losers.
+The tag counts make that readable: buried constraint-OK appears on 36 loser queries and constraint-miss on 20, with overlap allowed.
+
+Visa is the awkward category.
+Many ads never say sponsorship out loud.
+Then labelling is hard, and ranking is hard, for every method.
+Keywords do not magically fix visa.
+Embeddings do not either --- and on this snapshot they look worse when the signal is thin.
+Silent ads are not a side note.
+If sponsorship only appears on an application form, a JD-only grade cannot invent it.
+Unclear is then the honest mark, even if it makes $\kappa$ look worse.
+When a second rater and I disagree on a silent visa line, that disagreement is evidence about the ads, not only about us.
+I kept those disagreements instead of cleaning them away.
+
+\section{Reading the result against person-job fit hopes}
+Large person-job fit models can look impressive on big recruitment platforms \citep[cf.][]{qin2018personjob,zhu2018personjob}.
+This DataForge case is smaller and more constraint-heavy.
+The result should not be read as a claim that neural matching never helps.
+It should be read as a claim that one fixed commercial embedding ranker did not beat locked sparse baselines on this early-career European snapshot, especially when city or visa wording mattered.
+That reading stays closer to design-science evaluation than to a model bake-off \citep[cf.][]{hevner2004dsr,peffers2007dsrm}.
+
+\section{Hypotheses on this set}
+H1 fails here: semantic does not beat both keyword methods on skills.
+I am fine with that.
+The proposal said a clear no is still useful if the plan was locked first.
+
+H2 mostly holds in the descriptive tables.
+On seniority, language, location and visa, TF-IDF or the wizard is ahead, and the location/visa gaps are large.
+
+H3 is messy.
+On the eight balanced constraint queries, mean nDCG moves from 0.291 (full semantic) to 0.308 (human filter) to 0.469 (model filter).
+Means look nice; individual queries do not.
+\texttt{final\_seniority\_01} drops from 0.625 to 0.289 under the strict human filter because the pool shrinks to one working-student job, while the model filter keeps seven jobs and scores 0.722.
+So I will not sell field filters as a finished product idea --- only as a warning with an example.
+
+H4 is the cleanest of the four.
+Format presence 100\%, mean proposal-field accuracy 77\%.
+Valid structure is not correctness.
+
+\section{What I would tell a seeker using DataForge}
+If I had to put one default list on the screen tomorrow, I would put TF-IDF or the wizard first.
+I would keep semantic as a second tab: ``explore similar wording'', with a plain warning that city, seniority, language and visa may be wrong.
+
+If the UI shows enrichment chips, I would make the uncertainty visible.
+A green JSON box is not proof that seniority or work mode is right.
+Seniority was only about 52\% accurate on the sample; work mode about 70\%.
+Location city tokens looked strong (95\%), which is useful, but it does not rescue the other fields.
+
+\section{Limits I am not going to hide}
+One frozen snapshot of 120 jobs.
+One commercial embedding model.
+My labels as primary, with only moderate second-rater agreement ($\kappa\approx0.60$).
+Silent ads.
+Exactly ten queries per category, so category rows stay descriptive.
+No online click study.
+No BM25 arm.
+No multi-provider bake-off.
+
+This is a case finding on DataForge.
+It is not a claim about LinkedIn-scale talent search, and it is not a claim about every European board.
+Abel et al.\ also warn that offline and online job-recommendation outcomes can disagree \citep[cf.][]{abel2017recsys}.
+I accept that. I still needed the offline typed layer first. Without it, an online test would be hard to interpret.
+
+\section{Method choice, cost and surprises}
+If DataForge needs one default short list, TF-IDF is the strongest overall method on this evidence.
+The wizard stays in the product for a boring but good reason: people can understand the 60/20/20 rule.
+Semantic ranking can stay as an optional path.
+If we build a hybrid later, hard filters should come before dense rank --- not after hoping cosine ``understands'' visa.
+
+I fixed one embedding model on purpose.
+A bake-off across providers would have become its own thesis and would have split the claim.
+Logged API cost for the live ranking was tiny (about \$0.00025 USD for 170 embedding calls).
+That number is only a support note: the comparison is cheap to repeat.
+It is not evidence that ``AI matching is free'', and it is not a pricing model.
+A second cloud embedding path stayed out because of API quota limits.
+Waiting for quota would have delayed the typed study for no gain on RQ1--RQ3.
+
+I expected semantic ranking to win on skills, or at least to beat TF-IDF there. It did not.
+I also expected location to be hard for embeddings, and that part matched what I saw when I opened loser lists.
+The size of some location gaps still surprised me --- near-zero semantic nDCG against high TF-IDF is a harsh miss for a seeker UI.
+The enrichment result surprised me less after labelling: valid JSON is easy; correct seniority is not.
+
+\section{Where I still hedge}
+I hedge on visa more than on location.
+Location failures are easy to see in the lists.
+Visa failures mix missing text, unclear human rules, and weak model fields.
+So when I say semantic ranking is weak on visa, I mean weak on this labelled snapshot under the written protocol --- not that I solved European immigration text.
+
+I also hedge on H3.
+A mean lift from filtering is not the same as a safe product rule.
+One collapsed query is enough to hurt trust.
+
+\chapter{Implications and Future Work}
+
+\section{Implications for the product}
+Three practical moves follow from the numbers without inventing new research questions.
+
+Keep a strong sparse ranker in the serving path --- TF-IDF won overall here.
+Keep the wizard visible as an explainable baseline.
+If semantic ranking stays in the UI, pair it with constraint warnings or hard filters, and do not treat enrichment JSON as ground truth.
+
+UI copy should match the evidence.
+A label like ``AI best match'' would over-claim on this snapshot.
+Safer copy separates ``keyword short list'', ``TF-IDF short list'' and ``semantic exploration list''.
+If enrichment chips are shown, show uncertainty when the JD is silent.
+If a hybrid is built later, hard filters should come before dense rank --- not after hoping cosine ``understands'' visa.
+A production filter needs monitoring, fallback behaviour and a clear owner for field quality. Those engineering controls are outside the research claim, but the RQ3 example shows why they would be needed.
+
+\section{Implications for seekers and for research reporting}
+Early-career seekers in Europe often need hard filters as much as paraphrase recovery.
+A system that only maximises semantic similarity wastes time on wrong cities or blocked visa roles.
+Keyword methods are not automatically outdated in that setting.
+Seekers who care mainly about skill wording may still see some value in semantic lists, but even on skills the keyword methods stay competitive or better on this set. Seekers who care about city or visa should not trust semantic ranking alone.
+
+For research on seeker advice, I would report typed query results and miss tags, not only one overall score.
+Overall significance still matters --- that is the main statistical claim --- but categories and RQ2 tags make the failure mode readable.
+Field correctness checks stop the false comfort of valid JSON.
+Second-rater packs expose silent-ad ambiguity.
+
+Other small seeker-facing stores can reuse a short checklist from this case: lock methods before labelling; write constraint rules before grading; keep a sparse baseline even when embeddings are fashionable; report overall significance and descriptive typed tables; inspect losses for constraint failure; check enrichment fields against human reading; collect at least one independent rater pack and report disagreement honestly.
+The replication artefacts for this case (snapshot, queries, labels, scripts, result JSON/MD, second-rater files) live under \texttt{evals/} in the DataForge repository, so another student can repeat the comparison without guessing which numbers belong to the pilot.
+
+\section{Implications for the degree and responsible use}
+The work still fits an M.Sc.\ Data Science profile: measure a real ranking comparison on a running system under design science and case evaluation \citep[cf.][]{hevner2004dsr,peffers2007dsrm,yin2018case}.
+The required research paper can reuse the same RQs and tables in shorter IEEE form.
+The thesis keeps the longer evidence chain, including literature depth and limits.
+
+Responsible-use boundary stays seeker advice, not employer ranking of people \citep[cf.][]{geyik2019fairness,veale2021aiact}.
+GDPR and the EU AI Act matter if the product later processes personal profile data more deeply; this study used public ads and reduced resume text in the query design.
+That boundary is not only legal caution. It also keeps the evaluation honest. The labelled material is public job text. The second-rater pack uses the same written rules. The main tables use author labels. Disagreement is reported instead of cleaned away. Those choices follow from the theory chapter as much as from the ethics chapter.
+
+The degree setting also explains why the study stops where it stops. A broader multi-site RCT, a full fairness audit, or a long online A/B test would each be a different thesis. The registered plan asked for a typed offline comparison on one live store, a miss review, and a small field check. That is what the chapters deliver.
+
+\section{Future research}
+None of the following is required to answer RQ1--RQ3, but they are natural next steps.
+
+Enlarge the labelled set beyond 50 queries.
+Add BM25 as an extra sparse control \citep[cf.][]{robertson2009bm25}.
+Compare a second embedding model under the same locked rules.
+Test a filter-then-rank hybrid with human-verified fields only.
+Run a larger multi-rater study.
+After the offline claim is stable, run a careful online seeker study --- knowing offline and online can disagree \citep[cf.][]{abel2017recsys}.
+
+I would not reopen a multi-provider bake-off as the main thesis question.
+That was excluded for a reason.
+The same exclusion logic applies to lakehouse rebuilds and employer-side ranking. Those may be useful product tasks later, but they would change the research claim. Future work should keep the seeker-advice boundary and the locked three-method spirit unless a new proposal is registered.
+
+\section{Conclusions}
+I asked when semantic job matching helps on DataForge, and when it does not.
+On the final live set, TF-IDF ranked best overall, then the keyword wizard, then OpenAI embeddings, with significant paired gaps.
+Semantic losses on constraint queries often looked constraint-linked.
+Enrichment fields were structurally present but only partly correct (mean proposal-field accuracy 77\%).
+Practical takeaway for this case: keyword methods are safer for hard rules; semantic matching is not a free upgrade.
+
+\section{Fidelity to the Registered Design}
+Interpretation stays inside the registered plan.
+Three distinct methods.
+Final set separate from pilot.
+Overall significance as the main statistical claim.
+Categories descriptive.
+RQ2 as miss review.
+RQ3 as sample field check plus short-list example.
+No excluded item --- multi-provider bake-off, employer ranking, lakehouse rebuild --- is smuggled back into the claim.
+That consistency is part of research quality: the thesis answers the plan it registered.
+
+One sentence for review: on DataForge, TF-IDF beats the wizard and OpenAI embeddings overall, and semantic losses are often constraint-linked.
+That is a story about when an AI matching layer adds value and when a simpler baseline is safer.
+I do not need a plot where embeddings must win.
+
+\section{Boundaries of Generalisation}
+I would not claim DataForge ``proves embeddings fail everywhere''.
+I would not claim TF-IDF is always best on every corpus.
+I would say: on this early-career European snapshot, with typed hard constraints, sparse methods were safer for the default short list, and semantic losses often looked constraint-linked.
+That sentence is narrower, and it matches the evidence.
+
+\section{Implications for Interface Copy}
+If match scores are shown to seekers, the words on the screen should match the evaluation.
+``AI best match'' is marketing.
+``Keyword list'', ``TF-IDF list'', ``semantic exploration'' is closer to what I measured.
+Same for enrichment chips: if the JD is silent, the chip should look uncertain.
+
+\section{Implications for other small seeker tools}
+The practical lesson travels further than one product name.
+Any small seeker-facing matcher that plugs in a commercial embedding API faces the same temptation: treat cosine similarity as a finished short list.
+This case shows why that is risky when ads mix German and English and hide decisive rules in one line.
+A sparse baseline, typed queries, miss tags and a field-correctness sample are cheap insurance against that mistake.
+They also give examiners and product stakeholders a trail they can follow without trusting a marketing label.
+
+\clearpage
+\bibliography{ref}
+
+\end{document}
+
+

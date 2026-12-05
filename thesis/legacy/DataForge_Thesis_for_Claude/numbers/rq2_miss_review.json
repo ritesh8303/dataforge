@@ -1,0 +1,2909 @@
+{
+  "summary": {
+    "n_queries": 50,
+    "n_queries_semantic_loses": 33,
+    "live_embeddings": true,
+    "tag_counts_on_losers": {
+      "skills_ranking_weak": 7,
+      "constraint_miss": 16,
+      "buried_constraint_ok": 24,
+      "other_relevance_miss": 1
+    },
+    "n_losers_with_constraint_fail_in_top10": 16,
+    "n_losers_with_buried_constraint_ok": 24,
+    "share_constraint_cat_losers_linked_to_constraint": 0.962,
+    "by_category_loser_counts": {
+      "skills": 7,
+      "seniority": 7,
+      "language": 10,
+      "location": 6,
+      "visa": 3
+    },
+    "mean_sem_minus_wizard_on_losers": 0.0992,
+    "rq2_plain_answer": "When semantic loses on constraint queries, a large share of cases show either constraint-failing jobs in the semantic top-10 (skills look similar) or constraint-OK relevant jobs buried below keyword/TF-IDF. Among 26 constraint-category losses, 96% show at least one of those constraint-linked patterns."
+  },
+  "losers": [
+    {
+      "query_id": "final_skills_03",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.3797,
+        "tfidf": 0.8269,
+        "semantic": 0.8053
+      },
+      "semantic_minus_wizard": 0.4256,
+      "semantic_minus_tfidf": -0.0216,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "skills_ranking_weak"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_skills_04",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.4439,
+        "tfidf": 0.5079,
+        "semantic": 0.4892
+      },
+      "semantic_minus_wizard": 0.0454,
+      "semantic_minus_tfidf": -0.0187,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 5,
+      "miss_tags": [
+        "skills_ranking_weak"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_skills_06",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.3536,
+        "tfidf": 0.7846,
+        "semantic": 0.7779
+      },
+      "semantic_minus_wizard": 0.4243,
+      "semantic_minus_tfidf": -0.0067,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "skills_ranking_weak"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_skills_07",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.0937,
+        "tfidf": 0.2041,
+        "semantic": 0.1708
+      },
+      "semantic_minus_wizard": 0.0771,
+      "semantic_minus_tfidf": -0.0333,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 3,
+      "miss_tags": [
+        "skills_ranking_weak"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_skills_08",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.6563,
+        "tfidf": 0.8201,
+        "semantic": 0.7026
+      },
+      "semantic_minus_wizard": 0.0463,
+      "semantic_minus_tfidf": -0.1174,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 8,
+      "miss_tags": [
+        "skills_ranking_weak"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_skills_09",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.1867,
+        "tfidf": 0.6832,
+        "semantic": 0.3946
+      },
+      "semantic_minus_wizard": 0.2079,
+      "semantic_minus_tfidf": -0.2886,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 4,
+      "miss_tags": [
+        "skills_ranking_weak"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_skills_10",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.3669,
+        "tfidf": 0.634,
+        "semantic": 0.5538
+      },
+      "semantic_minus_wizard": 0.1868,
+      "semantic_minus_tfidf": -0.0802,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 4,
+      "miss_tags": [
+        "skills_ranking_weak"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_seniority_02",
+      "category": "seniority",
+      "constraint": "intern",
+      "ndcg": {
+        "wizard": 0.6383,
+        "tfidf": 0.8098,
+        "semantic": 0.7622
+      },
+      "semantic_minus_wizard": 0.1238,
+      "semantic_minus_tfidf": -0.0477,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 2,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 2,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_figma_software-engineer-intern-london-united-kingdom-summer-2027_london-england",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_highmark-health_summer-2027-evaluation-analytics-graduate-intern_worldwide-remote",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_seniority_03",
+      "category": "seniority",
+      "constraint": "junior",
+      "ndcg": {
+        "wizard": 0.5294,
+        "tfidf": 0.7008,
+        "semantic": 0.3996
+      },
+      "semantic_minus_wizard": -0.1299,
+      "semantic_minus_tfidf": -0.3012,
+      "lost_to_wizard": true,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 6,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 6,
+      "n_relevant_in_baseline_top_not_sem": 7,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_itech-consult_associate-oligonucleotides-analytics_ch-ch031",
+        "sem_cision_analyst-weekend-english-german-speaking_bulgaria",
+        "sem_sumup_senior-product-data-analyst-consumer-growth_london-england-united-kingdom",
+        "sem_databricks_manager-field-engineering-france_paris-france",
+        "sem_fivetran_senior-account-executive-enterprise_remote-germany-emea"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_box_benefits-analyst_warsaw-poland",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_headquarters_finance-accounting-associate_worldwide-remote",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_hellofresh_mechatroniker-instandhaltung-all-genders_verden-niedersachsen-germany",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_content-specialist-wm_tallinn-estonia",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_manager-tax-data-analytics-engineer_berlin-germany-helsinki-finland-london-united-kingdom",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_seniority_04",
+      "category": "seniority",
+      "constraint": "working student",
+      "ndcg": {
+        "wizard": 0.649,
+        "tfidf": 0.6833,
+        "semantic": 0.2152
+      },
+      "semantic_minus_wizard": -0.4338,
+      "semantic_minus_tfidf": -0.4681,
+      "lost_to_wizard": true,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 6,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 5,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_delivery-hero_senior-machine-learning-engineer-logistics-optimization-machine-learning-engineer_de",
+        "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716",
+        "sem_celonis_intern-deployment-engineer-data-ai_munich-germany",
+        "sem_mayer-beschl-ge_teamleitung-data-analytics_at-at323",
+        "sem_werhahn-nauen-ohg-vertreten-durch-basalt-actien-gesellschaft_data-ai-lead-informatiker-in_de-deb18-de300"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_hellofresh_werkstudent-rezeptmanagement-all-genders_berlin-berlin-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
+          "grade": 1.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_seniority_05",
+      "category": "seniority",
+      "constraint": "intern",
+      "ndcg": {
+        "wizard": 0.5236,
+        "tfidf": 0.6444,
+        "semantic": 0.6371
+      },
+      "semantic_minus_wizard": 0.1135,
+      "semantic_minus_tfidf": -0.0073,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 4,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_figma_software-engineer-intern-london-united-kingdom-summer-2027_london-england",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_highmark-health_summer-2027-evaluation-analytics-graduate-intern_worldwide-remote",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_seniority_06",
+      "category": "seniority",
+      "constraint": "junior",
+      "ndcg": {
+        "wizard": 0.1518,
+        "tfidf": 0.4249,
+        "semantic": 0.2673
+      },
+      "semantic_minus_wizard": 0.1155,
+      "semantic_minus_tfidf": -0.1577,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 7,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 7,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+        "sem_datafold_forward-deployed-data-engineer-eu_europe",
+        "sem_databricks_manager-field-engineering-france_paris-france",
+        "sem_doximity_senior-software-engineer-data_latam-canada-usa",
+        "sem_fivetran_senior-account-executive-enterprise_remote-germany-emea"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_hellofresh_mechatroniker-instandhaltung-all-genders_verden-niedersachsen-germany",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_manager-tax-data-analytics-engineer_berlin-germany-helsinki-finland-london-united-kingdom",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_seniority_08",
+      "category": "seniority",
+      "constraint": "intern",
+      "ndcg": {
+        "wizard": 0.5533,
+        "tfidf": 0.8476,
+        "semantic": 0.7785
+      },
+      "semantic_minus_wizard": 0.2252,
+      "semantic_minus_tfidf": -0.0692,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 3,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 3,
+      "n_relevant_in_baseline_top_not_sem": 1,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_pix4d_junior-business-data-analyst_lausanne-switzerland",
+        "sem_itech-consult_associate-oligonucleotides-analytics_ch-ch031",
+        "sem_databricks_director-international-communications_london-united-kingdom"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_migros-bank_ai-plattformengineer_ch-ch040",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_seniority_10",
+      "category": "seniority",
+      "constraint": "working student",
+      "ndcg": {
+        "wizard": 0.339,
+        "tfidf": 0.9558,
+        "semantic": 0.8847
+      },
+      "semantic_minus_wizard": 0.5457,
+      "semantic_minus_tfidf": -0.0712,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 6,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 2,
+      "n_relevant_in_baseline_top_not_sem": 0,
+      "miss_tags": [
+        "constraint_miss"
+      ],
+      "examples_constraint_fail": [
+        "sem_migros-bank_ai-plattformengineer_ch-ch040",
+        "sem_pix4d_junior-business-data-analyst_lausanne-switzerland"
+      ],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_language_01",
+      "category": "language",
+      "constraint": "English",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.2637,
+        "semantic": 0.2203
+      },
+      "semantic_minus_wizard": 0.2203,
+      "semantic_minus_tfidf": -0.0434,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 5,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 5,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+        "sem_doctolib-gh_senior-software-engineer-node-js-typescript-x-f-m_berlin-berlin-germany",
+        "sem_wolt_manager-tax-data-analytics-engineer_berlin-germany-helsinki-finland-london-united-kingdom",
+        "sem_thoughtworks_agentic-ai-principal_amsterdam"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-full-time-remote_remote-serbia",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-part-time-remote_belgrade-savski-venac-serbia",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_02",
+      "category": "language",
+      "constraint": "German",
+      "ndcg": {
+        "wizard": 0.1625,
+        "tfidf": 0.4548,
+        "semantic": 0.2517
+      },
+      "semantic_minus_wizard": 0.0892,
+      "semantic_minus_tfidf": -0.2031,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 6,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_chainguard_senior-customer-success-manager-germany_germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_cision_analyst-weekend-english-german-speaking_bulgaria",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_03",
+      "category": "language",
+      "constraint": "English",
+      "ndcg": {
+        "wizard": 0.1702,
+        "tfidf": 0.4191,
+        "semantic": 0.373
+      },
+      "semantic_minus_wizard": 0.2028,
+      "semantic_minus_tfidf": -0.0461,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 4,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 4,
+      "n_relevant_in_baseline_top_not_sem": 4,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_getyourguide_senior-analyst-fp-a-revenue-planning_berlin",
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_hellofresh_demand-planner-f-m-x_berlin-berlin-germany",
+        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-full-time-remote_remote-serbia",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_itech-consult_product-safety-specialist_ch-ch031",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-part-time-remote_belgrade-savski-venac-serbia",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_04",
+      "category": "language",
+      "constraint": "German",
+      "ndcg": {
+        "wizard": 0.5082,
+        "tfidf": 0.6365,
+        "semantic": 0.295
+      },
+      "semantic_minus_wizard": -0.2132,
+      "semantic_minus_tfidf": -0.3415,
+      "lost_to_wizard": true,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 5,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_raisin_hr-application-manager_berlin-berlin-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_05",
+      "category": "language",
+      "constraint": "English",
+      "ndcg": {
+        "wizard": 0.0419,
+        "tfidf": 0.5442,
+        "semantic": 0.0
+      },
+      "semantic_minus_wizard": -0.0419,
+      "semantic_minus_tfidf": -0.5442,
+      "lost_to_wizard": true,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 3,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 3,
+      "n_relevant_in_baseline_top_not_sem": 4,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+        "sem_vercel_business-development-representative-startups_hybrid-london",
+        "sem_grafana-labs_staff-technical-writer-remote-germany_germany-remote"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_cision_analyst-weekend-english-german-speaking_bulgaria",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-full-time-remote_remote-serbia",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_certara_business-development-representative_worldwide-remote",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-part-time-remote_belgrade-savski-venac-serbia",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_06",
+      "category": "language",
+      "constraint": "German",
+      "ndcg": {
+        "wizard": 0.1388,
+        "tfidf": 0.585,
+        "semantic": 0.3409
+      },
+      "semantic_minus_wizard": 0.2021,
+      "semantic_minus_tfidf": -0.2441,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 3,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_07",
+      "category": "language",
+      "constraint": "English",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.4194,
+        "semantic": 0.0342
+      },
+      "semantic_minus_wizard": 0.0342,
+      "semantic_minus_tfidf": -0.3852,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 6,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 6,
+      "n_relevant_in_baseline_top_not_sem": 3,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_doctolib-gh_senior-software-engineer-node-js-typescript-x-f-m_berlin-berlin-germany",
+        "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+        "sem_vercel_business-development-representative-startups_hybrid-london",
+        "sem_hellofresh_mechatroniker-instandhaltung-all-genders_verden-niedersachsen-germany",
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-full-time-remote_remote-serbia",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_elastic_sales-development-representative-african-region-english-speaking_barcelona-spain",
+          "grade": 1.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-part-time-remote_belgrade-savski-venac-serbia",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_08",
+      "category": "language",
+      "constraint": "German",
+      "ndcg": {
+        "wizard": 0.4704,
+        "tfidf": 0.5296,
+        "semantic": 0.4704
+      },
+      "semantic_minus_wizard": 0.0,
+      "semantic_minus_tfidf": -0.0593,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_09",
+      "category": "language",
+      "constraint": "English",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.4226,
+        "semantic": 0.3273
+      },
+      "semantic_minus_wizard": 0.3273,
+      "semantic_minus_tfidf": -0.0953,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 2,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 3,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-full-time-remote_remote-serbia",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_coalition-technologies_freelance-copywriter_worldwide",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-part-time-remote_belgrade-savski-venac-serbia",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_10",
+      "category": "language",
+      "constraint": "German",
+      "ndcg": {
+        "wizard": 0.5162,
+        "tfidf": 0.7141,
+        "semantic": 0.5803
+      },
+      "semantic_minus_wizard": 0.0641,
+      "semantic_minus_tfidf": -0.1338,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 5,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_celonis_lead-value-engineer-pharma_munich-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_databricks_staff-forward-deployed-engineer_berlin-germany-munich-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_apaleo_senior-software-engineer-net_munich-bavaria-germany",
+          "grade": 1.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_location_02",
+      "category": "location",
+      "constraint": "remote",
+      "ndcg": {
+        "wizard": 0.2893,
+        "tfidf": 0.7156,
+        "semantic": 0.6678
+      },
+      "semantic_minus_wizard": 0.3785,
+      "semantic_minus_tfidf": -0.0477,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 4,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 4,
+      "n_relevant_in_baseline_top_not_sem": 6,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_databricks_staff-forward-deployed-engineer_berlin-germany-munich-germany",
+        "sem_databricks_manager-field-engineering-france_paris-france",
+        "sem_palantir-lever_software-engineer-internship-query-engines_london-united-kingdom",
+        "sem_stripe_staff-security-engineer-abuse-control_london"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_affirm_analyst-ii-credit_remote-uk",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_exeon-analytics_systems-engineer_remote-job",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_twilio_senior-software-engineer_remote-ireland",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-full-time-remote_remote-serbia",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_chainguard_senior-customer-success-manager-germany_germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_location_03",
+      "category": "location",
+      "constraint": "Munich",
+      "ndcg": {
+        "wizard": 0.8385,
+        "tfidf": 0.9231,
+        "semantic": 0.4996
+      },
+      "semantic_minus_wizard": -0.3389,
+      "semantic_minus_tfidf": -0.4235,
+      "lost_to_wizard": true,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 5,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 4,
+      "n_relevant_in_baseline_top_not_sem": 1,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716",
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_mayer-beschl-ge_teamleitung-data-analytics_at-at323",
+        "sem_hellofresh_mechatroniker-instandhaltung-all-genders_verden-niedersachsen-germany"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_databricks_staff-forward-deployed-engineer_berlin-germany-munich-germany",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_location_06",
+      "category": "location",
+      "constraint": "Berlin",
+      "ndcg": {
+        "wizard": 0.3864,
+        "tfidf": 0.6209,
+        "semantic": 0.5766
+      },
+      "semantic_minus_wizard": 0.1902,
+      "semantic_minus_tfidf": -0.0443,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 2,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 2,
+      "n_relevant_in_baseline_top_not_sem": 5,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716",
+        "sem_vercel_business-development-representative-startups_hybrid-london"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_hellofresh_senior-marketing-data-analyst-pricing-all-genders_berlin-berlin-germany",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_vercel_head-of-solutions-architecture-emea_hybrid-london-berlin",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_doctolib_senior-site-reliability-engineer-x-f-m_berlin-berlin",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_location_07",
+      "category": "location",
+      "constraint": "Frankfurt",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.3562,
+        "semantic": 0.0
+      },
+      "semantic_minus_wizard": 0.0,
+      "semantic_minus_tfidf": -0.3562,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 8,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 7,
+      "n_relevant_in_baseline_top_not_sem": 1,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_hellofresh_mechatroniker-instandhaltung-all-genders_verden-niedersachsen-germany",
+        "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+        "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716",
+        "sem_exeon-analytics_systems-engineer_remote-job"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_wolt_consumer-growth-strategy-manager-emea_berlin-germany-frankfurt-am-main-germany-munich-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_location_09",
+      "category": "location",
+      "constraint": "remote Germany",
+      "ndcg": {
+        "wizard": 0.2173,
+        "tfidf": 0.4885,
+        "semantic": 0.4441
+      },
+      "semantic_minus_wizard": 0.2268,
+      "semantic_minus_tfidf": -0.0444,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 4,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 4,
+      "n_relevant_in_baseline_top_not_sem": 3,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+        "sem_getyourguide_senior-analyst-fp-a-revenue-planning_berlin",
+        "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_chainguard_senior-customer-success-manager-germany_germany",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_glow25_accounting-manager-accounts-payable-all-genders_remote-germany-only",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_grafana-labs_staff-technical-writer-remote-germany_germany-remote",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_location_10",
+      "category": "location",
+      "constraint": "Berlin",
+      "ndcg": {
+        "wizard": 0.816,
+        "tfidf": 0.5462,
+        "semantic": 0.7764
+      },
+      "semantic_minus_wizard": -0.0396,
+      "semantic_minus_tfidf": 0.2302,
+      "lost_to_wizard": true,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 1,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 1,
+      "n_relevant_in_baseline_top_not_sem": 7,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_werhahn-nauen-ohg-vertreten-durch-basalt-actien-gesellschaft_data-ai-lead-informatiker-in_de-deb18-de300"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_interlead_senior-performance-marketing-manager_berlin",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_patronus_senior-e-commerce-d2c-manager_berlin",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_manager-tax-data-analytics-engineer_berlin-germany-helsinki-finland-london-united-kingdom",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_doctolib-gh_senior-software-engineer-node-js-typescript-x-f-m_berlin-berlin-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_visa_01",
+      "category": "visa",
+      "constraint": "visa sponsorship",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.4693,
+        "semantic": 0.1564
+      },
+      "semantic_minus_wizard": 0.1564,
+      "semantic_minus_tfidf": -0.3129,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 0,
+      "miss_tags": [
+        "other_relevance_miss"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_visa_03",
+      "category": "visa",
+      "constraint": "visa intern",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.6735,
+        "semantic": 0.0
+      },
+      "semantic_minus_wizard": 0.0,
+      "semantic_minus_tfidf": -0.6735,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 1,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_highmark-health_summer-2027-evaluation-analytics-graduate-intern_worldwide-remote",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_visa_04",
+      "category": "visa",
+      "constraint": "sponsorship",
+      "ndcg": {
+        "wizard": 0.1567,
+        "tfidf": 0.5419,
+        "semantic": 0.0
+      },
+      "semantic_minus_wizard": -0.1567,
+      "semantic_minus_tfidf": -0.5419,
+      "lost_to_wizard": true,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_sumup_senior-product-data-analyst-consumer-growth_london-england-united-kingdom",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_highmark-health_summer-2027-evaluation-analytics-graduate-intern_worldwide-remote",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    }
+  ],
+  "all_queries": [
+    {
+      "query_id": "final_skills_01",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.2654,
+        "tfidf": 0.5917,
+        "semantic": 0.6481
+      },
+      "semantic_minus_wizard": 0.3827,
+      "semantic_minus_tfidf": 0.0564,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 4,
+      "miss_tags": [],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_skills_02",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.3227,
+        "tfidf": 0.5331,
+        "semantic": 0.6746
+      },
+      "semantic_minus_wizard": 0.3518,
+      "semantic_minus_tfidf": 0.1415,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 4,
+      "miss_tags": [],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_skills_03",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.3797,
+        "tfidf": 0.8269,
+        "semantic": 0.8053
+      },
+      "semantic_minus_wizard": 0.4256,
+      "semantic_minus_tfidf": -0.0216,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "skills_ranking_weak"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_skills_04",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.4439,
+        "tfidf": 0.5079,
+        "semantic": 0.4892
+      },
+      "semantic_minus_wizard": 0.0454,
+      "semantic_minus_tfidf": -0.0187,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 5,
+      "miss_tags": [
+        "skills_ranking_weak"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_skills_05",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.2221,
+        "tfidf": 0.6274,
+        "semantic": 0.8486
+      },
+      "semantic_minus_wizard": 0.6265,
+      "semantic_minus_tfidf": 0.2212,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 4,
+      "miss_tags": [],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_skills_06",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.3536,
+        "tfidf": 0.7846,
+        "semantic": 0.7779
+      },
+      "semantic_minus_wizard": 0.4243,
+      "semantic_minus_tfidf": -0.0067,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "skills_ranking_weak"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_skills_07",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.0937,
+        "tfidf": 0.2041,
+        "semantic": 0.1708
+      },
+      "semantic_minus_wizard": 0.0771,
+      "semantic_minus_tfidf": -0.0333,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 3,
+      "miss_tags": [
+        "skills_ranking_weak"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_skills_08",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.6563,
+        "tfidf": 0.8201,
+        "semantic": 0.7026
+      },
+      "semantic_minus_wizard": 0.0463,
+      "semantic_minus_tfidf": -0.1174,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 8,
+      "miss_tags": [
+        "skills_ranking_weak"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_skills_09",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.1867,
+        "tfidf": 0.6832,
+        "semantic": 0.3946
+      },
+      "semantic_minus_wizard": 0.2079,
+      "semantic_minus_tfidf": -0.2886,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 4,
+      "miss_tags": [
+        "skills_ranking_weak"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_skills_10",
+      "category": "skills",
+      "constraint": null,
+      "ndcg": {
+        "wizard": 0.3669,
+        "tfidf": 0.634,
+        "semantic": 0.5538
+      },
+      "semantic_minus_wizard": 0.1868,
+      "semantic_minus_tfidf": -0.0802,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 4,
+      "miss_tags": [
+        "skills_ranking_weak"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_seniority_01",
+      "category": "seniority",
+      "constraint": "working student",
+      "ndcg": {
+        "wizard": 0.5132,
+        "tfidf": 0.8076,
+        "semantic": 0.98
+      },
+      "semantic_minus_wizard": 0.4668,
+      "semantic_minus_tfidf": 0.1724,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 7,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 6,
+      "n_relevant_in_baseline_top_not_sem": 0,
+      "miss_tags": [
+        "constraint_miss"
+      ],
+      "examples_constraint_fail": [
+        "sem_mayer-beschl-ge_teamleitung-data-analytics_at-at323",
+        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+        "sem_hellofresh_demand-planner-f-m-x_berlin-berlin-germany",
+        "sem_pix4d_junior-business-data-analyst_lausanne-switzerland",
+        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany"
+      ],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_seniority_02",
+      "category": "seniority",
+      "constraint": "intern",
+      "ndcg": {
+        "wizard": 0.6383,
+        "tfidf": 0.8098,
+        "semantic": 0.7622
+      },
+      "semantic_minus_wizard": 0.1238,
+      "semantic_minus_tfidf": -0.0477,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 2,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 2,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_figma_software-engineer-intern-london-united-kingdom-summer-2027_london-england",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_highmark-health_summer-2027-evaluation-analytics-graduate-intern_worldwide-remote",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_seniority_03",
+      "category": "seniority",
+      "constraint": "junior",
+      "ndcg": {
+        "wizard": 0.5294,
+        "tfidf": 0.7008,
+        "semantic": 0.3996
+      },
+      "semantic_minus_wizard": -0.1299,
+      "semantic_minus_tfidf": -0.3012,
+      "lost_to_wizard": true,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 6,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 6,
+      "n_relevant_in_baseline_top_not_sem": 7,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_itech-consult_associate-oligonucleotides-analytics_ch-ch031",
+        "sem_cision_analyst-weekend-english-german-speaking_bulgaria",
+        "sem_sumup_senior-product-data-analyst-consumer-growth_london-england-united-kingdom",
+        "sem_databricks_manager-field-engineering-france_paris-france",
+        "sem_fivetran_senior-account-executive-enterprise_remote-germany-emea"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_box_benefits-analyst_warsaw-poland",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_headquarters_finance-accounting-associate_worldwide-remote",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_hellofresh_mechatroniker-instandhaltung-all-genders_verden-niedersachsen-germany",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_content-specialist-wm_tallinn-estonia",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_manager-tax-data-analytics-engineer_berlin-germany-helsinki-finland-london-united-kingdom",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_seniority_04",
+      "category": "seniority",
+      "constraint": "working student",
+      "ndcg": {
+        "wizard": 0.649,
+        "tfidf": 0.6833,
+        "semantic": 0.2152
+      },
+      "semantic_minus_wizard": -0.4338,
+      "semantic_minus_tfidf": -0.4681,
+      "lost_to_wizard": true,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 6,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 5,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_delivery-hero_senior-machine-learning-engineer-logistics-optimization-machine-learning-engineer_de",
+        "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716",
+        "sem_celonis_intern-deployment-engineer-data-ai_munich-germany",
+        "sem_mayer-beschl-ge_teamleitung-data-analytics_at-at323",
+        "sem_werhahn-nauen-ohg-vertreten-durch-basalt-actien-gesellschaft_data-ai-lead-informatiker-in_de-deb18-de300"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_hellofresh_werkstudent-rezeptmanagement-all-genders_berlin-berlin-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
+          "grade": 1.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_seniority_05",
+      "category": "seniority",
+      "constraint": "intern",
+      "ndcg": {
+        "wizard": 0.5236,
+        "tfidf": 0.6444,
+        "semantic": 0.6371
+      },
+      "semantic_minus_wizard": 0.1135,
+      "semantic_minus_tfidf": -0.0073,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 4,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_figma_software-engineer-intern-london-united-kingdom-summer-2027_london-england",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_highmark-health_summer-2027-evaluation-analytics-graduate-intern_worldwide-remote",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_seniority_06",
+      "category": "seniority",
+      "constraint": "junior",
+      "ndcg": {
+        "wizard": 0.1518,
+        "tfidf": 0.4249,
+        "semantic": 0.2673
+      },
+      "semantic_minus_wizard": 0.1155,
+      "semantic_minus_tfidf": -0.1577,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 7,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 7,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+        "sem_datafold_forward-deployed-data-engineer-eu_europe",
+        "sem_databricks_manager-field-engineering-france_paris-france",
+        "sem_doximity_senior-software-engineer-data_latam-canada-usa",
+        "sem_fivetran_senior-account-executive-enterprise_remote-germany-emea"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_hellofresh_mechatroniker-instandhaltung-all-genders_verden-niedersachsen-germany",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_manager-tax-data-analytics-engineer_berlin-germany-helsinki-finland-london-united-kingdom",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_seniority_07",
+      "category": "seniority",
+      "constraint": "working student",
+      "ndcg": {
+        "wizard": 0.5767,
+        "tfidf": 0.5634,
+        "semantic": 0.924
+      },
+      "semantic_minus_wizard": 0.3473,
+      "semantic_minus_tfidf": 0.3606,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 5,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 3,
+      "n_relevant_in_baseline_top_not_sem": 0,
+      "miss_tags": [
+        "constraint_miss"
+      ],
+      "examples_constraint_fail": [
+        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+        "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716",
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin"
+      ],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_seniority_08",
+      "category": "seniority",
+      "constraint": "intern",
+      "ndcg": {
+        "wizard": 0.5533,
+        "tfidf": 0.8476,
+        "semantic": 0.7785
+      },
+      "semantic_minus_wizard": 0.2252,
+      "semantic_minus_tfidf": -0.0692,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 3,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 3,
+      "n_relevant_in_baseline_top_not_sem": 1,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_pix4d_junior-business-data-analyst_lausanne-switzerland",
+        "sem_itech-consult_associate-oligonucleotides-analytics_ch-ch031",
+        "sem_databricks_director-international-communications_london-united-kingdom"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_migros-bank_ai-plattformengineer_ch-ch040",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_seniority_09",
+      "category": "seniority",
+      "constraint": "junior",
+      "ndcg": {
+        "wizard": 0.1222,
+        "tfidf": 0.2421,
+        "semantic": 0.2941
+      },
+      "semantic_minus_wizard": 0.1718,
+      "semantic_minus_tfidf": 0.052,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 5,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 5,
+      "n_relevant_in_baseline_top_not_sem": 1,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_doctolib-gh_senior-software-engineer-node-js-typescript-x-f-m_berlin-berlin-germany",
+        "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716",
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_commercetools_senior-search-backend-engineer-m-f-x_berlin-germany-hybrid",
+        "sem_affirm_senior-software-engineer-backend-identity-international_remote-uk"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_headquarters_finance-accounting-associate_worldwide-remote",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_seniority_10",
+      "category": "seniority",
+      "constraint": "working student",
+      "ndcg": {
+        "wizard": 0.339,
+        "tfidf": 0.9558,
+        "semantic": 0.8847
+      },
+      "semantic_minus_wizard": 0.5457,
+      "semantic_minus_tfidf": -0.0712,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 6,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 2,
+      "n_relevant_in_baseline_top_not_sem": 0,
+      "miss_tags": [
+        "constraint_miss"
+      ],
+      "examples_constraint_fail": [
+        "sem_migros-bank_ai-plattformengineer_ch-ch040",
+        "sem_pix4d_junior-business-data-analyst_lausanne-switzerland"
+      ],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_language_01",
+      "category": "language",
+      "constraint": "English",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.2637,
+        "semantic": 0.2203
+      },
+      "semantic_minus_wizard": 0.2203,
+      "semantic_minus_tfidf": -0.0434,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 5,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 5,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+        "sem_doctolib-gh_senior-software-engineer-node-js-typescript-x-f-m_berlin-berlin-germany",
+        "sem_wolt_manager-tax-data-analytics-engineer_berlin-germany-helsinki-finland-london-united-kingdom",
+        "sem_thoughtworks_agentic-ai-principal_amsterdam"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-full-time-remote_remote-serbia",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-part-time-remote_belgrade-savski-venac-serbia",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_02",
+      "category": "language",
+      "constraint": "German",
+      "ndcg": {
+        "wizard": 0.1625,
+        "tfidf": 0.4548,
+        "semantic": 0.2517
+      },
+      "semantic_minus_wizard": 0.0892,
+      "semantic_minus_tfidf": -0.2031,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 6,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_chainguard_senior-customer-success-manager-germany_germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_cision_analyst-weekend-english-german-speaking_bulgaria",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_03",
+      "category": "language",
+      "constraint": "English",
+      "ndcg": {
+        "wizard": 0.1702,
+        "tfidf": 0.4191,
+        "semantic": 0.373
+      },
+      "semantic_minus_wizard": 0.2028,
+      "semantic_minus_tfidf": -0.0461,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 4,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 4,
+      "n_relevant_in_baseline_top_not_sem": 4,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_getyourguide_senior-analyst-fp-a-revenue-planning_berlin",
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_hellofresh_demand-planner-f-m-x_berlin-berlin-germany",
+        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-full-time-remote_remote-serbia",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_itech-consult_product-safety-specialist_ch-ch031",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-part-time-remote_belgrade-savski-venac-serbia",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_04",
+      "category": "language",
+      "constraint": "German",
+      "ndcg": {
+        "wizard": 0.5082,
+        "tfidf": 0.6365,
+        "semantic": 0.295
+      },
+      "semantic_minus_wizard": -0.2132,
+      "semantic_minus_tfidf": -0.3415,
+      "lost_to_wizard": true,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 5,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_raisin_hr-application-manager_berlin-berlin-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_05",
+      "category": "language",
+      "constraint": "English",
+      "ndcg": {
+        "wizard": 0.0419,
+        "tfidf": 0.5442,
+        "semantic": 0.0
+      },
+      "semantic_minus_wizard": -0.0419,
+      "semantic_minus_tfidf": -0.5442,
+      "lost_to_wizard": true,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 3,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 3,
+      "n_relevant_in_baseline_top_not_sem": 4,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+        "sem_vercel_business-development-representative-startups_hybrid-london",
+        "sem_grafana-labs_staff-technical-writer-remote-germany_germany-remote"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_cision_analyst-weekend-english-german-speaking_bulgaria",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-full-time-remote_remote-serbia",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_certara_business-development-representative_worldwide-remote",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-part-time-remote_belgrade-savski-venac-serbia",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_06",
+      "category": "language",
+      "constraint": "German",
+      "ndcg": {
+        "wizard": 0.1388,
+        "tfidf": 0.585,
+        "semantic": 0.3409
+      },
+      "semantic_minus_wizard": 0.2021,
+      "semantic_minus_tfidf": -0.2441,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 3,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_07",
+      "category": "language",
+      "constraint": "English",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.4194,
+        "semantic": 0.0342
+      },
+      "semantic_minus_wizard": 0.0342,
+      "semantic_minus_tfidf": -0.3852,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 6,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 6,
+      "n_relevant_in_baseline_top_not_sem": 3,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_doctolib-gh_senior-software-engineer-node-js-typescript-x-f-m_berlin-berlin-germany",
+        "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+        "sem_vercel_business-development-representative-startups_hybrid-london",
+        "sem_hellofresh_mechatroniker-instandhaltung-all-genders_verden-niedersachsen-germany",
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-full-time-remote_remote-serbia",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_elastic_sales-development-representative-african-region-english-speaking_barcelona-spain",
+          "grade": 1.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-part-time-remote_belgrade-savski-venac-serbia",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_08",
+      "category": "language",
+      "constraint": "German",
+      "ndcg": {
+        "wizard": 0.4704,
+        "tfidf": 0.5296,
+        "semantic": 0.4704
+      },
+      "semantic_minus_wizard": 0.0,
+      "semantic_minus_tfidf": -0.0593,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_09",
+      "category": "language",
+      "constraint": "English",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.4226,
+        "semantic": 0.3273
+      },
+      "semantic_minus_wizard": 0.3273,
+      "semantic_minus_tfidf": -0.0953,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 2,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 3,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-full-time-remote_remote-serbia",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_coalition-technologies_freelance-copywriter_worldwide",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-part-time-remote_belgrade-savski-venac-serbia",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_language_10",
+      "category": "language",
+      "constraint": "German",
+      "ndcg": {
+        "wizard": 0.5162,
+        "tfidf": 0.7141,
+        "semantic": 0.5803
+      },
+      "semantic_minus_wizard": 0.0641,
+      "semantic_minus_tfidf": -0.1338,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 5,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_celonis_lead-value-engineer-pharma_munich-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_databricks_staff-forward-deployed-engineer_berlin-germany-munich-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_apaleo_senior-software-engineer-net_munich-bavaria-germany",
+          "grade": 1.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_location_01",
+      "category": "location",
+      "constraint": "Berlin",
+      "ndcg": {
+        "wizard": 0.454,
+        "tfidf": 0.455,
+        "semantic": 0.5686
+      },
+      "semantic_minus_wizard": 0.1147,
+      "semantic_minus_tfidf": 0.1137,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 2,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 2,
+      "n_relevant_in_baseline_top_not_sem": 6,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716",
+        "sem_mayer-beschl-ge_teamleitung-data-analytics_at-at323"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_sumup_senior-product-manager-superapp_berlin-germany",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_manager-tax-data-analytics-engineer_berlin-germany-helsinki-finland-london-united-kingdom",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_location_02",
+      "category": "location",
+      "constraint": "remote",
+      "ndcg": {
+        "wizard": 0.2893,
+        "tfidf": 0.7156,
+        "semantic": 0.6678
+      },
+      "semantic_minus_wizard": 0.3785,
+      "semantic_minus_tfidf": -0.0477,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 4,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 4,
+      "n_relevant_in_baseline_top_not_sem": 6,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_databricks_staff-forward-deployed-engineer_berlin-germany-munich-germany",
+        "sem_databricks_manager-field-engineering-france_paris-france",
+        "sem_palantir-lever_software-engineer-internship-query-engines_london-united-kingdom",
+        "sem_stripe_staff-security-engineer-abuse-control_london"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_affirm_analyst-ii-credit_remote-uk",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_exeon-analytics_systems-engineer_remote-job",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_twilio_senior-software-engineer_remote-ireland",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_english-speaking-support-associate-full-time-remote_remote-serbia",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_chainguard_senior-customer-success-manager-germany_germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_location_03",
+      "category": "location",
+      "constraint": "Munich",
+      "ndcg": {
+        "wizard": 0.8385,
+        "tfidf": 0.9231,
+        "semantic": 0.4996
+      },
+      "semantic_minus_wizard": -0.3389,
+      "semantic_minus_tfidf": -0.4235,
+      "lost_to_wizard": true,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 5,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 4,
+      "n_relevant_in_baseline_top_not_sem": 1,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716",
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_mayer-beschl-ge_teamleitung-data-analytics_at-at323",
+        "sem_hellofresh_mechatroniker-instandhaltung-all-genders_verden-niedersachsen-germany"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_databricks_staff-forward-deployed-engineer_berlin-germany-munich-germany",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_location_04",
+      "category": "location",
+      "constraint": "Hamburg",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.0,
+        "semantic": 0.0
+      },
+      "semantic_minus_wizard": 0.0,
+      "semantic_minus_tfidf": 0.0,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 9,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 9,
+      "n_relevant_in_baseline_top_not_sem": 0,
+      "miss_tags": [
+        "constraint_miss"
+      ],
+      "examples_constraint_fail": [
+        "sem_clickhouse_principal-database-performance-engineer-core-engineering-c_germany",
+        "sem_getyourguide_senior-analyst-fp-a-revenue-planning_berlin",
+        "sem_hellofresh_demand-planner-f-m-x_berlin-berlin-germany",
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_hellofresh_mechatroniker-instandhaltung-all-genders_verden-niedersachsen-germany"
+      ],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_location_05",
+      "category": "location",
+      "constraint": "London",
+      "ndcg": {
+        "wizard": 0.647,
+        "tfidf": 0.5493,
+        "semantic": 0.7521
+      },
+      "semantic_minus_wizard": 0.105,
+      "semantic_minus_tfidf": 0.2028,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 3,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 3,
+      "n_relevant_in_baseline_top_not_sem": 7,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_pix4d_junior-business-data-analyst_lausanne-switzerland",
+        "sem_doctolib-gh_senior-machine-learning-engineer-orchestration-applied-ai-llms-x-f-m_paris-paris-france",
+        "sem_itech-consult_associate-oligonucleotides-analytics_ch-ch031"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_tripadvisor_ai-quality-assurance-program-manager_london",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_mixpanel_customer-value-architect-emea_london-uk-hybrid",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_checkatrade_sales-evergreen_moorgate-london",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_vercel_business-development-representative-startups_hybrid-london",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_figma_software-engineer-intern-london-united-kingdom-summer-2027_london-england",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_location_06",
+      "category": "location",
+      "constraint": "Berlin",
+      "ndcg": {
+        "wizard": 0.3864,
+        "tfidf": 0.6209,
+        "semantic": 0.5766
+      },
+      "semantic_minus_wizard": 0.1902,
+      "semantic_minus_tfidf": -0.0443,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 2,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 2,
+      "n_relevant_in_baseline_top_not_sem": 5,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716",
+        "sem_vercel_business-development-representative-startups_hybrid-london"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_hellofresh_senior-marketing-data-analyst-pricing-all-genders_berlin-berlin-germany",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_vercel_head-of-solutions-architecture-emea_hybrid-london-berlin",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_doctolib_senior-site-reliability-engineer-x-f-m_berlin-berlin",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_location_07",
+      "category": "location",
+      "constraint": "Frankfurt",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.3562,
+        "semantic": 0.0
+      },
+      "semantic_minus_wizard": 0.0,
+      "semantic_minus_tfidf": -0.3562,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 8,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 7,
+      "n_relevant_in_baseline_top_not_sem": 1,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_hellofresh_mechatroniker-instandhaltung-all-genders_verden-niedersachsen-germany",
+        "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+        "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716",
+        "sem_exeon-analytics_systems-engineer_remote-job"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_wolt_consumer-growth-strategy-manager-emea_berlin-germany-frankfurt-am-main-germany-munich-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_location_08",
+      "category": "location",
+      "constraint": "Berlin",
+      "ndcg": {
+        "wizard": 0.4038,
+        "tfidf": 0.5961,
+        "semantic": 0.6201
+      },
+      "semantic_minus_wizard": 0.2163,
+      "semantic_minus_tfidf": 0.0241,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 1,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 7,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_delivery-hero_senior-machine-learning-engineer-logistics-optimization-machine-learning-engineer_de",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_doctolib-gh_senior-software-engineer-node-js-typescript-x-f-m_berlin-berlin-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_doctolib_senior-site-reliability-engineer-x-f-m_berlin-berlin",
+          "grade": 2.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_hellofresh_senior-marketing-data-analyst-pricing-all-genders_berlin-berlin-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_location_09",
+      "category": "location",
+      "constraint": "remote Germany",
+      "ndcg": {
+        "wizard": 0.2173,
+        "tfidf": 0.4885,
+        "semantic": 0.4441
+      },
+      "semantic_minus_wizard": 0.2268,
+      "semantic_minus_tfidf": -0.0444,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 4,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 4,
+      "n_relevant_in_baseline_top_not_sem": 3,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+        "sem_getyourguide_senior-analyst-fp-a-revenue-planning_berlin",
+        "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_chainguard_senior-customer-success-manager-germany_germany",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_glow25_accounting-manager-accounts-payable-all-genders_remote-germany-only",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_grafana-labs_staff-technical-writer-remote-germany_germany-remote",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_location_10",
+      "category": "location",
+      "constraint": "Berlin",
+      "ndcg": {
+        "wizard": 0.816,
+        "tfidf": 0.5462,
+        "semantic": 0.7764
+      },
+      "semantic_minus_wizard": -0.0396,
+      "semantic_minus_tfidf": 0.2302,
+      "lost_to_wizard": true,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 1,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 1,
+      "n_relevant_in_baseline_top_not_sem": 7,
+      "miss_tags": [
+        "constraint_miss",
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [
+        "sem_werhahn-nauen-ohg-vertreten-durch-basalt-actien-gesellschaft_data-ai-lead-informatiker-in_de-deb18-de300"
+      ],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_interlead_senior-performance-marketing-manager_berlin",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_patronus_senior-e-commerce-d2c-manager_berlin",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_wolt_manager-tax-data-analytics-engineer_berlin-germany-helsinki-finland-london-united-kingdom",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_doctolib-gh_senior-software-engineer-node-js-typescript-x-f-m_berlin-berlin-germany",
+          "grade": 2.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_visa_01",
+      "category": "visa",
+      "constraint": "visa sponsorship",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.4693,
+        "semantic": 0.1564
+      },
+      "semantic_minus_wizard": 0.1564,
+      "semantic_minus_tfidf": -0.3129,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 0,
+      "miss_tags": [
+        "other_relevance_miss"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_visa_02",
+      "category": "visa",
+      "constraint": "Blue Card",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.0,
+        "semantic": 0.0
+      },
+      "semantic_minus_wizard": 0.0,
+      "semantic_minus_tfidf": 0.0,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 0,
+      "miss_tags": [],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_visa_03",
+      "category": "visa",
+      "constraint": "visa intern",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.6735,
+        "semantic": 0.0
+      },
+      "semantic_minus_wizard": 0.0,
+      "semantic_minus_tfidf": -0.6735,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 1,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_highmark-health_summer-2027-evaluation-analytics-graduate-intern_worldwide-remote",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_visa_04",
+      "category": "visa",
+      "constraint": "sponsorship",
+      "ndcg": {
+        "wizard": 0.1567,
+        "tfidf": 0.5419,
+        "semantic": 0.0
+      },
+      "semantic_minus_wizard": -0.1567,
+      "semantic_minus_tfidf": -0.5419,
+      "lost_to_wizard": true,
+      "lost_to_tfidf": true,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 2,
+      "miss_tags": [
+        "buried_constraint_ok"
+      ],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": [
+        {
+          "job_id": "sem_sumup_senior-product-data-analyst-consumer-growth_london-england-united-kingdom",
+          "grade": 3.0,
+          "constraint": "ok"
+        },
+        {
+          "job_id": "sem_highmark-health_summer-2027-evaluation-analytics-graduate-intern_worldwide-remote",
+          "grade": 3.0,
+          "constraint": "ok"
+        }
+      ]
+    },
+    {
+      "query_id": "final_visa_05",
+      "category": "visa",
+      "constraint": "work permit",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.0,
+        "semantic": 0.0
+      },
+      "semantic_minus_wizard": 0.0,
+      "semantic_minus_tfidf": 0.0,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 0,
+      "miss_tags": [],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_visa_06",
+      "category": "visa",
+      "constraint": "visa support",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.0,
+        "semantic": 0.0
+      },
+      "semantic_minus_wizard": 0.0,
+      "semantic_minus_tfidf": 0.0,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 0,
+      "miss_tags": [],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_visa_07",
+      "category": "visa",
+      "constraint": "sponsorship",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.0,
+        "semantic": 0.0
+      },
+      "semantic_minus_wizard": 0.0,
+      "semantic_minus_tfidf": 0.0,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 0,
+      "miss_tags": [],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_visa_08",
+      "category": "visa",
+      "constraint": "visa working student",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.0,
+        "semantic": 0.0
+      },
+      "semantic_minus_wizard": 0.0,
+      "semantic_minus_tfidf": 0.0,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 0,
+      "miss_tags": [],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_visa_09",
+      "category": "visa",
+      "constraint": "relocation visa",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.0,
+        "semantic": 0.0
+      },
+      "semantic_minus_wizard": 0.0,
+      "semantic_minus_tfidf": 0.0,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 0,
+      "miss_tags": [],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    },
+    {
+      "query_id": "final_visa_10",
+      "category": "visa",
+      "constraint": "sponsorship required",
+      "ndcg": {
+        "wizard": 0.0,
+        "tfidf": 0.0,
+        "semantic": 0.0
+      },
+      "semantic_minus_wizard": 0.0,
+      "semantic_minus_tfidf": 0.0,
+      "lost_to_wizard": false,
+      "lost_to_tfidf": false,
+      "n_constraint_fail_in_sem_top10": 0,
+      "n_skill_ok_but_constraint_fail_in_sem_top10": 0,
+      "n_relevant_in_baseline_top_not_sem": 0,
+      "miss_tags": [],
+      "examples_constraint_fail": [],
+      "examples_buried_ok": []
+    }
+  ]
+}

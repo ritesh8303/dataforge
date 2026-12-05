@@ -1,0 +1,13 @@
+# Thesis changelog
+
+Manuscript folder: `D:\DataForge_Thesis_for_Claude\final_submission\`. The original draft is kept unchanged in `overleaf\`.
+
+| Date | Change | Backup |
+|---|---|---|
+| 2 Dec | Revised draft: abstract, Chapters 5–7 rewritten around the corrected findings; deviations section 4.12; threats to validity 6.6; literature additions (BEIR, conSultantBERT, JobBERT, SkillSpan, Wu, Du, Zheng, Bruch) + comparison table; appendices (per-query scores, rater disagreements, replication); informal register removed; Smucker pages corrected (583–590 → 623–632) | `overleaf/main.tex` |
+| 2 Dec | Truthful label description (rule-generated, auto-confirmed); truncation disclosed; cost reconciled; RQ3 input asymmetry disclosed; appendix C filled (queries, rules, prompt, label distribution) | — |
+| 2 Dec | Cover dates set to 1 Nov 2026 – 7 Mar 2027; rater identity, RQ2 script-only, place confirmed | — |
+| 4 Dec | Reference fixes: randomization test primary; nDCG attribution (Burges 2005); Malinowski pages removed; Manning evaluation pages 151–175; Armbrust lakehouse-only; DPR dot product; Garcin for offline/online; de Ruijt fairness; Yin "chain of evidence" removed; new subsection on pooling and LLM judges; 7 references added | `main_before_refcheck.tex`, `ref_before_refcheck.bib`, `paper/ieee_paper_before_refcheck.tex` |
+| 5 Dec | All 48 online references linked ("Available through:", DOI links, access dates); Yin ISBN; `\harvardurl` defined; abbreviations (+IR, BERT, BEIR; −CRM, RCT, UI); 3 figure/table references added; lone subsection promoted; new section 4.2 "Choice of method and alternatives" | `main_before_phase2.tex`, `ref_before_links.bib` |
+
+**Current state:** 80 pages, 0 LaTeX errors, 0 bibliography warnings, about 84,900 characters (limit 82,000; to be fixed in Phase 3).

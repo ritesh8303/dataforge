@@ -1,0 +1,108 @@
+% Auto-synced mirror from main.tex — edit main.tex as source of truth.
+\chapter{Implications and Future Research}
+% Weight ~10%. DRAFT.
+
+\section{Implications}
+For product design, keep the keyword wizard and TF-IDF visible.
+Treat semantic ranking as an optional view, not as the only list.
+For research on seeker advice, report typed query results and miss patterns, not only one overall score.
+For responsible use, keep seeker advice separate from employer ranking of people \citep{geyik2019fairness,veale2021aiact}.
+
+\section{Future research}
+Future work can enlarge the labelled set, add a second embedding model under the same locked rules, and test a hybrid that applies hard filters before dense ranking.
+A larger multi-rater study would strengthen the labels.
+Live user tests are out of the present scope, but they would show whether seekers trust the short list.
+
+\section{Conclusions}
+This thesis asked when semantic job matching helps on DataForge, and when it does not.
+On the final live set, TF-IDF ranked best overall, then the keyword wizard, then OpenAI embeddings.
+Overall paired differences were significant.
+Semantic losses on constraint queries often showed constraint-linked misses.
+Enrichment fields were structurally present but only partly correct.
+The practical message is simple: on this case, keyword methods are safer for hard rules, and semantic matching is not a free upgrade.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\section{Implications for the degree and the paper}
+The work fits the M.Sc. Data Science profile because it measures a real ranking comparison on a running system.
+Design science and case evaluation provide the method frame \citep{hevner2004dsr,peffers2007dsrm,yin2018case}.
+The required research paper can reuse the same RQs and tables in a shorter IEEE-style form.
+The thesis remains the full evidence chain, including literature weight and limitations.
+
+\section{Implications for European seekers}
+Early-career seekers in Europe often need hard filters as much as skill paraphrase.
+A system that only maximises semantic similarity can waste their time on wrong cities or blocked visa roles.
+Keyword methods are not old-fashioned in that setting.
+They are sometimes safer.
+Semantic methods still matter for wording variation, but they need constraint handling.
+
+\section{Future research agenda}
+Future work can enlarge the labelled set beyond 50 queries.
+It can add BM25 as an extra sparse control \citep{robertson2009bm25}.
+It can compare a second embedding model under the same locked rules.
+It can test a filter-then-rank hybrid with human-verified fields only.
+It can run a larger multi-rater study.
+It can add a small online seeker study after the offline claim is stable.
+None of those extensions are required to answer the present RQs, but they are natural next steps.
+
+\section{Closing synthesis}
+Semantic job matching helps most when wording varies and hard rules are weak or already satisfied.
+It helps less, on this case, when location or visa constraints dominate.
+TF-IDF and the keyword wizard remain strong baselines.
+Enrichment fields need correctness checks, not only format checks.
+Those statements are the practical answer this thesis offers for DataForge.
+
+
+\section{Product roadmap implications}
+For the DataForge product roadmap, three changes follow from the results.
+First, keep TF-IDF or an equally strong sparse ranker in the serving path.
+Second, keep the wizard as an explainable baseline.
+Third, if semantic ranking stays in the UI, pair it with visible constraint warnings or hard filters.
+Enrichment fields should show confidence or human-check status before they drive filters.
+These roadmap notes are practical implications, not new research questions.
+
+\section{Implications for academic reporting}
+For academic reporting, the thesis shows the value of typed query sets in job matching evaluation.
+Overall scores alone can hide constraint failures.
+Miss tags make the failure mode readable.
+Field correctness checks stop the false comfort of valid JSON.
+Second-rater packs expose silent-ad ambiguity.
+Those reporting habits can transfer to other seeker-facing recommenders.
+
+
+\section{Implications for supervisor review and colloquium framing}
+For supervisor review, the thesis can be framed in one sentence: on DataForge, TF-IDF beats the keyword wizard and OpenAI embeddings overall, and semantic losses are often constraint-linked.
+For colloquium framing under the augmented-analytics theme, the work shows when an AI matching layer adds value and when a simpler analytic baseline is safer.
+That framing stays faithful to the results.
+It does not require a story that embeddings must win.
+
+\section{Implications for documentation and seeker communication}
+If DataForge shows match scores to seekers, the UI copy should match the evidence.
+A label such as ``AI best match'' would over-claim on this snapshot.
+Safer copy would separate ``keyword short list'', ``TF-IDF short list'', and ``semantic exploration list''.
+If enrichment chips are shown, they should indicate uncertainty when the JD is silent.
+Communication design is not graded as a separate research question, but it is a direct implication of H4 and RQ2.
+
+\section{Transferable evaluation checklist for similar systems}
+Other small seeker-facing job stores can reuse a short checklist from this case.
+Lock methods before labelling.
+Write constraint rules before grading.
+Keep a sparse baseline even when embeddings are fashionable.
+Report overall significance and descriptive typed tables.
+Inspect losses for constraint failure, not only for topicality.
+Check enrichment fields against human reading, not only against schema validation.
+Collect at least one independent rater pack and report disagreement honestly.
+This checklist is a practical implication of the literature and of the DataForge measurement.
+
+
+\section{Consistency with Proposal Revised 2.0}
+The final interpretation stays inside Proposal Revised 2.0.
+The three methods remain distinct.
+The final set remains separate from the pilot.
+Overall significance remains the main statistical claim.
+Categories remain descriptive.
+RQ2 remains a structured miss review.
+RQ3 remains a sample field check plus a short-list example.
+No excluded item from the proposal, such as a multi-provider bake-off or employer ranking, is smuggled back into the claim.
+That consistency is part of research quality: the thesis answers the plan it registered.

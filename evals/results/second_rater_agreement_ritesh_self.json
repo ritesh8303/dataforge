@@ -1,0 +1,18 @@
+{
+  "rater": "Ritesh Jadhav",
+  "n_answers": 40,
+  "n_comparable": 20,
+  "n_missing_in_author": 20,
+  "exact_agreement_pct": 20.0,
+  "within_1_pct": 55.0,
+  "cohen_kappa_unweighted": -0.032,
+  "by_category_exact_pct": {
+    "skills": 25.0,
+    "seniority": 0.0,
+    "language": 50.0,
+    "location": 0.0,
+    "visa": 25.0
+  },
+  "duration_min": 39,
+  "note": "Self-labeled as Ritesh Jadhav \u2014 not an independent second rater for thesis agreement."
+}

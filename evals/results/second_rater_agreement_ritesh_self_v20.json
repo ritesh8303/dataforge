@@ -1,0 +1,29 @@
+{
+  "rater": "Ritesh Jadhav",
+  "source_file": "D:\\second_rater_DF-SR-2026-10_Jadhav (1).json",
+  "archived_as": "evals/data/final/second_rater_submissions/second_rater_DF-SR-2026-10_Jadhav_v2.0_self.json",
+  "protocol_version": "2.0",
+  "n_answers": 40,
+  "complete": true,
+  "duration_min": 18,
+  "grade_dist": {
+    "0": 25,
+    "1": 1,
+    "2": 6,
+    "3": 8
+  },
+  "n_unclear": 2,
+  "n_comparable": 11,
+  "n_missing_in_author": 29,
+  "exact_agreement_pct": 54.5,
+  "within_1_pct": 81.8,
+  "binary_relevant_ge2_pct": 81.8,
+  "cohen_kappa_unweighted": 0.203,
+  "by_category_exact_pct": {
+    "location": 66.7,
+    "seniority": 25.0,
+    "skills": 100.0,
+    "visa": 0.0
+  },
+  "note": "Self-labeled as Ritesh Jadhav on pack v2.0 \u2014 not an independent second rater for thesis agreement. Author-grade overlap is low because the balanced pack uses many jobs outside the original retrieval/label set."
+}

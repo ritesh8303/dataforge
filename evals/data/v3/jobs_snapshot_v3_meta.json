@@ -1,0 +1,72 @@
+{
+  "frozen_at": "2026-12-03T16:39:30.716737+00:00",
+  "seed": 20261203,
+  "n_jobs": 500,
+  "live_total": 10875,
+  "data_ai_pool": 4904,
+  "description_len_min_median_max": [
+    861,
+    6311,
+    21103
+  ],
+  "n_capped_lengths_left": 0,
+  "most_common_lengths": [
+    [
+      861,
+      2
+    ],
+    [
+      2960,
+      2
+    ],
+    [
+      3385,
+      2
+    ],
+    [
+      4127,
+      2
+    ],
+    [
+      4222,
+      2
+    ]
+  ],
+  "description_sources": {
+    "html_ok": 90,
+    "api": 410
+  },
+  "sources": {
+    "ba_api": 78,
+    "arbeitnow": 86,
+    "direct": 301,
+    "eures": 17,
+    "himalayas": 11,
+    "remotive": 2,
+    "jobicy": 5
+  },
+  "stats": {
+    "rejected_no_full_text": 25,
+    "bucket_working_student": 45,
+    "bucket_intern": 40,
+    "bucket_junior": 45,
+    "bucket_visa": 90,
+    "bucket_german": 45,
+    "bucket_english_only": 25,
+    "bucket_berlin": 40,
+    "bucket_munich": 20,
+    "bucket_hamburg": 20,
+    "bucket_frankfurt": 15,
+    "bucket_cologne": 12,
+    "bucket_london": 25,
+    "bucket_remote": 40,
+    "bucket_other": 38
+  },
+  "fixes": [
+    {
+      "cleaned": 330,
+      "with_tags_left": 0,
+      "shorter_than_800": 0
+    }
+  ]
+}

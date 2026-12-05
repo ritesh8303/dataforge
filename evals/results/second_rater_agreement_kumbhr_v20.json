@@ -1,0 +1,202 @@
+{
+  "second_rater": "vinayak kumbhr",
+  "primary_rater": "Ritesh Jadhav",
+  "independent": true,
+  "source_file": "D:\\second_rater_DF-SR-2026-10_kumbhr.json",
+  "archived_as": "evals/data/final/second_rater_submissions/second_rater_DF-SR-2026-10_kumbhr_v2.0.json",
+  "protocol_id": "DF-SR-2026-10",
+  "protocol_version": "2.0",
+  "n_answers": 40,
+  "complete": true,
+  "duration_min": 16,
+  "grade_dist": {
+    "0": 21,
+    "1": 3,
+    "2": 11,
+    "3": 5
+  },
+  "n_unclear": 7,
+  "agreement_vs_primary_same_pack": {
+    "n": 40,
+    "exact_agreement_pct": 70.0,
+    "within_1_pct": 72.5,
+    "binary_relevant_ge2_pct": 70.0,
+    "cohen_kappa_unweighted": 0.503,
+    "by_category": {
+      "language": {
+        "n": 8,
+        "exact_pct": 100.0,
+        "binary_ge2_pct": 100.0
+      },
+      "location": {
+        "n": 8,
+        "exact_pct": 50.0,
+        "binary_ge2_pct": 50.0
+      },
+      "seniority": {
+        "n": 8,
+        "exact_pct": 62.5,
+        "binary_ge2_pct": 62.5
+      },
+      "skills": {
+        "n": 8,
+        "exact_pct": 87.5,
+        "binary_ge2_pct": 87.5
+      },
+      "visa": {
+        "n": 8,
+        "exact_pct": 50.0,
+        "binary_ge2_pct": 50.0
+      }
+    },
+    "large_disagreements_n": 11
+  },
+  "agreement_vs_author_retrieval_grades_sparse": {
+    "n": 11,
+    "exact_agreement_pct": 36.4,
+    "within_1_pct": 63.6,
+    "binary_relevant_ge2_pct": 63.6,
+    "cohen_kappa_unweighted": 0.049,
+    "by_category": {
+      "location": {
+        "n": 3,
+        "exact_pct": 0.0,
+        "binary_ge2_pct": 33.3
+      },
+      "seniority": {
+        "n": 4,
+        "exact_pct": 25.0,
+        "binary_ge2_pct": 75.0
+      },
+      "skills": {
+        "n": 3,
+        "exact_pct": 100.0,
+        "binary_ge2_pct": 100.0
+      },
+      "visa": {
+        "n": 1,
+        "exact_pct": 0.0,
+        "binary_ge2_pct": 0.0
+      }
+    },
+    "large_disagreements_n": 4,
+    "n_missing_in_author": 29,
+    "note": "Most v2.0 pack jobs were not in the original author retrieval label set."
+  },
+  "disagreements_vs_primary": [
+    {
+      "query_id": "final_seniority_01",
+      "category": "seniority",
+      "job_title": "Werkstudent Rezeptmanagement (all genders)",
+      "primary_grade": 3,
+      "second_grade": 0,
+      "delta": -3,
+      "unclear": true
+    },
+    {
+      "query_id": "final_seniority_02",
+      "category": "seniority",
+      "job_title": "Forward Deployed Software Engineer, Internship",
+      "primary_grade": 0,
+      "second_grade": 3,
+      "delta": 3,
+      "unclear": true
+    },
+    {
+      "query_id": "final_location_01",
+      "category": "location",
+      "job_title": "AI Platform Engineer (m/f/d)",
+      "primary_grade": 3,
+      "second_grade": 0,
+      "delta": -3,
+      "unclear": false
+    },
+    {
+      "query_id": "final_location_01",
+      "category": "location",
+      "job_title": "Manager - Tax Data Analytics Engineer",
+      "primary_grade": 3,
+      "second_grade": 0,
+      "delta": -3,
+      "unclear": false
+    },
+    {
+      "query_id": "final_skills_01",
+      "category": "skills",
+      "job_title": "CRM Manager \u2013 Lifecycle & Engagement (f/m/d)",
+      "primary_grade": 0,
+      "second_grade": 2,
+      "delta": 2,
+      "unclear": false
+    },
+    {
+      "query_id": "final_seniority_01",
+      "category": "seniority",
+      "job_title": "Territory Account Manager, Enterprise Sales - Germany",
+      "primary_grade": 0,
+      "second_grade": 2,
+      "delta": 2,
+      "unclear": false
+    },
+    {
+      "query_id": "final_location_02",
+      "category": "location",
+      "job_title": "Senior Software Engineer",
+      "primary_grade": 3,
+      "second_grade": 1,
+      "delta": -2,
+      "unclear": false
+    },
+    {
+      "query_id": "final_visa_01",
+      "category": "visa",
+      "job_title": "Senior Marketing Data Analyst Pricing (all genders)",
+      "primary_grade": 0,
+      "second_grade": 2,
+      "delta": 2,
+      "unclear": false
+    },
+    {
+      "query_id": "final_visa_01",
+      "category": "visa",
+      "job_title": "Manager - Tax Data Analytics Engineer",
+      "primary_grade": 0,
+      "second_grade": 2,
+      "delta": 2,
+      "unclear": false
+    },
+    {
+      "query_id": "final_visa_02",
+      "category": "visa",
+      "job_title": "Senior Software Engineer - Node.js/TypeScript (x/f/m)",
+      "primary_grade": 0,
+      "second_grade": 2,
+      "delta": 2,
+      "unclear": false
+    },
+    {
+      "query_id": "final_visa_02",
+      "category": "visa",
+      "job_title": "AI Platform Engineer (m/f/d)",
+      "primary_grade": 0,
+      "second_grade": 2,
+      "delta": 2,
+      "unclear": false
+    },
+    {
+      "query_id": "final_location_02",
+      "category": "location",
+      "job_title": "CRM Manager \u2013 Lifecycle & Engagement (f/m/d)",
+      "primary_grade": 2,
+      "second_grade": 1,
+      "delta": -1,
+      "unclear": false
+    }
+  ],
+  "methods_note": "Independent second rater (Vinayak Kumbhr) on DF-SR-2026-10 v2.0. Primary comparison uses Ritesh Jadhav grades on the same 40 pack items (not the sparse author retrieval grades).",
+  "rater_feedback": {
+    "summary": "Second rater reported that many roles mention visa status only while submitting the application, not in the JD, which made Blue Card / sponsorship / remote hard to judge.",
+    "implication": "Explains weaker visa and location agreement. Primary often graded silent JDs as 0; second rater sometimes scored Berlin/tech roles as 2 without explicit sponsorship/remote text.",
+    "protocol_followup": "Instrument updated to v2.2: silent sponsorship or silent remote/onsite/hybrid → Unclear + grade 0 on the hard rule; do not assume from employer country or job title alone."
+  }
+}

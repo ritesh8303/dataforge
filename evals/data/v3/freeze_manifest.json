@@ -1,0 +1,11 @@
+{
+  "frozen_at": "2026-12-03T16:52:22.282610+00:00",
+  "pool_depth": 10,
+  "sha256": {
+    "jobs_snapshot_v3.json": "995f35025e29ae1e66d99aa473d78b6e924f91f9c301e32066f82974d8cb60c9",
+    "queries_v3.json": "d539a191b5c2356a3a530e251efcf1e8caa980144690bef61ce1ce87a5b34fd5",
+    "rankings_v3.json": "12e5e5d675f5469599f3d615a64e1cfc62db988dbf6254d6b121280d5cb7134c",
+    "fields_v3.json": "de465e78e7fe35cfc09cc9d983f309a3a13f5a231be289d1e5f47641cfd0e91a",
+    "RUBRIC_v3.md": "e7fe3c81d551c0c4c17cd7ac8658d8e055a4a62ae98517328f940653b8cc01ac"
+  }
+}

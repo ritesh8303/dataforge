@@ -1,0 +1,206 @@
+{
+  "second_rater": "vinayk kumbar",
+  "primary_rater": "Ritesh Jadhav",
+  "independent": true,
+  "possible_same_person_as": "vinayak kumbhr",
+  "name_similarity_note": "Name closely matches prior submission vinayak kumbhr (v2.0); may be a re-run after v2.2 rule clarification rather than a new independent rater.",
+  "source_file": "D:\\second_rater_DF-SR-2026-10_kumbar.json",
+  "archived_as": "evals/data/final/second_rater_submissions/second_rater_DF-SR-2026-10_kumbar_v2.2.json",
+  "protocol_id": "DF-SR-2026-10",
+  "protocol_version": "2.2",
+  "n_answers": 40,
+  "complete": true,
+  "duration_min": 10,
+  "grade_dist": {
+    "0": 24,
+    "1": 2,
+    "2": 6,
+    "3": 8
+  },
+  "n_unclear": 1,
+  "agreement_vs_primary_same_pack": {
+    "n": 40,
+    "exact_agreement_pct": 77.5,
+    "within_1_pct": 85.0,
+    "binary_relevant_ge2_pct": 85.0,
+    "cohen_kappa_unweighted": 0.599,
+    "by_category": {
+      "language": {
+        "n": 8,
+        "exact_pct": 100.0,
+        "binary_ge2_pct": 100.0
+      },
+      "location": {
+        "n": 8,
+        "exact_pct": 75.0,
+        "binary_ge2_pct": 75.0
+      },
+      "seniority": {
+        "n": 8,
+        "exact_pct": 50.0,
+        "binary_ge2_pct": 50.0
+      },
+      "skills": {
+        "n": 8,
+        "exact_pct": 87.5,
+        "binary_ge2_pct": 100.0
+      },
+      "visa": {
+        "n": 8,
+        "exact_pct": 75.0,
+        "binary_ge2_pct": 100.0
+      }
+    },
+    "large_disagreements_n": 6
+  },
+  "agreement_vs_kumbhr_v20_same_pack": {
+    "n": 40,
+    "exact_agreement_pct": 67.5,
+    "within_1_pct": 77.5,
+    "binary_relevant_ge2_pct": 75.0,
+    "cohen_kappa_unweighted": 0.472,
+    "by_category": {
+      "language": {
+        "n": 8,
+        "exact_pct": 100.0,
+        "binary_ge2_pct": 100.0
+      },
+      "location": {
+        "n": 8,
+        "exact_pct": 37.5,
+        "binary_ge2_pct": 50.0
+      },
+      "seniority": {
+        "n": 8,
+        "exact_pct": 87.5,
+        "binary_ge2_pct": 87.5
+      },
+      "skills": {
+        "n": 8,
+        "exact_pct": 75.0,
+        "binary_ge2_pct": 87.5
+      },
+      "visa": {
+        "n": 8,
+        "exact_pct": 37.5,
+        "binary_ge2_pct": 50.0
+      }
+    },
+    "large_disagreements_n": 9
+  },
+  "agreement_vs_author_retrieval_grades_sparse": {
+    "n": 11,
+    "exact_agreement_pct": 54.5,
+    "within_1_pct": 81.8,
+    "binary_relevant_ge2_pct": 72.7,
+    "cohen_kappa_unweighted": 0.257,
+    "by_category": {
+      "location": {
+        "n": 3,
+        "exact_pct": 66.7,
+        "binary_ge2_pct": 66.7
+      },
+      "seniority": {
+        "n": 4,
+        "exact_pct": 25.0,
+        "binary_ge2_pct": 75.0
+      },
+      "skills": {
+        "n": 3,
+        "exact_pct": 100.0,
+        "binary_ge2_pct": 100.0
+      },
+      "visa": {
+        "n": 1,
+        "exact_pct": 0.0,
+        "binary_ge2_pct": 0.0
+      }
+    },
+    "large_disagreements_n": 2,
+    "n_missing_in_author": 29
+  },
+  "disagreements_vs_primary": [
+    {
+      "query_id": "final_seniority_01",
+      "category": "seniority",
+      "job_title": "Werkstudent Rezeptmanagement (all genders)",
+      "primary_grade": 3,
+      "second_grade": 0,
+      "delta": -3,
+      "unclear": true
+    },
+    {
+      "query_id": "final_seniority_02",
+      "category": "seniority",
+      "job_title": "Forward Deployed Software Engineer, Internship",
+      "primary_grade": 0,
+      "second_grade": 3,
+      "delta": 3,
+      "unclear": false
+    },
+    {
+      "query_id": "final_seniority_01",
+      "category": "seniority",
+      "job_title": "Territory Account Manager, Enterprise Sales - Germany",
+      "primary_grade": 0,
+      "second_grade": 2,
+      "delta": 2,
+      "unclear": false
+    },
+    {
+      "query_id": "final_seniority_01",
+      "category": "seniority",
+      "job_title": "Field Sales Manager (m/w/d)",
+      "primary_grade": 0,
+      "second_grade": 2,
+      "delta": 2,
+      "unclear": false
+    },
+    {
+      "query_id": "final_location_02",
+      "category": "location",
+      "job_title": "Forward Deployed Data Engineer - EU",
+      "primary_grade": 2,
+      "second_grade": 0,
+      "delta": -2,
+      "unclear": false
+    },
+    {
+      "query_id": "final_location_02",
+      "category": "location",
+      "job_title": "CRM Manager \u2013 Lifecycle & Engagement (f/m/d)",
+      "primary_grade": 2,
+      "second_grade": 0,
+      "delta": -2,
+      "unclear": false
+    },
+    {
+      "query_id": "final_skills_02",
+      "category": "skills",
+      "job_title": "CRM Manager \u2013 Lifecycle & Engagement (f/m/d)",
+      "primary_grade": 1,
+      "second_grade": 0,
+      "delta": -1,
+      "unclear": false
+    },
+    {
+      "query_id": "final_visa_02",
+      "category": "visa",
+      "job_title": "AI Platform Engineer (m/f/d)",
+      "primary_grade": 0,
+      "second_grade": 1,
+      "delta": 1,
+      "unclear": false
+    },
+    {
+      "query_id": "final_visa_02",
+      "category": "visa",
+      "job_title": "Senior Product Data Analyst- Consumer Growth",
+      "primary_grade": 0,
+      "second_grade": 1,
+      "delta": 1,
+      "unclear": false
+    }
+  ],
+  "methods_note": "Submission on DF-SR-2026-10 v2.2 (silent visa/remote/hybrid \u2192 Unclear+0). Primary comparison uses Ritesh Jadhav same-pack grades."
+}
