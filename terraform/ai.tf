@@ -153,6 +153,12 @@ resource "aws_apigatewayv2_route" "match_post" {
   target    = "integrations/${aws_apigatewayv2_integration.match.id}"
 }
 
+resource "aws_apigatewayv2_route" "match_health" {
+  api_id    = aws_apigatewayv2_api.match.id
+  route_key = "GET /health"
+  target    = "integrations/${aws_apigatewayv2_integration.match.id}"
+}
+
 resource "aws_apigatewayv2_route" "match_jobs" {
   api_id    = aws_apigatewayv2_api.match.id
   route_key = "GET /jobs"

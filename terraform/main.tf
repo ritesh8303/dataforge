@@ -97,9 +97,10 @@ module "ba_ingestor" {
   env_vars = {
     BRONZE_BUCKET = module.s3_bronze.bucket_id
   }
+  # memory/timeout raised from 512 MB / 300 s: the BA API pull needs the headroom (matches live).
   layers          = ["arn:aws:lambda:eu-central-1:336392948345:layer:AWSSDKPandas-Python311:12"]
-  memory_size     = 512
-  timeout         = 300
+  memory_size     = 1024
+  timeout         = 900
   enable_schedule = true
   alert_email     = var.alert_email
 }
