@@ -9,5 +9,6 @@ Manuscript folder: `D:\DataForge_Thesis_for_Claude\final_submission\`. The origi
 | 2 Dec | Cover dates set to 1 Nov 2026 – 7 Mar 2027; rater identity, RQ2 script-only, place confirmed | — |
 | 4 Dec | Reference fixes: randomization test primary; nDCG attribution (Burges 2005); Malinowski pages removed; Manning evaluation pages 151–175; Armbrust lakehouse-only; DPR dot product; Garcin for offline/online; de Ruijt fairness; Yin "chain of evidence" removed; new subsection on pooling and LLM judges; 7 references added | `main_before_refcheck.tex`, `ref_before_refcheck.bib`, `paper/ieee_paper_before_refcheck.tex` |
 | 5 Dec | All 48 online references linked ("Available through:", DOI links, access dates); Yin ISBN; `\harvardurl` defined; abbreviations (+IR, BERT, BEIR; −CRM, RCT, UI); 3 figure/table references added; lone subsection promoted; new section 4.2 "Choice of method and alternatives" | `main_before_phase2.tex`, `ref_before_links.bib` |
+| 5 Dec | Operations and data-quality paragraphs (4.3); provenance of semantic scores (4.10); "Silent fallback in the product" (6.6); fourth product implication (7.1); AWS added to abbreviations | `main_before_infra.tex` |
 
-**Current state:** 80 pages, 0 LaTeX errors, 0 bibliography warnings, about 84,900 characters (limit 82,000; to be fixed in Phase 3).
+**Current state:** 81 pages, 0 LaTeX errors, 0 bibliography warnings, about 87,200 characters (limit 82,000; to be fixed in Phase 3).
