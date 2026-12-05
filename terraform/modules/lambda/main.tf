@@ -46,6 +46,14 @@ resource "aws_lambda_function" "this" {
       var.enable_alerts ? { SNS_TOPIC_ARN = aws_sns_topic.alerts[0].arn } : {}
     )
   }
+
+  # Code is deployed by scripts/deploy_lambdas.py, which bundles the pip
+  # dependencies (pydantic etc.) that are gitignored under src/. Terraform's
+  # src-only zip lacks them, so letting Terraform push code breaks the Match API.
+  # Terraform creates the function once and then manages configuration only.
+  lifecycle {
+    ignore_changes = [filename, source_code_hash]
+  }
 }
 
 resource "aws_cloudwatch_log_group" "this" {

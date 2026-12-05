@@ -24,3 +24,22 @@ terraform plan
 
 - `medallion_state_machine_arn` — Step Functions Express
 - `match_function_url` / `match_api_url` — only after `ai.tf` is applied
+
+## Code vs configuration
+
+Terraform creates each Lambda and manages its **configuration** (env vars, memory,
+timeouts, schedules, IAM). It does **not** redeploy code after creation
+(`ignore_changes = [filename, source_code_hash]` in `modules/lambda`).
+
+Deploy code with `py -3 scripts/deploy_lambdas.py`, after installing the Lambda
+dependencies into `src/` (they are gitignored):
+
+```bash
+pip install -r src/requirements.txt --target src --platform manylinux2014_x86_64 \
+  --implementation cp --python-version 3.11 --only-binary=:all: --upgrade
+```
+
+Secrets are read from SSM at runtime (`/dataforge/openai_api_key`,
+`/dataforge/match_api_key`); they are not Terraform variables.
+
+Do not deploy between 20:00 and 22:30 Berlin time — the daily pipeline runs then.
