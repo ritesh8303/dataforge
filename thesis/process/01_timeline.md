@@ -16,3 +16,4 @@
 | 5 Dec 2026 | Decision: Prof. Ahmed's template governs formatting; links, references, abbreviations, method discussion applied | Thesis 80 pages, compiles cleanly |
 | 5 Dec 2026 | Process record created (this folder) | |
 | 5 Dec 2026 | Repository tidied | `docs/thesis` → `thesis/legacy`; manuscript snapshot in `thesis/manuscript`; folder map in `evals/README.md`; v2 scripts kept in place (CI, tests and v3 import them) |
+| 5 Dec 2026 | Provider and key check after the production key was found invalid | v2 and v3 OpenAI results confirmed real; thesis text on operations, data quality and silent fallback added ([13](13_provider_check.md)) |

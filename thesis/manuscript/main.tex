@@ -180,6 +180,7 @@ Author rewrote and verified \tabularnewline
 \noindent\begin{tabular}{@{}p{2.0cm}p{12.2cm}@{}}
 AI & Artificial Intelligence \\
 API & Application Programming Interface \\
+AWS & Amazon Web Services \\
 BA & Bundesagentur f\"ur Arbeit \\
 BEIR & Benchmarking Information Retrieval (zero-shot benchmark) \\
 BERT & Bidirectional Encoder Representations from Transformers \\
@@ -656,6 +657,20 @@ In the frozen snapshot none of the 120 jobs carries these strings, so in practic
 The embedding call cuts its input at 8{,}000 characters; because no stored job text is longer than 4{,}168 characters, this cut never applies.
 Tokenisation keeps two-character tokens such as AI, ML, BI, DE and EN after German character folding (regex \texttt{[a-z0-9\_]\{2,\}}), and the wizard location list includes London.
 
+The platform around the evaluation was made more robust during the thesis period (state on 5 December 2026).
+The OpenAI and Match API keys are now stored only in AWS Systems Manager Parameter Store as encrypted values; the Terraform configuration no longer contains them.
+Terraform manages only the configuration of the Lambda functions, and the code is deployed by a separate script that bundles the Python dependencies.
+If the Match API cannot read its key, it now refuses requests (status code 503) instead of running without authentication.
+Failed pipeline runs in AWS Step Functions are logged as errors, and email alerts are active.
+Jobs API responses are split into pages so that each response stays under the 6~MB limit of AWS Lambda.
+
+Two data-quality signals are shown to users.
+A job counts as stale when it is older than 14 days.
+A job that is stale and also has a dead link is placed in the ``dead'' trust tier, because a dead link is the stronger signal, and the platform reports a breakdown so that the counts add up (on 5 December 2026: 737 stale jobs, of which 710 are in the stale tier and 27 have a dead link).
+Link health is now checked every week by a scheduled GitHub Action.
+Before this change the last check was about two months old and had found 3 dead links; the first weekly check found 32.
+None of these changes affects the evaluation, because it reads frozen snapshots (Section~\ref{sec:datasets}).
+
 \section{Datasets}
 \label{sec:datasets}
 The pilot (103 queries, 96 jobs) is closed.
@@ -865,11 +880,16 @@ Disagreements stayed in the file.
 After feedback on silent visa and remote text, protocol v2.2 says: judge only from the JD; if sponsorship or work mode cannot be verified, mark unclear and grade 0 on that hard constraint.
 
 \section{Model choice, cost, ethics}
+\label{sec:model_cost}
 Semantic method is fixed to OpenAI \texttt{text-embedding-3-small}.
 No provider comparison as an RQ.
 Support note only: live ranking used 170 embedding calls (50 queries and 120 jobs) at about US\$0.00145 logged API cost; RQ3 used 40 enrichment calls.
 That cost corresponds to about 73{,}000 input tokens reported by the API, which is consistent with the roughly 354{,}000 characters of stored job text described in Section~\ref{sec:datasets}.
 The comparison is cheap to repeat; this is not a pricing study.
+All semantic scores in this thesis come from the OpenAI API.
+The product also has a local substitute, called \texttt{local-tfidf}, which is a hashed bag-of-words model and therefore a keyword method.
+The automatic code check of the repository uses it on purpose so that its numbers can be repeated; those numbers are never reported here as semantic results.
+The evaluation script switches this substitute off and stops if any vector comes from another provider; the log of the locked run shows 170 calls, all answered by OpenAI, with no failures.
 A second cloud embedding path stayed out of the main comparison because of API quota limits stated in the approved research proposal.
 
 Ads are public.
@@ -1288,6 +1308,12 @@ Free-form seeker queries may produce a different gap.
 \paragraph{Truncated adverts and post-hoc changes.}
 Most stored descriptions are cut at 4{,}000 or 300 characters (Section~\ref{sec:datasets}), so late constraint lines may be missing for rankers and labels alike, and several implementation details were changed after labelling (Table~\ref{tab:deviations}).
 
+\paragraph{Silent fallback in the product.}
+In late 2026 the OpenAI key stored for the live platform became invalid; the exact date is not known.
+Because the Lambda functions were allowed to fall back to the local keyword model, the product kept running but quietly used keyword matching for embeddings, re-ranking and enrichment, and no alert was raised.
+This does not affect the results reported here, because the evaluation used its own key and stops on any vector that does not come from OpenAI (Section~\ref{sec:model_cost}).
+It does show, however, that a semantic feature can turn into keyword matching without anyone noticing.
+
 \paragraph{Scope.}
 The study uses one frozen snapshot of 120 jobs, one commercial embedding model, ten queries per category and eight uninformative queries.
 It includes no BM25 arm, no multi-provider comparison and no online study.
@@ -1306,11 +1332,12 @@ The label-construction risk is the largest open question: until the hand-changed
 \chapter{Implications and Future Work}
 
 \section{Implications for the product}
-Three practical steps follow from the results.
+Four practical steps follow from the results.
 First, a strong sparse ranker should stay in the serving path, because TF-IDF was best overall.
 Second, the wizard can stay visible as an explainable baseline, although it ranks clearly below both other methods.
 Third, if semantic ranking stays in the interface, language, seniority and visa conditions should be applied as hard filters before dense ranking, and enrichment output should not be treated as ground truth.
 Any such filter needs monitoring and a fallback, because the RQ3 example shows that one wrong field can empty a short list.
+Fourth, any switch from a model to a local substitute must be logged and must trigger an alert, and the interface should say when the substitute is active; otherwise users may receive keyword results that are presented as semantic ones (Section~\ref{sec:validity}).
 
 Interface wording should match the evidence.
 A label such as ``AI best match'' would over-claim on this snapshot; ``keyword list'' and ``semantic exploration'' describe what was measured.

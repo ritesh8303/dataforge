@@ -18,6 +18,7 @@ Thesis: *When Semantic Job Matching Helps, and When It Does Not: A Case Study on
 | [10_thesis_changelog.md](10_thesis_changelog.md) | Changes made to the thesis, bibliography and paper, with backups |
 | [11_open_items.md](11_open_items.md) | What remains and who owns it |
 | [12_ai_assistance_log.md](12_ai_assistance_log.md) | Transparent record of AI tool use (basis for the AI declaration) |
+| [13_provider_check.md](13_provider_check.md) | Check that every OpenAI-based number is real (not a silent local fallback) |
 
 ## Where the artefacts are
 - **Evaluation code:** `evals/v3/` (current) and `evals/*.py` (v2, locked)
