@@ -121,6 +121,8 @@ def llm_fields(job: dict) -> tuple[dict, dict]:
                                {"role": "user", "content": PROMPT + text}]},
             timeout=90,
         )
+        if r.status_code in (401, 403):
+            raise SystemExit(f"OpenAI auth error {r.status_code}: check OPENAI_API_KEY in .env (stopping; nothing written)")
         if r.status_code == 200:
             d = r.json()
             raw = d["choices"][0]["message"]["content"]

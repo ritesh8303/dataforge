@@ -17,3 +17,4 @@
 | 5 Dec 2026 | Process record created (this folder) | |
 | 5 Dec 2026 | Repository tidied | `docs/thesis` → `thesis/legacy`; manuscript snapshot in `thesis/manuscript`; folder map in `evals/README.md`; v2 scripts kept in place (CI, tests and v3 import them) |
 | 5 Dec 2026 | Provider and key check after the production key was found invalid | v2 and v3 OpenAI results confirmed real; thesis text on operations, data quality and silent fallback added ([13](13_provider_check.md)) |
+| 5 Dec 2026 | 401/403 stop fix applied; Chapter 4 rewritten for v3; Chapters 1–3 cut; v3 paper draft; colloquium slides | `main_v3.tex` becomes the working file (Ch 1–7: 73,724 characters); v2 `main.tex` kept unchanged |

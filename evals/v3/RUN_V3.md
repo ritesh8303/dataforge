@@ -19,7 +19,7 @@ pip install numpy scipy requests          # once
 | 5 | **You**: open `evals\data\v3\grading_author_sample.html` and grade **350 pairs** (keys 0–3, then M/N/S). Export the CSV as `evals\data\v3\grades_author.csv`. | **3–4 h** |
 | 6 | **You**: open `field_check_human.html`, fill in 40 adverts, export `fields_human.csv` to `evals\data\v3\`. | 2–3 h |
 | 7 | **Second rater** (a new, independent person): send them `grading_second_sample.html` (150 pairs, a subset of yours) and `RUBRIC_v3.md`. They return `grades_second.csv`. | about 1.5 h for them |
-| 8 | `python -m evals.v3.v3_llm_judge` (**online**). gpt-4o grades all 1,633 pairs blind. The output goes to `llm_hidden\`. **Do not open it** until steps 5 and 7 are exported. If anything fails, run it again (it resumes). | ~15 min, ~$8–11 |
+| 8 | First `python -m evals.v3.v3_llm_judge --test` (one tiny call; proves the key works). Then `python -m evals.v3.v3_llm_judge` (**online**). The script stops at once if the key is rejected (401/403). gpt-4o grades all 1,633 pairs blind. The output goes to `llm_hidden\`. **Do not open it** until steps 5 and 7 are exported. If anything fails, run it again (it resumes). | ~15 min, ~$8–11 |
 | 9 | `python -m evals.v3.v3_import_grades evals\data\v3\llm_hidden\grades_llm.csv --rater llm`<br>`python -m evals.v3.v3_import_grades evals\data\v3\grades_author.csv --rater author`<br>`python -m evals.v3.v3_import_grades evals\data\v3\grades_second.csv --rater second` | seconds |
 | 10 | `python -m evals.v3.v3_evaluate`<br>`python -m evals.v3.v3_rq3 score` | seconds |
 | 11 | Tell Claude "v3 results are ready". | |
