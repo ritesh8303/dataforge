@@ -29,7 +29,6 @@ module "enrichment_lambda" {
     CLASSIFICATION_CACHE_S3   = "s3://${module.s3_gold.bucket_id}/classification_cache.json"
     AI_ENABLED                = "true"
     AI_DAILY_BUDGET_USD       = "5.0"
-    OPENAI_API_KEY            = var.openai_api_key
     OPENAI_COMPLETION_MODEL   = "gpt-4o-mini"
     OPENAI_EMBEDDING_MODEL    = "text-embedding-3-small"
     OPENAI_API_KEY_SSM        = "/dataforge/openai_api_key"
@@ -64,9 +63,8 @@ module "match_api_lambda" {
     MATCH_BUILD_INDEX_ON_MISS = "false"
     MATCH_RATE_LIMIT          = "40"
     CLASSIFICATION_CACHE_S3   = "s3://${module.s3_gold.bucket_id}/classification_cache.json"
-    MATCH_API_KEY             = var.match_api_key
+    MATCH_API_KEY_SSM         = "/dataforge/match_api_key"
     AI_DAILY_BUDGET_USD       = "5.0"
-    OPENAI_API_KEY            = var.openai_api_key
     OPENAI_COMPLETION_MODEL   = "gpt-4o-mini"
     OPENAI_EMBEDDING_MODEL    = "text-embedding-3-small"
     OPENAI_API_KEY_SSM        = "/dataforge/openai_api_key"

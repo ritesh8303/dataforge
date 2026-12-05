@@ -36,12 +36,44 @@ class MatchRequest(BaseModel):
     audience_only: bool = True
 
 
-def _expected_api_key() -> str:
-    return os.environ.get(API_KEY_ENV, "").strip()
+API_KEY_SSM_ENV = "MATCH_API_KEY_SSM"
+_ssm_key_cache: dict[str, str] = {}
+
+
+def _expected_api_key() -> str | None:
+    """Expected X-API-Key: env var first, then SSM SecureString.
+
+    Returns "" only when no key is configured at all (local/dev).
+    Returns None when an SSM parameter is configured but cannot be read, so the
+    API fails closed instead of silently running without authentication.
+    """
+    env_key = os.environ.get(API_KEY_ENV, "").strip()
+    if env_key:
+        return env_key
+    param = os.environ.get(API_KEY_SSM_ENV, "").strip()
+    if not param:
+        return ""
+    if param in _ssm_key_cache:
+        return _ssm_key_cache[param]
+    try:
+        import boto3
+
+        resp = boto3.client(
+            "ssm", region_name=os.environ.get("AWS_DEFAULT_REGION", "eu-central-1")
+        ).get_parameter(Name=param, WithDecryption=True)
+        value = str(resp.get("Parameter", {}).get("Value") or "").strip()
+    except Exception:
+        return None
+    if not value:
+        return None
+    _ssm_key_cache[param] = value
+    return value
 
 
 async def require_api_key(x_api_key: str | None = Header(default=None, alias="X-API-Key")) -> None:
     expected = _expected_api_key()
+    if expected is None:
+        raise HTTPException(status_code=503, detail="API key configuration unavailable")
     if not expected:
         # Local/dev: key optional when unset
         return

@@ -162,3 +162,37 @@ def test_api_key_required(monkeypatch):
         ok = client.get("/jobs", headers={"X-API-Key": "secret-key"})
     assert ok.status_code == 200
     assert ok.json()["count"] >= 1
+
+
+def test_api_key_from_ssm(monkeypatch):
+    from fastapi.testclient import TestClient
+    import api.app as app_mod
+
+    monkeypatch.delenv("MATCH_API_KEY", raising=False)
+    monkeypatch.setenv("MATCH_API_KEY_SSM", "/dataforge/match_api_key")
+    app_mod._ssm_key_cache.clear()
+    fake_ssm = type("S", (), {"get_parameter": lambda self, **kw: {"Parameter": {"Value": "ssm-key"}}})()
+    with patch("boto3.client", return_value=fake_ssm):
+        client = TestClient(app_mod.app)
+        assert client.get("/jobs").status_code == 401
+        with patch("api.app.load_jobs_and_index", return_value=(SAMPLE_JOBS, [])):
+            assert client.get("/jobs", headers={"X-API-Key": "ssm-key"}).status_code == 200
+    app_mod._ssm_key_cache.clear()
+
+
+def test_api_key_fails_closed_when_ssm_unreadable(monkeypatch):
+    from fastapi.testclient import TestClient
+    import api.app as app_mod
+
+    monkeypatch.delenv("MATCH_API_KEY", raising=False)
+    monkeypatch.setenv("MATCH_API_KEY_SSM", "/dataforge/match_api_key")
+    app_mod._ssm_key_cache.clear()
+
+    def boom(*a, **kw):
+        raise RuntimeError("AccessDenied")
+
+    with patch("boto3.client", side_effect=boom):
+        client = TestClient(app_mod.app)
+        r = client.get("/jobs", headers={"X-API-Key": "anything"})
+        assert r.status_code == 503
+    app_mod._ssm_key_cache.clear()

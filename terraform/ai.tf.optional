@@ -50,7 +50,7 @@ module "match_api_lambda" {
     ALLOWED_ORIGIN      = "*"
     AI_ENABLED          = "true"
     INDEX_BUILD_LIMIT   = "200"
-    MATCH_API_KEY       = var.match_api_key
+    MATCH_API_KEY_SSM   = "/dataforge/match_api_key"
     AI_DAILY_BUDGET_USD = "5.0"
   }
   bronze_bucket_arn = module.s3_bronze.arn

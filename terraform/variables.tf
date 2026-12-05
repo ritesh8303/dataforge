@@ -33,19 +33,10 @@ variable "company_careers_config_url" {
   default     = ""
 }
 
-variable "match_api_key" {
-  description = "Shared secret for Match API X-API-Key header (set before enabling ai.tf)"
-  type        = string
-  default     = ""
-  sensitive   = true
-}
-
-variable "openai_api_key" {
-  description = "OpenAI API key for Match / enrichment / ingest-review (prefer SSM in prod)"
-  type        = string
-  default     = ""
-  sensitive   = true
-}
+# Secrets are NOT Terraform variables (a blank default would overwrite live values
+# on apply). Store them in SSM Parameter Store as SecureString instead:
+#   /dataforge/openai_api_key  (read via OPENAI_API_KEY_SSM)
+#   /dataforge/match_api_key   (read via MATCH_API_KEY_SSM; Match API fails closed if unreadable)
 
 variable "enable_sfn_schedule" {
   description = "When true, EventBridge triggers the Silver→Gold Express state machine (default off — keep Lambda crons)"

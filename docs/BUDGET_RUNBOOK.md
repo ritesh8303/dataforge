@@ -24,9 +24,15 @@ aws ssm put-parameter \
   --overwrite \
   --region eu-central-1
 
-# 2) Terraform (openai_api_key optional if SSM is populated)
+# Match API key (Match API refuses requests with 503 if this cannot be read)
+aws ssm put-parameter \
+  --name /dataforge/match_api_key \
+  --type SecureString \
+  --value "$(python -c 'import secrets; print(secrets.token_urlsafe(32))')" \
+  --region eu-central-1
+
+# 2) Terraform — secrets are no longer Terraform variables; Lambdas read them from SSM
 cd terraform
-# set openai_api_key / match_api_key in tfvars OR rely on OPENAI_API_KEY_SSM
 terraform plan
 terraform apply
 

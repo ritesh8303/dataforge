@@ -152,6 +152,10 @@ def _board_breakdown(all_jobs: list[dict], *, run_date: str) -> dict:
     board_new = 0
     trust_tiers: Counter[str] = Counter()
     stale = 0
+    # trust_tier is one label per job and "dead" outranks "stale", so an old job
+    # with a dead link is tier=dead but still is_stale. Track that overlap so
+    # stale_jobs_count == trust_tiers["stale"] + stale_dead_link_count.
+    stale_dead = 0
 
     for j in all_jobs:
         src = str(j.get("source") or "unknown").strip() or "unknown"
@@ -191,6 +195,8 @@ def _board_breakdown(all_jobs: list[dict], *, run_date: str) -> dict:
             trust_tiers[tier] += 1
         if str(j.get("is_stale") or "").lower() in {"1", "true", "yes"}:
             stale += 1
+            if tier == "dead":
+                stale_dead += 1
 
         hay = " ".join(
             str(j.get(k) or "") for k in ("title", "tags", "description", "ai_skills")
@@ -229,6 +235,7 @@ def _board_breakdown(all_jobs: list[dict], *, run_date: str) -> dict:
         "board_new_jobs": board_new,
         "trust_tiers": dict(trust_tiers.most_common()),
         "stale_jobs_count": stale,
+        "stale_dead_link_count": stale_dead,
     }
 
 
@@ -334,6 +341,13 @@ def build_metrics_payload(bucket: str) -> dict:
         ),
         "schema_validation_pass": str(quality.get("schema_validation_pass", "false")).lower() == "true",
     }
+    # Explain how the age-based count relates to the trust tiers (dead outranks stale).
+    if product_board.get("trust_tiers") is not None:
+        data_quality["stale_breakdown"] = {
+            "definition": "jobs older than 14 days; trust tier 'dead' outranks 'stale'",
+            "stale_tier": int((product_board.get("trust_tiers") or {}).get("stale", 0)),
+            "dead_link_and_stale": int(product_board.get("stale_dead_link_count", 0)),
+        }
 
     coverage_funnel = _coverage_funnel(product_jobs, lakehouse_total)
     coverage_funnel["published_active"] = board_total

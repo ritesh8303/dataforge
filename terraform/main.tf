@@ -247,7 +247,6 @@ module "gold_lambda" {
     INGEST_REVIEW_AGENT     = "true"
     INGEST_REVIEW_USE_LLM   = "false"
     INGEST_REVIEW_MAX_LLM   = "0"
-    OPENAI_API_KEY          = var.openai_api_key
     OPENAI_COMPLETION_MODEL = "gpt-4o-mini"
     OPENAI_EMBEDDING_MODEL  = "text-embedding-3-small"
     OPENAI_API_KEY_SSM      = "/dataforge/openai_api_key"
