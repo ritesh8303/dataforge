@@ -1,0 +1,3514 @@
+{
+  "run_at": "2026-12-09T22:39:47.522896+00:00",
+  "dummy": false,
+  "inputs": {
+    "A": "evals\\data\\v3_supervisor\\human\\grades_A_ritesh_2026-12-09.csv",
+    "B": "evals\\data\\v3_supervisor\\human\\grades_B_2026-12-09.csv",
+    "LLM": "evals\\data\\v3_supervisor\\llm_hidden\\grades_llm.csv"
+  },
+  "graded_counts": {
+    "A": 359,
+    "B": 359,
+    "LLM": 359,
+    "reference": 359,
+    "of": 359
+  },
+  "agreement": {
+    "A_vs_B": {
+      "n": 359,
+      "ungradable_either": 0,
+      "kappa_quadratic": 0.3638,
+      "kappa_linear": 0.3563,
+      "exact_agreement": 0.7716,
+      "within_one": 0.7911,
+      "binary_agree_rel_ge2": 0.7911,
+      "confusion_rows_first_cols_second": [
+        [
+          244,
+          0,
+          0,
+          14
+        ],
+        [
+          6,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          0,
+          1
+        ],
+        [
+          57,
+          0,
+          0,
+          33
+        ]
+      ],
+      "kappa_quadratic_ci95": [
+        0.2977,
+        0.4284
+      ],
+      "kappa_linear_ci95": [
+        0.2887,
+        0.4216
+      ],
+      "n_queries": 15
+    },
+    "A_vs_LLM": {
+      "n": 359,
+      "ungradable_either": 0,
+      "kappa_quadratic": 0.3019,
+      "kappa_linear": 0.2316,
+      "exact_agreement": 0.5487,
+      "within_one": 0.7939,
+      "binary_agree_rel_ge2": 0.7911,
+      "confusion_rows_first_cols_second": [
+        [
+          189,
+          67,
+          2,
+          0
+        ],
+        [
+          5,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          36,
+          34,
+          15,
+          5
+        ]
+      ],
+      "kappa_quadratic_ci95": [
+        0.1912,
+        0.4142
+      ],
+      "kappa_linear_ci95": [
+        0.146,
+        0.3143
+      ],
+      "n_queries": 15
+    },
+    "B_vs_LLM": {
+      "n": 359,
+      "ungradable_either": 0,
+      "kappa_quadratic": 0.245,
+      "kappa_linear": 0.1682,
+      "exact_agreement": 0.6017,
+      "within_one": 0.8552,
+      "binary_agree_rel_ge2": 0.8552,
+      "confusion_rows_first_cols_second": [
+        [
+          212,
+          85,
+          12,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          20,
+          19,
+          6,
+          4
+        ]
+      ],
+      "kappa_quadratic_ci95": [
+        0.1178,
+        0.3768
+      ],
+      "kappa_linear_ci95": [
+        0.0763,
+        0.2711
+      ],
+      "n_queries": 15
+    },
+    "REF_vs_LLM": {
+      "n": 359,
+      "ungradable_either": 0,
+      "kappa_quadratic": 0.2803,
+      "kappa_linear": 0.1849,
+      "exact_agreement": 0.624,
+      "within_one": 0.8997,
+      "binary_agree_rel_ge2": 0.8969,
+      "confusion_rows_first_cols_second": [
+        [
+          219,
+          92,
+          12,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          13,
+          10,
+          6,
+          4
+        ]
+      ],
+      "kappa_quadratic_ci95": [
+        0.145,
+        0.4224
+      ],
+      "kappa_linear_ci95": [
+        0.0918,
+        0.2905
+      ],
+      "n_queries": 15
+    }
+  },
+  "agreement_flagged_groups": {
+    "flagged": {
+      "A_vs_B": {
+        "n": 48,
+        "ungradable_either": 0,
+        "kappa_quadratic": 0.7232,
+        "kappa_linear": 0.6601,
+        "exact_agreement": 0.8542,
+        "within_one": 0.9167,
+        "binary_agree_rel_ge2": 0.9167,
+        "confusion_rows_first_cols_second": [
+          [
+            36,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            5
+          ]
+        ],
+        "kappa_quadratic_ci95": [
+          0.4811,
+          0.9573
+        ],
+        "kappa_linear_ci95": [
+          0.4198,
+          0.9085
+        ],
+        "n_queries": 15
+      },
+      "REF_vs_LLM": {
+        "n": 48,
+        "ungradable_either": 0,
+        "kappa_quadratic": 0.5052,
+        "kappa_linear": 0.3271,
+        "exact_agreement": 0.5833,
+        "within_one": 0.9167,
+        "binary_agree_rel_ge2": 0.9167,
+        "confusion_rows_first_cols_second": [
+          [
+            26,
+            15,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            1
+          ]
+        ],
+        "kappa_quadratic_ci95": [
+          0.1978,
+          0.7947
+        ],
+        "kappa_linear_ci95": [
+          0.1096,
+          0.659
+        ],
+        "n_queries": 15
+      }
+    },
+    "not_flagged": {
+      "A_vs_B": {
+        "n": 311,
+        "ungradable_either": 0,
+        "kappa_quadratic": 0.323,
+        "kappa_linear": 0.3189,
+        "exact_agreement": 0.7588,
+        "within_one": 0.7717,
+        "binary_agree_rel_ge2": 0.7717,
+        "confusion_rows_first_cols_second": [
+          [
+            208,
+            0,
+            0,
+            14
+          ],
+          [
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            55,
+            0,
+            0,
+            28
+          ]
+        ],
+        "kappa_quadratic_ci95": [
+          0.2484,
+          0.3816
+        ],
+        "kappa_linear_ci95": [
+          0.2443,
+          0.3757
+        ],
+        "n_queries": 15
+      },
+      "REF_vs_LLM": {
+        "n": 311,
+        "ungradable_either": 0,
+        "kappa_quadratic": 0.2398,
+        "kappa_linear": 0.1569,
+        "exact_agreement": 0.6302,
+        "within_one": 0.8971,
+        "binary_agree_rel_ge2": 0.8939,
+        "confusion_rows_first_cols_second": [
+          [
+            193,
+            77,
+            11,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            13,
+            7,
+            5,
+            3
+          ]
+        ],
+        "kappa_quadratic_ci95": [
+          0.0744,
+          0.3949
+        ],
+        "kappa_linear_ci95": [
+          0.0491,
+          0.2709
+        ],
+        "n_queries": 15
+      }
+    }
+  },
+  "agreement_by_category_exploratory": {
+    "language": {
+      "A_vs_B": {
+        "n": 73,
+        "ungradable_either": 0,
+        "kappa_quadratic": 0.3175,
+        "kappa_linear": 0.3129,
+        "exact_agreement": 0.6986,
+        "within_one": 0.7123,
+        "binary_agree_rel_ge2": 0.7123,
+        "confusion_rows_first_cols_second": [
+          [
+            42,
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            18,
+            0,
+            0,
+            9
+          ]
+        ],
+        "kappa_quadratic_ci95": [
+          0.2058,
+          0.3644
+        ],
+        "kappa_linear_ci95": [
+          0.1935,
+          0.3644
+        ],
+        "n_queries": 3
+      },
+      "REF_vs_LLM": {
+        "n": 73,
+        "ungradable_either": 0,
+        "kappa_quadratic": 0.2351,
+        "kappa_linear": 0.1441,
+        "exact_agreement": 0.4384,
+        "within_one": 0.8356,
+        "binary_agree_rel_ge2": 0.8356,
+        "confusion_rows_first_cols_second": [
+          [
+            31,
+            27,
+            5,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            4,
+            2,
+            1
+          ]
+        ],
+        "kappa_quadratic_ci95": [
+          -0.0021,
+          0.6779
+        ],
+        "kappa_linear_ci95": [
+          -0.0011,
+          0.5033
+        ],
+        "n_queries": 3
+      }
+    },
+    "location": {
+      "A_vs_B": {
+        "n": 70,
+        "ungradable_either": 0,
+        "kappa_quadratic": 0.4046,
+        "kappa_linear": 0.401,
+        "exact_agreement": 0.7714,
+        "within_one": 0.7857,
+        "binary_agree_rel_ge2": 0.7857,
+        "confusion_rows_first_cols_second": [
+          [
+            45,
+            0,
+            0,
+            5
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0,
+            9
+          ]
+        ],
+        "kappa_quadratic_ci95": [
+          0.2062,
+          0.5946
+        ],
+        "kappa_linear_ci95": [
+          0.2004,
+          0.5946
+        ],
+        "n_queries": 3
+      },
+      "REF_vs_LLM": {
+        "n": 70,
+        "ungradable_either": 0,
+        "kappa_quadratic": 0.4022,
+        "kappa_linear": 0.3057,
+        "exact_agreement": 0.7571,
+        "within_one": 0.9,
+        "binary_agree_rel_ge2": 0.9,
+        "confusion_rows_first_cols_second": [
+          [
+            53,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            4,
+            2,
+            0
+          ]
+        ],
+        "kappa_quadratic_ci95": [
+          0.1389,
+          0.6746
+        ],
+        "kappa_linear_ci95": [
+          0.1316,
+          0.4578
+        ],
+        "n_queries": 3
+      }
+    },
+    "seniority": {
+      "A_vs_B": {
+        "n": 70,
+        "ungradable_either": 0,
+        "kappa_quadratic": 0.3501,
+        "kappa_linear": 0.3444,
+        "exact_agreement": 0.7286,
+        "within_one": 0.7429,
+        "binary_agree_rel_ge2": 0.7429,
+        "confusion_rows_first_cols_second": [
+          [
+            42,
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            0,
+            0,
+            9
+          ]
+        ],
+        "kappa_quadratic_ci95": [
+          0.0,
+          0.4076
+        ],
+        "kappa_linear_ci95": [
+          0.0,
+          0.3995
+        ],
+        "n_queries": 3
+      },
+      "REF_vs_LLM": {
+        "n": 70,
+        "ungradable_either": 0,
+        "kappa_quadratic": 0.1617,
+        "kappa_linear": 0.0955,
+        "exact_agreement": 0.3857,
+        "within_one": 0.8857,
+        "binary_agree_rel_ge2": 0.8857,
+        "confusion_rows_first_cols_second": [
+          [
+            25,
+            34,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            2
+          ]
+        ],
+        "kappa_quadratic_ci95": [
+          0.0,
+          0.2791
+        ],
+        "kappa_linear_ci95": [
+          0.0,
+          0.1905
+        ],
+        "n_queries": 3
+      }
+    },
+    "skills": {
+      "A_vs_B": {
+        "n": 70,
+        "ungradable_either": 0,
+        "kappa_quadratic": 0.277,
+        "kappa_linear": 0.2653,
+        "exact_agreement": 0.6857,
+        "within_one": 0.7286,
+        "binary_agree_rel_ge2": 0.7286,
+        "confusion_rows_first_cols_second": [
+          [
+            42,
+            0,
+            0,
+            3
+          ],
+          [
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            14,
+            0,
+            0,
+            6
+          ]
+        ],
+        "kappa_quadratic_ci95": [
+          0.115,
+          0.33
+        ],
+        "kappa_linear_ci95": [
+          0.0942,
+          0.3161
+        ],
+        "n_queries": 3
+      },
+      "REF_vs_LLM": {
+        "n": 70,
+        "ungradable_either": 0,
+        "kappa_quadratic": 0.2841,
+        "kappa_linear": 0.2202,
+        "exact_agreement": 0.6714,
+        "within_one": 0.8857,
+        "binary_agree_rel_ge2": 0.8714,
+        "confusion_rows_first_cols_second": [
+          [
+            45,
+            13,
+            4,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            1,
+            1
+          ]
+        ],
+        "kappa_quadratic_ci95": [
+          0.1135,
+          0.4028
+        ],
+        "kappa_linear_ci95": [
+          0.1064,
+          0.3062
+        ],
+        "n_queries": 3
+      }
+    },
+    "visa": {
+      "A_vs_B": {
+        "n": 76,
+        "ungradable_either": 0,
+        "kappa_quadratic": 0.0,
+        "kappa_linear": 0.0,
+        "exact_agreement": 0.9605,
+        "within_one": 0.9737,
+        "binary_agree_rel_ge2": 0.9737,
+        "confusion_rows_first_cols_second": [
+          [
+            73,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ]
+        ],
+        "kappa_quadratic_ci95": [
+          0.0,
+          0.0
+        ],
+        "kappa_linear_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_queries": 3
+      },
+      "REF_vs_LLM": {
+        "n": 76,
+        "ungradable_either": 0,
+        "kappa_quadratic": 0.0,
+        "kappa_linear": 0.0,
+        "exact_agreement": 0.8553,
+        "within_one": 0.9868,
+        "binary_agree_rel_ge2": 0.9868,
+        "confusion_rows_first_cols_second": [
+          [
+            65,
+            10,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "kappa_quadratic_ci95": [
+          0.0,
+          0.0
+        ],
+        "kappa_linear_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_queries": 3
+      }
+    }
+  },
+  "disagreements": {
+    "A_vs_B": 82
+  },
+  "scores": {
+    "human_reference": {
+      "queries_scored": 11,
+      "queries_skipped_incomplete": [],
+      "queries_excluded_nothing_relevant": [
+        "v3_seniority_10",
+        "v3_visa_03",
+        "v3_visa_07",
+        "v3_visa_10"
+      ],
+      "means": {
+        "ndcg10": {
+          "wizard": {
+            "mean": 0.3515,
+            "ci95": [
+              0.2108,
+              0.4997
+            ]
+          },
+          "tfidf": {
+            "mean": 0.3523,
+            "ci95": [
+              0.2226,
+              0.4871
+            ]
+          },
+          "semantic": {
+            "mean": 0.5214,
+            "ci95": [
+              0.3546,
+              0.6811
+            ]
+          }
+        },
+        "p5": {
+          "wizard": {
+            "mean": 0.1818,
+            "ci95": [
+              0.0545,
+              0.3091
+            ]
+          },
+          "tfidf": {
+            "mean": 0.1818,
+            "ci95": [
+              0.1091,
+              0.2727
+            ]
+          },
+          "semantic": {
+            "mean": 0.2545,
+            "ci95": [
+              0.1273,
+              0.3818
+            ]
+          }
+        },
+        "p10": {
+          "wizard": {
+            "mean": 0.1273,
+            "ci95": [
+              0.0727,
+              0.1818
+            ]
+          },
+          "tfidf": {
+            "mean": 0.1545,
+            "ci95": [
+              0.0818,
+              0.2273
+            ]
+          },
+          "semantic": {
+            "mean": 0.1909,
+            "ci95": [
+              0.1182,
+              0.2636
+            ]
+          }
+        },
+        "mean_grade10": {
+          "wizard": {
+            "mean": 0.3909,
+            "ci95": [
+              0.2273,
+              0.5545
+            ]
+          },
+          "tfidf": {
+            "mean": 0.4727,
+            "ci95": [
+              0.2636,
+              0.6909
+            ]
+          },
+          "semantic": {
+            "mean": 0.5636,
+            "ci95": [
+              0.3545,
+              0.7727
+            ]
+          }
+        }
+      },
+      "tests": {
+        "ndcg10": {
+          "semantic-wizard": {
+            "mean_diff": 0.1699,
+            "ci95": [
+              -0.1018,
+              0.436
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              7,
+              4,
+              0
+            ],
+            "randomization_p": 0.26596,
+            "randomization_p_bonferroni3": 0.79787,
+            "wilcoxon_p_secondary": 0.41309
+          },
+          "semantic-tfidf": {
+            "mean_diff": 0.1691,
+            "ci95": [
+              -0.0246,
+              0.3803
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              8,
+              3,
+              0
+            ],
+            "randomization_p": 0.16025,
+            "randomization_p_bonferroni3": 0.48075,
+            "wilcoxon_p_secondary": 0.12305
+          },
+          "wizard-tfidf": {
+            "mean_diff": -0.0008,
+            "ci95": [
+              -0.1558,
+              0.1583
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              4,
+              3,
+              4
+            ],
+            "randomization_p": 1.0,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 1.0
+          }
+        },
+        "p5": {
+          "semantic-wizard": {
+            "mean_diff": 0.0727,
+            "ci95": [
+              -0.1091,
+              0.2364
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              6,
+              2,
+              3
+            ],
+            "randomization_p": 0.55626,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.35938
+          },
+          "semantic-tfidf": {
+            "mean_diff": 0.0727,
+            "ci95": [
+              -0.0182,
+              0.1636
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              4,
+              1,
+              6
+            ],
+            "randomization_p": 0.31268,
+            "randomization_p_bonferroni3": 0.93803,
+            "wilcoxon_p_secondary": 0.3125
+          },
+          "wizard-tfidf": {
+            "mean_diff": -0.0,
+            "ci95": [
+              -0.0909,
+              0.1091
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              2,
+              3,
+              6
+            ],
+            "randomization_p": 1.0,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 1.0
+          }
+        },
+        "p10": {
+          "semantic-wizard": {
+            "mean_diff": 0.0636,
+            "ci95": [
+              -0.0273,
+              0.1455
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              6,
+              2,
+              3
+            ],
+            "randomization_p": 0.24159,
+            "randomization_p_bonferroni3": 0.72476,
+            "wilcoxon_p_secondary": 0.21094
+          },
+          "semantic-tfidf": {
+            "mean_diff": 0.0364,
+            "ci95": [
+              -0.0273,
+              0.1091
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              4,
+              2,
+              5
+            ],
+            "randomization_p": 0.50035,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.5625
+          },
+          "wizard-tfidf": {
+            "mean_diff": -0.0273,
+            "ci95": [
+              -0.1,
+              0.0364
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              2,
+              4,
+              5
+            ],
+            "randomization_p": 0.65491,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.65625
+          }
+        },
+        "mean_grade10": {
+          "semantic-wizard": {
+            "mean_diff": 0.1727,
+            "ci95": [
+              -0.0818,
+              0.4182
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              6,
+              3,
+              2
+            ],
+            "randomization_p": 0.24159,
+            "randomization_p_bonferroni3": 0.72476,
+            "wilcoxon_p_secondary": 0.25781
+          },
+          "semantic-tfidf": {
+            "mean_diff": 0.0909,
+            "ci95": [
+              -0.0818,
+              0.3091
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              4,
+              3,
+              4
+            ],
+            "randomization_p": 0.50035,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.5625
+          },
+          "wizard-tfidf": {
+            "mean_diff": -0.0818,
+            "ci95": [
+              -0.3,
+              0.1091
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              2,
+              4,
+              5
+            ],
+            "randomization_p": 0.65491,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.53125
+          }
+        }
+      },
+      "per_query": {
+        "v3_language_07": {
+          "category": "language",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.09803928583135703,
+            "p5": 0.0,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          },
+          "tfidf": {
+            "ndcg10": 0.5055422022170859,
+            "p5": 0.2,
+            "p10": 0.4,
+            "mean_grade10": 1.2
+          },
+          "semantic": {
+            "ndcg10": 0.6164336326286644,
+            "p5": 0.6,
+            "p10": 0.3,
+            "mean_grade10": 0.9
+          }
+        },
+        "v3_language_08": {
+          "category": "language",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          },
+          "tfidf": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          },
+          "semantic": {
+            "ndcg10": 0.47162765245672045,
+            "p5": 0.0,
+            "p10": 0.3,
+            "mean_grade10": 0.9
+          }
+        },
+        "v3_language_09": {
+          "category": "language",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          },
+          "tfidf": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          },
+          "semantic": {
+            "ndcg10": 1.0,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          }
+        },
+        "v3_location_01": {
+          "category": "location",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.21840743681816416,
+            "p5": 0.0,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          },
+          "tfidf": {
+            "ndcg10": 0.4413074093566386,
+            "p5": 0.2,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "semantic": {
+            "ndcg10": 0.6131471927654584,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          }
+        },
+        "v3_location_05": {
+          "category": "location",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.3044671974905181,
+            "p5": 0.0,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "tfidf": {
+            "ndcg10": 0.23463936301137825,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          },
+          "semantic": {
+            "ndcg10": 0.4692787260227565,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          }
+        },
+        "v3_location_09": {
+          "category": "location",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.5413996682199069,
+            "p5": 0.4,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "tfidf": {
+            "ndcg10": 0.2912787306414825,
+            "p5": 0.2,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "semantic": {
+            "ndcg10": 0.30803516634498607,
+            "p5": 0.2,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          }
+        },
+        "v3_seniority_03": {
+          "category": "seniority",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.27727342735504823,
+            "p5": 0.4,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "tfidf": {
+            "ndcg10": 0.6601396023754074,
+            "p5": 0.4,
+            "p10": 0.3,
+            "mean_grade10": 0.9
+          },
+          "semantic": {
+            "ndcg10": 0.7682972668889274,
+            "p5": 0.4,
+            "p10": 0.4,
+            "mean_grade10": 1.2
+          }
+        },
+        "v3_seniority_07": {
+          "category": "seniority",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.75369761125927,
+            "p5": 0.6,
+            "p10": 0.3,
+            "mean_grade10": 0.9
+          },
+          "tfidf": {
+            "ndcg10": 0.16812753627111748,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          },
+          "semantic": {
+            "ndcg10": 0.13905617951077562,
+            "p5": 0.0,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          }
+        },
+        "v3_skills_01": {
+          "category": "skills",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.5,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.1
+          },
+          "tfidf": {
+            "ndcg10": 0.5,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.1
+          },
+          "semantic": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          }
+        },
+        "v3_skills_05": {
+          "category": "skills",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.4692787260227565,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          },
+          "tfidf": {
+            "ndcg10": 0.370291336443826,
+            "p5": 0.2,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "semantic": {
+            "ndcg10": 0.6713860725233041,
+            "p5": 0.4,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          }
+        },
+        "v3_skills_09": {
+          "category": "skills",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.7043515158965542,
+            "p5": 0.4,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "tfidf": {
+            "ndcg10": 0.7043515158965542,
+            "p5": 0.4,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "semantic": {
+            "ndcg10": 0.6786546300057287,
+            "p5": 0.6,
+            "p10": 0.3,
+            "mean_grade10": 0.8
+          }
+        }
+      }
+    },
+    "llm": {
+      "queries_scored": 14,
+      "queries_skipped_incomplete": [],
+      "queries_excluded_nothing_relevant": [
+        "v3_visa_07"
+      ],
+      "means": {
+        "ndcg10": {
+          "wizard": {
+            "mean": 0.4134,
+            "ci95": [
+              0.2806,
+              0.5575
+            ]
+          },
+          "tfidf": {
+            "mean": 0.3737,
+            "ci95": [
+              0.2948,
+              0.4622
+            ]
+          },
+          "semantic": {
+            "mean": 0.4683,
+            "ci95": [
+              0.3485,
+              0.5793
+            ]
+          }
+        },
+        "p5": {
+          "wizard": {
+            "mean": 0.1,
+            "ci95": [
+              0.0,
+              0.2286
+            ]
+          },
+          "tfidf": {
+            "mean": 0.1429,
+            "ci95": [
+              0.0429,
+              0.2714
+            ]
+          },
+          "semantic": {
+            "mean": 0.1,
+            "ci95": [
+              0.0429,
+              0.1714
+            ]
+          }
+        },
+        "p10": {
+          "wizard": {
+            "mean": 0.0786,
+            "ci95": [
+              0.0286,
+              0.1429
+            ]
+          },
+          "tfidf": {
+            "mean": 0.0929,
+            "ci95": [
+              0.0286,
+              0.1786
+            ]
+          },
+          "semantic": {
+            "mean": 0.0857,
+            "ci95": [
+              0.0429,
+              0.1429
+            ]
+          }
+        },
+        "mean_grade10": {
+          "wizard": {
+            "mean": 0.5143,
+            "ci95": [
+              0.3286,
+              0.7214
+            ]
+          },
+          "tfidf": {
+            "mean": 0.4643,
+            "ci95": [
+              0.3143,
+              0.65
+            ]
+          },
+          "semantic": {
+            "mean": 0.55,
+            "ci95": [
+              0.3714,
+              0.7286
+            ]
+          }
+        }
+      },
+      "tests": {
+        "ndcg10": {
+          "semantic-wizard": {
+            "mean_diff": 0.0549,
+            "ci95": [
+              -0.1254,
+              0.2139
+            ],
+            "n": 14,
+            "wins_losses_ties": [
+              7,
+              7,
+              0
+            ],
+            "randomization_p": 0.54094,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.53006
+          },
+          "semantic-tfidf": {
+            "mean_diff": 0.0946,
+            "ci95": [
+              -0.0306,
+              0.2087
+            ],
+            "n": 14,
+            "wins_losses_ties": [
+              8,
+              6,
+              0
+            ],
+            "randomization_p": 0.15279,
+            "randomization_p_bonferroni3": 0.45837,
+            "wilcoxon_p_secondary": 0.15308
+          },
+          "wizard-tfidf": {
+            "mean_diff": 0.0397,
+            "ci95": [
+              -0.0553,
+              0.1313
+            ],
+            "n": 14,
+            "wins_losses_ties": [
+              8,
+              5,
+              1
+            ],
+            "randomization_p": 0.42687,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.45483
+          }
+        },
+        "p5": {
+          "semantic-wizard": {
+            "mean_diff": 0.0,
+            "ci95": [
+              -0.1,
+              0.0857
+            ],
+            "n": 14,
+            "wins_losses_ties": [
+              4,
+              3,
+              7
+            ],
+            "randomization_p": 1.0,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 1.0
+          },
+          "semantic-tfidf": {
+            "mean_diff": -0.0429,
+            "ci95": [
+              -0.1571,
+              0.0429
+            ],
+            "n": 14,
+            "wins_losses_ties": [
+              2,
+              3,
+              9
+            ],
+            "randomization_p": 0.6864,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.8125
+          },
+          "wizard-tfidf": {
+            "mean_diff": -0.0429,
+            "ci95": [
+              -0.1286,
+              0.0286
+            ],
+            "n": 14,
+            "wins_losses_ties": [
+              2,
+              4,
+              8
+            ],
+            "randomization_p": 0.53439,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.65625
+          }
+        },
+        "p10": {
+          "semantic-wizard": {
+            "mean_diff": 0.0071,
+            "ci95": [
+              -0.0357,
+              0.0643
+            ],
+            "n": 14,
+            "wins_losses_ties": [
+              2,
+              3,
+              9
+            ],
+            "randomization_p": 1.0,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 1.0
+          },
+          "semantic-tfidf": {
+            "mean_diff": -0.0071,
+            "ci95": [
+              -0.0643,
+              0.0429
+            ],
+            "n": 14,
+            "wins_losses_ties": [
+              3,
+              3,
+              8
+            ],
+            "randomization_p": 1.0,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.8125
+          },
+          "wizard-tfidf": {
+            "mean_diff": -0.0143,
+            "ci95": [
+              -0.0643,
+              0.0286
+            ],
+            "n": 14,
+            "wins_losses_ties": [
+              3,
+              4,
+              7
+            ],
+            "randomization_p": 0.76689,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 1.0
+          }
+        },
+        "mean_grade10": {
+          "semantic-wizard": {
+            "mean_diff": 0.0357,
+            "ci95": [
+              -0.1286,
+              0.2214
+            ],
+            "n": 14,
+            "wins_losses_ties": [
+              6,
+              6,
+              2
+            ],
+            "randomization_p": 0.78128,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 1.0
+          },
+          "semantic-tfidf": {
+            "mean_diff": 0.0857,
+            "ci95": [
+              -0.0571,
+              0.2214
+            ],
+            "n": 14,
+            "wins_losses_ties": [
+              5,
+              4,
+              5
+            ],
+            "randomization_p": 0.31834,
+            "randomization_p_bonferroni3": 0.95501,
+            "wilcoxon_p_secondary": 0.25
+          },
+          "wizard-tfidf": {
+            "mean_diff": 0.05,
+            "ci95": [
+              -0.0429,
+              0.1357
+            ],
+            "n": 14,
+            "wins_losses_ties": [
+              7,
+              3,
+              4
+            ],
+            "randomization_p": 0.3608,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.26758
+          }
+        }
+      },
+      "per_query": {
+        "v3_language_07": {
+          "category": "language",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.21688627268988664,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.5
+          },
+          "tfidf": {
+            "ndcg10": 0.4476822355760357,
+            "p5": 0.2,
+            "p10": 0.2,
+            "mean_grade10": 0.7
+          },
+          "semantic": {
+            "ndcg10": 0.4876386763362243,
+            "p5": 0.0,
+            "p10": 0.1,
+            "mean_grade10": 0.9
+          }
+        },
+        "v3_language_08": {
+          "category": "language",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.027288128640623938,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.1
+          },
+          "tfidf": {
+            "ndcg10": 0.2950826106817245,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.4
+          },
+          "semantic": {
+            "ndcg10": 0.6154932732686637,
+            "p5": 0.2,
+            "p10": 0.3,
+            "mean_grade10": 1.0
+          }
+        },
+        "v3_language_09": {
+          "category": "language",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.6256825202915455,
+            "p5": 0.2,
+            "p10": 0.2,
+            "mean_grade10": 1.2
+          },
+          "tfidf": {
+            "ndcg10": 0.5413199037958849,
+            "p5": 0.6,
+            "p10": 0.3,
+            "mean_grade10": 1.0
+          },
+          "semantic": {
+            "ndcg10": 0.35342321261234727,
+            "p5": 0.0,
+            "p10": 0.1,
+            "mean_grade10": 1.0
+          }
+        },
+        "v3_location_01": {
+          "category": "location",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.4670163334964693,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.4
+          },
+          "tfidf": {
+            "ndcg10": 0.24410763567406352,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.2
+          },
+          "semantic": {
+            "ndcg10": 0.44615333764087994,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.2
+          }
+        },
+        "v3_location_05": {
+          "category": "location",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.2648055321015951,
+            "p5": 0.0,
+            "p10": 0.1,
+            "mean_grade10": 0.4
+          },
+          "tfidf": {
+            "ndcg10": 0.26758002161127076,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          },
+          "semantic": {
+            "ndcg10": 0.6224782831465249,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.6
+          }
+        },
+        "v3_location_09": {
+          "category": "location",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.38685280723454163,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.1
+          },
+          "tfidf": {
+            "ndcg10": 0.31546487678572877,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.1
+          },
+          "semantic": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          }
+        },
+        "v3_seniority_03": {
+          "category": "seniority",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.19857706192651367,
+            "p5": 0.0,
+            "p10": 0.1,
+            "mean_grade10": 0.5
+          },
+          "tfidf": {
+            "ndcg10": 0.11466044477654973,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.3
+          },
+          "semantic": {
+            "ndcg10": 0.49952828146767886,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.7
+          }
+        },
+        "v3_seniority_07": {
+          "category": "seniority",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.7837689320155775,
+            "p5": 0.4,
+            "p10": 0.2,
+            "mean_grade10": 0.9
+          },
+          "tfidf": {
+            "ndcg10": 0.3879303618748075,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.7
+          },
+          "semantic": {
+            "ndcg10": 0.24476851299280628,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.5
+          }
+        },
+        "v3_seniority_10": {
+          "category": "seniority",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.7951657524814091,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.8
+          },
+          "tfidf": {
+            "ndcg10": 0.5957616317188125,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.5
+          },
+          "semantic": {
+            "ndcg10": 1.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 1.0
+          }
+        },
+        "v3_skills_01": {
+          "category": "skills",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.26761938846816513,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.2
+          },
+          "tfidf": {
+            "ndcg10": 0.26761938846816513,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.2
+          },
+          "semantic": {
+            "ndcg10": 0.48522855511632257,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.2
+          }
+        },
+        "v3_skills_05": {
+          "category": "skills",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.8373429082998182,
+            "p5": 0.8,
+            "p10": 0.4,
+            "mean_grade10": 1.2
+          },
+          "tfidf": {
+            "ndcg10": 0.6755508170214206,
+            "p5": 0.6,
+            "p10": 0.5,
+            "mean_grade10": 1.2
+          },
+          "semantic": {
+            "ndcg10": 0.6375389234966035,
+            "p5": 0.4,
+            "p10": 0.3,
+            "mean_grade10": 0.8
+          }
+        },
+        "v3_skills_09": {
+          "category": "skills",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.47912593929448855,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.3
+          },
+          "tfidf": {
+            "ndcg10": 0.48488457017441744,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.3
+          },
+          "semantic": {
+            "ndcg10": 0.42924861640074785,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.3
+          }
+        },
+        "v3_visa_03": {
+          "category": "visa",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.4374993725606608,
+            "p5": 0.0,
+            "p10": 0.1,
+            "mean_grade10": 0.6
+          },
+          "tfidf": {
+            "ndcg10": 0.41011146180454844,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.5
+          },
+          "semantic": {
+            "ndcg10": 0.34837067605611277,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.4
+          }
+        },
+        "v3_visa_10": {
+          "category": "visa",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          },
+          "tfidf": {
+            "ndcg10": 0.18457569677956817,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.1
+          },
+          "semantic": {
+            "ndcg10": 0.38685280723454163,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.1
+          }
+        }
+      }
+    },
+    "A_only": {
+      "queries_scored": 15,
+      "queries_skipped_incomplete": [],
+      "queries_excluded_nothing_relevant": [],
+      "means": {
+        "ndcg10": {
+          "wizard": {
+            "mean": 0.3713,
+            "ci95": [
+              0.2692,
+              0.479
+            ]
+          },
+          "tfidf": {
+            "mean": 0.4084,
+            "ci95": [
+              0.2625,
+              0.5512
+            ]
+          },
+          "semantic": {
+            "mean": 0.4244,
+            "ci95": [
+              0.3064,
+              0.5329
+            ]
+          }
+        },
+        "p5": {
+          "wizard": {
+            "mean": 0.32,
+            "ci95": [
+              0.1467,
+              0.5067
+            ]
+          },
+          "tfidf": {
+            "mean": 0.4267,
+            "ci95": [
+              0.2667,
+              0.5867
+            ]
+          },
+          "semantic": {
+            "mean": 0.3467,
+            "ci95": [
+              0.2133,
+              0.4933
+            ]
+          }
+        },
+        "p10": {
+          "wizard": {
+            "mean": 0.2467,
+            "ci95": [
+              0.1465,
+              0.3533
+            ]
+          },
+          "tfidf": {
+            "mean": 0.3267,
+            "ci95": [
+              0.1933,
+              0.4667
+            ]
+          },
+          "semantic": {
+            "mean": 0.3267,
+            "ci95": [
+              0.2133,
+              0.44
+            ]
+          }
+        },
+        "mean_grade10": {
+          "wizard": {
+            "mean": 0.7467,
+            "ci95": [
+              0.4598,
+              1.0535
+            ]
+          },
+          "tfidf": {
+            "mean": 0.9933,
+            "ci95": [
+              0.6,
+              1.4068
+            ]
+          },
+          "semantic": {
+            "mean": 0.9933,
+            "ci95": [
+              0.6667,
+              1.3133
+            ]
+          }
+        }
+      },
+      "tests": {
+        "ndcg10": {
+          "semantic-wizard": {
+            "mean_diff": 0.0531,
+            "ci95": [
+              -0.1019,
+              0.2165
+            ],
+            "n": 15,
+            "wins_losses_ties": [
+              8,
+              7,
+              0
+            ],
+            "randomization_p": 0.53771,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.63867
+          },
+          "semantic-tfidf": {
+            "mean_diff": 0.016,
+            "ci95": [
+              -0.0875,
+              0.1229
+            ],
+            "n": 15,
+            "wins_losses_ties": [
+              5,
+              7,
+              3
+            ],
+            "randomization_p": 0.77979,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.90967
+          },
+          "wizard-tfidf": {
+            "mean_diff": -0.0371,
+            "ci95": [
+              -0.168,
+              0.0935
+            ],
+            "n": 15,
+            "wins_losses_ties": [
+              5,
+              9,
+              1
+            ],
+            "randomization_p": 0.60952,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.58301
+          }
+        },
+        "p5": {
+          "semantic-wizard": {
+            "mean_diff": 0.0267,
+            "ci95": [
+              -0.107,
+              0.16
+            ],
+            "n": 15,
+            "wins_losses_ties": [
+              5,
+              5,
+              5
+            ],
+            "randomization_p": 0.86088,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.58203
+          },
+          "semantic-tfidf": {
+            "mean_diff": -0.08,
+            "ci95": [
+              -0.1733,
+              0.0133
+            ],
+            "n": 15,
+            "wins_losses_ties": [
+              2,
+              6,
+              7
+            ],
+            "randomization_p": 0.18709,
+            "randomization_p_bonferroni3": 0.56126,
+            "wilcoxon_p_secondary": 0.1875
+          },
+          "wizard-tfidf": {
+            "mean_diff": -0.1067,
+            "ci95": [
+              -0.24,
+              0.0133
+            ],
+            "n": 15,
+            "wins_losses_ties": [
+              4,
+              7,
+              4
+            ],
+            "randomization_p": 0.19209,
+            "randomization_p_bonferroni3": 0.57626,
+            "wilcoxon_p_secondary": 0.14062
+          }
+        },
+        "p10": {
+          "semantic-wizard": {
+            "mean_diff": 0.08,
+            "ci95": [
+              -0.0067,
+              0.18
+            ],
+            "n": 15,
+            "wins_losses_ties": [
+              7,
+              4,
+              4
+            ],
+            "randomization_p": 0.19436,
+            "randomization_p_bonferroni3": 0.58307,
+            "wilcoxon_p_secondary": 0.16992
+          },
+          "semantic-tfidf": {
+            "mean_diff": 0.0,
+            "ci95": [
+              -0.0733,
+              0.0867
+            ],
+            "n": 15,
+            "wins_losses_ties": [
+              4,
+              7,
+              4
+            ],
+            "randomization_p": 1.0,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.85254
+          },
+          "wizard-tfidf": {
+            "mean_diff": -0.08,
+            "ci95": [
+              -0.14,
+              -0.0133
+            ],
+            "n": 15,
+            "wins_losses_ties": [
+              3,
+              10,
+              2
+            ],
+            "randomization_p": 0.06361,
+            "randomization_p_bonferroni3": 0.19083,
+            "wilcoxon_p_secondary": 0.09229
+          }
+        },
+        "mean_grade10": {
+          "semantic-wizard": {
+            "mean_diff": 0.2467,
+            "ci95": [
+              -0.0133,
+              0.5333
+            ],
+            "n": 15,
+            "wins_losses_ties": [
+              9,
+              5,
+              1
+            ],
+            "randomization_p": 0.14861,
+            "randomization_p_bonferroni3": 0.44583,
+            "wilcoxon_p_secondary": 0.20895
+          },
+          "semantic-tfidf": {
+            "mean_diff": -0.0,
+            "ci95": [
+              -0.2335,
+              0.2668
+            ],
+            "n": 15,
+            "wins_losses_ties": [
+              4,
+              7,
+              4
+            ],
+            "randomization_p": 1.0,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.91797
+          },
+          "wizard-tfidf": {
+            "mean_diff": -0.2467,
+            "ci95": [
+              -0.4335,
+              -0.04
+            ],
+            "n": 15,
+            "wins_losses_ties": [
+              4,
+              10,
+              1
+            ],
+            "randomization_p": 0.04452,
+            "randomization_p_bonferroni3": 0.13356,
+            "wilcoxon_p_secondary": 0.02996
+          }
+        }
+      },
+      "per_query": {
+        "v3_language_07": {
+          "category": "language",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.5045411175298192,
+            "p5": 0.4,
+            "p10": 0.5,
+            "mean_grade10": 1.5
+          },
+          "tfidf": {
+            "ndcg10": 0.7162874455029681,
+            "p5": 0.8,
+            "p10": 0.8,
+            "mean_grade10": 2.4
+          },
+          "semantic": {
+            "ndcg10": 0.7421246259355073,
+            "p5": 0.8,
+            "p10": 0.7,
+            "mean_grade10": 2.1
+          }
+        },
+        "v3_language_08": {
+          "category": "language",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.2529427027676571,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          },
+          "tfidf": {
+            "ndcg10": 0.4269376381202011,
+            "p5": 0.4,
+            "p10": 0.3,
+            "mean_grade10": 0.9
+          },
+          "semantic": {
+            "ndcg10": 0.6564116633996522,
+            "p5": 0.2,
+            "p10": 0.6,
+            "mean_grade10": 1.8
+          }
+        },
+        "v3_language_09": {
+          "category": "language",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.23657036289077835,
+            "p5": 0.2,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "tfidf": {
+            "ndcg10": 0.5333109188515069,
+            "p5": 0.6,
+            "p10": 0.4,
+            "mean_grade10": 1.2
+          },
+          "semantic": {
+            "ndcg10": 0.4679516904639866,
+            "p5": 0.2,
+            "p10": 0.3,
+            "mean_grade10": 0.9
+          }
+        },
+        "v3_location_01": {
+          "category": "location",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.1960564550583181,
+            "p5": 0.0,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "tfidf": {
+            "ndcg10": 0.7225219376941052,
+            "p5": 0.6,
+            "p10": 0.4,
+            "mean_grade10": 1.3
+          },
+          "semantic": {
+            "ndcg10": 0.4597743964516955,
+            "p5": 0.4,
+            "p10": 0.2,
+            "mean_grade10": 0.7
+          }
+        },
+        "v3_location_05": {
+          "category": "location",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.2200465341251358,
+            "p5": 0.0,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "tfidf": {
+            "ndcg10": 0.42870185423738655,
+            "p5": 0.4,
+            "p10": 0.3,
+            "mean_grade10": 0.9
+          },
+          "semantic": {
+            "ndcg10": 0.5087403079104241,
+            "p5": 0.4,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          }
+        },
+        "v3_location_09": {
+          "category": "location",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.5103833745277139,
+            "p5": 0.6,
+            "p10": 0.3,
+            "mean_grade10": 0.9
+          },
+          "tfidf": {
+            "ndcg10": 0.4326343425609861,
+            "p5": 0.4,
+            "p10": 0.4,
+            "mean_grade10": 1.2
+          },
+          "semantic": {
+            "ndcg10": 0.3928389167013801,
+            "p5": 0.4,
+            "p10": 0.4,
+            "mean_grade10": 1.2
+          }
+        },
+        "v3_seniority_03": {
+          "category": "seniority",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.4576663299587492,
+            "p5": 0.8,
+            "p10": 0.5,
+            "mean_grade10": 1.4
+          },
+          "tfidf": {
+            "ndcg10": 0.5988840284915603,
+            "p5": 0.6,
+            "p10": 0.6,
+            "mean_grade10": 1.7
+          },
+          "semantic": {
+            "ndcg10": 0.5933607200949346,
+            "p5": 0.6,
+            "p10": 0.5,
+            "mean_grade10": 1.5
+          }
+        },
+        "v3_seniority_07": {
+          "category": "seniority",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.7109726855877689,
+            "p5": 0.8,
+            "p10": 0.5,
+            "mean_grade10": 1.5
+          },
+          "tfidf": {
+            "ndcg10": 0.5380200278875599,
+            "p5": 0.6,
+            "p10": 0.3,
+            "mean_grade10": 1.0
+          },
+          "semantic": {
+            "ndcg10": 0.4331006279510532,
+            "p5": 0.2,
+            "p10": 0.4,
+            "mean_grade10": 1.3
+          }
+        },
+        "v3_seniority_10": {
+          "category": "seniority",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          },
+          "tfidf": {
+            "ndcg10": 0.14606834984270645,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          },
+          "semantic": {
+            "ndcg10": 0.6288385351916552,
+            "p5": 0.4,
+            "p10": 0.5,
+            "mean_grade10": 1.5
+          }
+        },
+        "v3_skills_01": {
+          "category": "skills",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.05840025595663489,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.1
+          },
+          "tfidf": {
+            "ndcg10": 0.05840025595663489,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.1
+          },
+          "semantic": {
+            "ndcg10": 0.4442858728108062,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.5
+          }
+        },
+        "v3_skills_05": {
+          "category": "skills",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.7151857987862357,
+            "p5": 1.0,
+            "p10": 0.6,
+            "mean_grade10": 1.8
+          },
+          "tfidf": {
+            "ndcg10": 0.7819835854675756,
+            "p5": 1.0,
+            "p10": 0.7,
+            "mean_grade10": 2.1
+          },
+          "semantic": {
+            "ndcg10": 0.5384637986530302,
+            "p5": 0.8,
+            "p10": 0.5,
+            "mean_grade10": 1.4
+          }
+        },
+        "v3_skills_09": {
+          "category": "skills",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.5329020636484101,
+            "p5": 0.6,
+            "p10": 0.4,
+            "mean_grade10": 1.2
+          },
+          "tfidf": {
+            "ndcg10": 0.7425457018099126,
+            "p5": 0.8,
+            "p10": 0.6,
+            "mean_grade10": 1.8
+          },
+          "semantic": {
+            "ndcg10": 0.49971076713296175,
+            "p5": 0.6,
+            "p10": 0.5,
+            "mean_grade10": 1.4
+          }
+        },
+        "v3_visa_03": {
+          "category": "visa",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.3562071871080222,
+            "p5": 0.0,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          },
+          "tfidf": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          },
+          "semantic": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          }
+        },
+        "v3_visa_07": {
+          "category": "visa",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.43067655807339306,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.1
+          },
+          "tfidf": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          },
+          "semantic": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          }
+        },
+        "v3_visa_10": {
+          "category": "visa",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.38685280723454163,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          },
+          "tfidf": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          },
+          "semantic": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          }
+        }
+      }
+    },
+    "B_only": {
+      "queries_scored": 11,
+      "queries_skipped_incomplete": [],
+      "queries_excluded_nothing_relevant": [
+        "v3_seniority_10",
+        "v3_visa_03",
+        "v3_visa_07",
+        "v3_visa_10"
+      ],
+      "means": {
+        "ndcg10": {
+          "wizard": {
+            "mean": 0.3793,
+            "ci95": [
+              0.2154,
+              0.5492
+            ]
+          },
+          "tfidf": {
+            "mean": 0.3945,
+            "ci95": [
+              0.2337,
+              0.5704
+            ]
+          },
+          "semantic": {
+            "mean": 0.5845,
+            "ci95": [
+              0.4269,
+              0.7204
+            ]
+          }
+        },
+        "p5": {
+          "wizard": {
+            "mean": 0.2727,
+            "ci95": [
+              0.145,
+              0.4182
+            ]
+          },
+          "tfidf": {
+            "mean": 0.2545,
+            "ci95": [
+              0.1636,
+              0.3455
+            ]
+          },
+          "semantic": {
+            "mean": 0.3636,
+            "ci95": [
+              0.2364,
+              0.5091
+            ]
+          }
+        },
+        "p10": {
+          "wizard": {
+            "mean": 0.1818,
+            "ci95": [
+              0.1182,
+              0.2455
+            ]
+          },
+          "tfidf": {
+            "mean": 0.2091,
+            "ci95": [
+              0.1273,
+              0.2909
+            ]
+          },
+          "semantic": {
+            "mean": 0.2727,
+            "ci95": [
+              0.1818,
+              0.3545
+            ]
+          }
+        },
+        "mean_grade10": {
+          "wizard": {
+            "mean": 0.5455,
+            "ci95": [
+              0.3545,
+              0.7364
+            ]
+          },
+          "tfidf": {
+            "mean": 0.6273,
+            "ci95": [
+              0.3818,
+              0.8727
+            ]
+          },
+          "semantic": {
+            "mean": 0.8182,
+            "ci95": [
+              0.5455,
+              1.0636
+            ]
+          }
+        }
+      },
+      "tests": {
+        "ndcg10": {
+          "semantic-wizard": {
+            "mean_diff": 0.2052,
+            "ci95": [
+              -0.1023,
+              0.466
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              8,
+              3,
+              0
+            ],
+            "randomization_p": 0.19902,
+            "randomization_p_bonferroni3": 0.59705,
+            "wilcoxon_p_secondary": 0.10156
+          },
+          "semantic-tfidf": {
+            "mean_diff": 0.19,
+            "ci95": [
+              -0.1028,
+              0.4415
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              9,
+              2,
+              0
+            ],
+            "randomization_p": 0.22127,
+            "randomization_p_bonferroni3": 0.6638,
+            "wilcoxon_p_secondary": 0.10156
+          },
+          "wizard-tfidf": {
+            "mean_diff": -0.0151,
+            "ci95": [
+              -0.1825,
+              0.1258
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              5,
+              2,
+              4
+            ],
+            "randomization_p": 0.87216,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.9375
+          }
+        },
+        "p5": {
+          "semantic-wizard": {
+            "mean_diff": 0.0909,
+            "ci95": [
+              -0.0909,
+              0.2545
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              7,
+              3,
+              1
+            ],
+            "randomization_p": 0.45819,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.48438
+          },
+          "semantic-tfidf": {
+            "mean_diff": 0.1091,
+            "ci95": [
+              -0.0182,
+              0.2364
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              6,
+              1,
+              4
+            ],
+            "randomization_p": 0.21778,
+            "randomization_p_bonferroni3": 0.65333,
+            "wilcoxon_p_secondary": 0.23438
+          },
+          "wizard-tfidf": {
+            "mean_diff": 0.0182,
+            "ci95": [
+              -0.0909,
+              0.1455
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              3,
+              2,
+              6
+            ],
+            "randomization_p": 1.0,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 1.0
+          }
+        },
+        "p10": {
+          "semantic-wizard": {
+            "mean_diff": 0.0909,
+            "ci95": [
+              -0.0182,
+              0.2
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              7,
+              3,
+              1
+            ],
+            "randomization_p": 0.20295,
+            "randomization_p_bonferroni3": 0.60884,
+            "wilcoxon_p_secondary": 0.20898
+          },
+          "semantic-tfidf": {
+            "mean_diff": 0.0636,
+            "ci95": [
+              -0.0455,
+              0.1727
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              6,
+              3,
+              2
+            ],
+            "randomization_p": 0.35531,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.37109
+          },
+          "wizard-tfidf": {
+            "mean_diff": -0.0273,
+            "ci95": [
+              -0.1182,
+              0.0455
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              3,
+              3,
+              5
+            ],
+            "randomization_p": 0.81378,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 1.0
+          }
+        },
+        "mean_grade10": {
+          "semantic-wizard": {
+            "mean_diff": 0.2727,
+            "ci95": [
+              -0.0545,
+              0.6
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              7,
+              3,
+              1
+            ],
+            "randomization_p": 0.20295,
+            "randomization_p_bonferroni3": 0.60884,
+            "wilcoxon_p_secondary": 0.16797
+          },
+          "semantic-tfidf": {
+            "mean_diff": 0.1909,
+            "ci95": [
+              -0.1364,
+              0.5182
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              6,
+              3,
+              2
+            ],
+            "randomization_p": 0.35531,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.37109
+          },
+          "wizard-tfidf": {
+            "mean_diff": -0.0818,
+            "ci95": [
+              -0.3545,
+              0.1364
+            ],
+            "n": 11,
+            "wins_losses_ties": [
+              3,
+              3,
+              5
+            ],
+            "randomization_p": 0.81378,
+            "randomization_p_bonferroni3": 1.0,
+            "wilcoxon_p_secondary": 0.5625
+          }
+        }
+      },
+      "per_query": {
+        "v3_language_07": {
+          "category": "language",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.08747171410140821,
+            "p5": 0.0,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          },
+          "tfidf": {
+            "ndcg10": 0.7536526491624604,
+            "p5": 0.4,
+            "p10": 0.5,
+            "mean_grade10": 1.5
+          },
+          "semantic": {
+            "ndcg10": 0.5499887725471476,
+            "p5": 0.6,
+            "p10": 0.3,
+            "mean_grade10": 0.9
+          }
+        },
+        "v3_language_08": {
+          "category": "language",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          },
+          "tfidf": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          },
+          "semantic": {
+            "ndcg10": 0.5875240822078921,
+            "p5": 0.2,
+            "p10": 0.4,
+            "mean_grade10": 1.2
+          }
+        },
+        "v3_language_09": {
+          "category": "language",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          },
+          "tfidf": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          },
+          "semantic": {
+            "ndcg10": 1.0,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          }
+        },
+        "v3_location_01": {
+          "category": "location",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.45820333400969837,
+            "p5": 0.4,
+            "p10": 0.3,
+            "mean_grade10": 0.9
+          },
+          "tfidf": {
+            "ndcg10": 0.28097267762005274,
+            "p5": 0.2,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "semantic": {
+            "ndcg10": 0.3903800499921017,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          }
+        },
+        "v3_location_05": {
+          "category": "location",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.2532778777010655,
+            "p5": 0.0,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "tfidf": {
+            "ndcg10": 0.19519002499605084,
+            "p5": 0.2,
+            "p10": 0.1,
+            "mean_grade10": 0.3
+          },
+          "semantic": {
+            "ndcg10": 0.5032251913410369,
+            "p5": 0.2,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          }
+        },
+        "v3_location_09": {
+          "category": "location",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.419665006636777,
+            "p5": 0.4,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "tfidf": {
+            "ndcg10": 0.225784198999838,
+            "p5": 0.2,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "semantic": {
+            "ndcg10": 0.658437927487592,
+            "p5": 0.6,
+            "p10": 0.4,
+            "mean_grade10": 1.2
+          }
+        },
+        "v3_seniority_03": {
+          "category": "seniority",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.2473863590483342,
+            "p5": 0.4,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "tfidf": {
+            "ndcg10": 0.5889837127672155,
+            "p5": 0.4,
+            "p10": 0.3,
+            "mean_grade10": 0.9
+          },
+          "semantic": {
+            "ndcg10": 0.7809435871569448,
+            "p5": 0.4,
+            "p10": 0.5,
+            "mean_grade10": 1.5
+          }
+        },
+        "v3_seniority_07": {
+          "category": "seniority",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.7041249493150387,
+            "p5": 0.8,
+            "p10": 0.4,
+            "mean_grade10": 1.2
+          },
+          "tfidf": {
+            "ndcg10": 0.383435894248366,
+            "p5": 0.4,
+            "p10": 0.3,
+            "mean_grade10": 0.9
+          },
+          "semantic": {
+            "ndcg10": 0.4911720512196216,
+            "p5": 0.4,
+            "p10": 0.3,
+            "mean_grade10": 0.9
+          }
+        },
+        "v3_skills_01": {
+          "category": "skills",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.9197207891481876,
+            "p5": 0.4,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "tfidf": {
+            "ndcg10": 0.9197207891481876,
+            "p5": 0.4,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "semantic": {
+            "ndcg10": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "mean_grade10": 0.0
+          }
+        },
+        "v3_skills_05": {
+          "category": "skills",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.5294362295028774,
+            "p5": 0.2,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "tfidf": {
+            "ndcg10": 0.43816184967568667,
+            "p5": 0.2,
+            "p10": 0.3,
+            "mean_grade10": 0.9
+          },
+          "semantic": {
+            "ndcg10": 0.6816587806335842,
+            "p5": 0.4,
+            "p10": 0.3,
+            "mean_grade10": 0.9
+          }
+        },
+        "v3_skills_09": {
+          "category": "skills",
+          "ungradable": 0,
+          "wizard": {
+            "ndcg10": 0.5531464700081437,
+            "p5": 0.4,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "tfidf": {
+            "ndcg10": 0.5531464700081437,
+            "p5": 0.4,
+            "p10": 0.2,
+            "mean_grade10": 0.6
+          },
+          "semantic": {
+            "ndcg10": 0.7860137352654724,
+            "p5": 0.8,
+            "p10": 0.4,
+            "mean_grade10": 1.2
+          }
+        }
+      }
+    }
+  },
+  "rq2_constraint_handling": {
+    "rule": "not_met = reference grade 0 and >=1 human blocker; not_mentioned = otherwise unknown/implicit flag by either human or script flag german_no_language_line",
+    "queries_counted": 12,
+    "totals": {
+      "all": {
+        "queries": 12,
+        "wizard": {
+          "top10_graded": 120,
+          "not_met": 8,
+          "not_mentioned": 11,
+          "other": 101
+        },
+        "tfidf": {
+          "top10_graded": 120,
+          "not_met": 5,
+          "not_mentioned": 12,
+          "other": 103
+        },
+        "semantic": {
+          "top10_graded": 120,
+          "not_met": 5,
+          "not_mentioned": 17,
+          "other": 98
+        }
+      },
+      "semantic_loses": {
+        "queries": 2,
+        "wizard": {
+          "top10_graded": 20,
+          "not_met": 2,
+          "not_mentioned": 1,
+          "other": 17
+        },
+        "tfidf": {
+          "top10_graded": 20,
+          "not_met": 0,
+          "not_mentioned": 1,
+          "other": 19
+        },
+        "semantic": {
+          "top10_graded": 20,
+          "not_met": 0,
+          "not_mentioned": 1,
+          "other": 19
+        }
+      },
+      "semantic_does_not_lose": {
+        "queries": 6,
+        "wizard": {
+          "top10_graded": 60,
+          "not_met": 3,
+          "not_mentioned": 6,
+          "other": 51
+        },
+        "tfidf": {
+          "top10_graded": 60,
+          "not_met": 2,
+          "not_mentioned": 4,
+          "other": 54
+        },
+        "semantic": {
+          "top10_graded": 60,
+          "not_met": 3,
+          "not_mentioned": 10,
+          "other": 47
+        }
+      }
+    },
+    "per_query": {
+      "v3_language_07": {
+        "category": "language",
+        "semantic_loses": false,
+        "wizard": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 3,
+          "other": 7
+        },
+        "tfidf": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 1,
+          "other": 9
+        },
+        "semantic": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 2,
+          "other": 8
+        }
+      },
+      "v3_language_08": {
+        "category": "language",
+        "semantic_loses": false,
+        "wizard": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 1,
+          "other": 9
+        },
+        "tfidf": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 0,
+          "other": 10
+        },
+        "semantic": {
+          "top10_graded": 10,
+          "not_met": 1,
+          "not_mentioned": 1,
+          "other": 8
+        }
+      },
+      "v3_language_09": {
+        "category": "language",
+        "semantic_loses": false,
+        "wizard": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 2,
+          "other": 8
+        },
+        "tfidf": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 1,
+          "other": 9
+        },
+        "semantic": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 3,
+          "other": 7
+        }
+      },
+      "v3_location_01": {
+        "category": "location",
+        "semantic_loses": false,
+        "wizard": {
+          "top10_graded": 10,
+          "not_met": 2,
+          "not_mentioned": 0,
+          "other": 8
+        },
+        "tfidf": {
+          "top10_graded": 10,
+          "not_met": 1,
+          "not_mentioned": 1,
+          "other": 8
+        },
+        "semantic": {
+          "top10_graded": 10,
+          "not_met": 1,
+          "not_mentioned": 1,
+          "other": 8
+        }
+      },
+      "v3_location_05": {
+        "category": "location",
+        "semantic_loses": false,
+        "wizard": {
+          "top10_graded": 10,
+          "not_met": 1,
+          "not_mentioned": 0,
+          "other": 9
+        },
+        "tfidf": {
+          "top10_graded": 10,
+          "not_met": 1,
+          "not_mentioned": 1,
+          "other": 8
+        },
+        "semantic": {
+          "top10_graded": 10,
+          "not_met": 1,
+          "not_mentioned": 1,
+          "other": 8
+        }
+      },
+      "v3_location_09": {
+        "category": "location",
+        "semantic_loses": true,
+        "wizard": {
+          "top10_graded": 10,
+          "not_met": 2,
+          "not_mentioned": 1,
+          "other": 7
+        },
+        "tfidf": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 1,
+          "other": 9
+        },
+        "semantic": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 0,
+          "other": 10
+        }
+      },
+      "v3_seniority_03": {
+        "category": "seniority",
+        "semantic_loses": false,
+        "wizard": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 0,
+          "other": 10
+        },
+        "tfidf": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 0,
+          "other": 10
+        },
+        "semantic": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 2,
+          "other": 8
+        }
+      },
+      "v3_seniority_07": {
+        "category": "seniority",
+        "semantic_loses": true,
+        "wizard": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 0,
+          "other": 10
+        },
+        "tfidf": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 0,
+          "other": 10
+        },
+        "semantic": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 1,
+          "other": 9
+        }
+      },
+      "v3_seniority_10": {
+        "category": "seniority",
+        "semantic_loses": null,
+        "wizard": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 0,
+          "other": 10
+        },
+        "tfidf": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 0,
+          "other": 10
+        },
+        "semantic": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 1,
+          "other": 9
+        }
+      },
+      "v3_visa_03": {
+        "category": "visa",
+        "semantic_loses": null,
+        "wizard": {
+          "top10_graded": 10,
+          "not_met": 2,
+          "not_mentioned": 2,
+          "other": 6
+        },
+        "tfidf": {
+          "top10_graded": 10,
+          "not_met": 2,
+          "not_mentioned": 3,
+          "other": 5
+        },
+        "semantic": {
+          "top10_graded": 10,
+          "not_met": 1,
+          "not_mentioned": 3,
+          "other": 6
+        }
+      },
+      "v3_visa_07": {
+        "category": "visa",
+        "semantic_loses": null,
+        "wizard": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 1,
+          "other": 9
+        },
+        "tfidf": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 2,
+          "other": 8
+        },
+        "semantic": {
+          "top10_graded": 10,
+          "not_met": 1,
+          "not_mentioned": 0,
+          "other": 9
+        }
+      },
+      "v3_visa_10": {
+        "category": "visa",
+        "semantic_loses": null,
+        "wizard": {
+          "top10_graded": 10,
+          "not_met": 1,
+          "not_mentioned": 1,
+          "other": 8
+        },
+        "tfidf": {
+          "top10_graded": 10,
+          "not_met": 1,
+          "not_mentioned": 2,
+          "other": 7
+        },
+        "semantic": {
+          "top10_graded": 10,
+          "not_met": 0,
+          "not_mentioned": 2,
+          "other": 8
+        }
+      }
+    }
+  }
+}
