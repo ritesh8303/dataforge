@@ -19,6 +19,7 @@ Thesis: *When Semantic Job Matching Helps, and When It Does Not: A Case Study on
 | [11_open_items.md](11_open_items.md) | What remains and who owns it |
 | [12_ai_assistance_log.md](12_ai_assistance_log.md) | Transparent record of AI tool use (basis for the AI declaration) |
 | [13_provider_check.md](13_provider_check.md) | Check that every OpenAI-based number is real (not a silent local fallback) |
+| [14_supervisor_evaluation_v4.md](14_supervisor_evaluation_v4.md) | Supervisor evaluation (6–10 Dec): grading, LLM judge, field check, analysis, re-run check, v4 thesis |
 
 ## Where the artefacts are
 - **Evaluation code:** `evals/v3/` (current) and `evals/*.py` (v2, locked)

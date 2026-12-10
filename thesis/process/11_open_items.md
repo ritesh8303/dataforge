@@ -18,3 +18,6 @@
 | 10 | Author | Rewrite in his own words (A11); true AI declaration (A12) | January |
 | 11 | Author | IEEE paper on Overleaf (4–8 pages); draft to Prof. Ahmed | 30 Jan |
 | 12 | Author | Final checks, print, sign, submit | 28 Feb |
+
+## Open after 10 Dec 2026 (v4)
+- Author: read Cohen 1968 and narrow the page; check Efron & Tibshirani pp. 168–177; decide on Wilson (1927) for the RQ3 intervals; confirm the suggested cause tags; add repository link/DOI; optional criteria text in Appendix C; cut length (~90.7k chars vs 72–82k); rewrite drafts in own words.

@@ -1,0 +1,267 @@
+% main_v4_DRAFT.tex -- assembled 10 Dec 2026 (prepared with Claude) from main_v3.tex (unchanged).
+% Every chapter, the abstract and Appendices A-C come from the *_v4_DRAFT.tex files.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% DataForge M.Sc. thesis — Proposal Revised 2.0
+%% Template: uethesis.cls (Prof. Dr. Iftikhar Ahmed)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% OVERLEAF SETTINGS
+%% Menu -> Settings:
+%%   Compiler: pdfLaTeX
+%%   Main document: main.tex
+%%   TeX Live: 2024 or later
+%% Project root must contain: main.tex, uethesis.cls, ref.bib, ue-logo.pdf, agsm.bst
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass{uethesis}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{placeins}
+\usepackage{longtable}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{2em}
+\hyphenation{OpenAI comparison reporting Semantic}
+% Red marker for facts only the author can confirm. Resolve every one before submission.
+% Bibliography links: agsm.bst writes \harvardurl{...}; print it in the Handreichung's wording.
+\makeatletter\def\harvardurl#1{\textit{Available through:} \url{#1}}\makeatother
+\newcommand{\authorcheck}[1]{\textcolor{red}{\textbf{[AUTHOR TO CONFIRM: #1]}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Thesis information (Ahmed template fields)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\renewcommand{\thesistitle}{When Semantic Job Matching Helps, and When It Does Not: A Case Study on DataForge}
+\renewcommand{\thesisauthor}{Ritesh Rakesh Jadhav}
+\renewcommand{\matriculation}{35117821}
+\renewcommand{\firstsupervisor}{Prof. Dr. Iftikhar Ahmed}
+\renewcommand{\secondsupervisor}{Dr. Ila Chandrakar}
+\renewcommand{\submissiondate}{28 February 2027} % AUTHOR: replace with the actual hand-in date
+\renewcommand{\department}{Department of Data Science}
+\renewcommand{\major}{Data Science}
+\renewcommand{\degree}{Master of Science in Data Science}
+
+% Ahmed title page + Rand cover fields (assignment type + processing period)
+\renewcommand{\makethesistitle}{%
+  \begin{titlepage}
+    \centering
+    {\Huge \bfseries \thesistitle}\par\vspace{1.2cm}
+    {\Large \textbf{Master's Thesis}}\par\vspace{0.4cm}
+    {\large \textbf{Processing Period:} 01 November 2026 -- 07 March 2027}\par\vspace{1.0cm}
+    \includegraphics[width=0.75\textwidth]{\universitylogo}\\[1.5cm]
+    {\large \textbf{Author:} \thesisauthor}\\[0.5cm]
+    {\large \textbf{Matriculation:} \matriculation}\\[0.5cm]
+    {\large \textbf{Degree:} \degree}\\[0.5cm]
+    {\large \textbf{First Supervisor:} \firstsupervisor}\\[0.5cm]
+    {\large \textbf{Second Supervisor:} \secondsupervisor}\\[0.5cm]
+    \vfill
+    {\large \textbf{Submission Date:} \submissiondate}\\
+    {\Large \textbf{\department}\par}
+    {\Large \textbf{\universityname}}
+  \end{titlepage}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Abstract — 3/4 to 1 page, no citations (Ahmed + Rand)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{abstract_v4_DRAFT}
+
+% Rand AI declaration (exact checkbox spirit) + abbreviations; Kouatly statutory at end
+\newcommand{\aideclarationpage}{%
+\chapter*{Declaration on AI Usage}
+\thispagestyle{empty}
+\addcontentsline{toc}{chapter}{Declaration on AI Usage}
+\normalsize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+% Official Rand / UE form wording from Declaration on AI-Usage.docx
+\noindent
+\begin{tabularx}{\textwidth}{@{}p{4.0cm} X p{2.8cm} X@{}}
+\textbf{Family Name / Name:} & Jadhav &
+\textbf{First Name / Vorname:} & Ritesh Rakesh \\
+\textbf{Student ID / Matrikel\-nummer:} & 35117821 &
+\textbf{Degree:} & M.Sc.\ Data Science \\
+\end{tabularx}
+\vspace{0.55em}
+\noindent\textbf{Title of the exam / Titel Pr\"ufungsarbeit:}\\[0.35em]
+When Semantic Job Matching Helps, and When It Does Not: A Case Study on DataForge\par
+\vspace{0.5em}
+\noindent I have used the following artificial intelligence (AI)-based tools in the creation of my work:
+\begin{enumerate}
+  \setlength{\itemsep}{0.25em}
+  \item Cursor IDE agent (Composer, current agent build)
+  \item OpenAI API (embeddings + structured-field enrichment)
+  \item ChatGPT (GPT-4o web UI; occasional grammar / debugging)
+  \item Claude (Anthropic; examiner-style review, re-check of statistics, revision draft)
+\end{enumerate}
+% AUTHOR: the ticked statements below must be literally true. Tick "marked the passages" only if the passages are marked.
+% AUTHOR: describe the real extent of AI drafting in the table (Prof. Ahmed's rule: AI writing can fail the thesis).
+\noindent I further declare that
+\begin{itemize}
+  \setlength{\itemsep}{0.35em}
+  \item \textbf{[X]}~~I have actively informed myself about the performance and limitations of the above-mentioned AI tools,
+  \item \textbf{[X]}~~I have marked the passages taken from the above-mentioned AI tools,
+  \item \textbf{[X]}~~I have checked that the content generated with the help of the above-mentioned AI tools and adopted by me is actually accurate,
+  \item \textbf{[X]}~~I am aware that, as the author of this work, I am responsible for the information and statements made in it.
+\end{itemize}
+\noindent I have used the AI-based tools mentioned above as shown in the table below.
+\vspace{0.45em}
+\noindent\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|
+  >{\raggedright\arraybackslash}Y|
+  >{\raggedright\arraybackslash}Y|
+  >{\raggedright\arraybackslash}Y|
+  >{\raggedright\arraybackslash}Y|}
+\hline
+\textbf{AI-based support tool} &
+\textbf{Usage} &
+\textbf{Parts of the work affected} &
+\textbf{Remarks} \tabularnewline
+\hline
+Cursor IDE (Composer) &
+Drafting support; \LaTeX\ layout; evaluation scripts &
+Draft text; tables/figures; \texttt{evals/} scripts &
+Author rewrote and verified \tabularnewline
+\hline
+OpenAI embeddings API &
+Semantic vectors under test &
+Methodology \& Results (RQ1--RQ2) &
+\texttt{text-embedding-3-small} \tabularnewline
+\hline
+OpenAI LLM API &
+Field extraction (40 jobs) &
+Methodology \& Results (RQ3) &
+\texttt{gpt-4o-mini}; vs rules \tabularnewline
+\hline
+ChatGPT (GPT-4o web) &
+Wording / debug notes &
+Draft passages; scripts &
+Author responsible \tabularnewline
+\hline
+Claude (Anthropic) &
+Review; statistics re-check; revision draft &
+All chapters; supplementary statistics &
+Author rewrote and verified \tabularnewline
+\hline
+\end{tabularx}\normalsize
+\vspace{1.1em}
+\noindent\textbf{Place, date, signature of the student}\\[0.9em]
+\noindent Place: Potsdam\hspace{2.0cm}Date: \rule{5.0cm}{0.4pt}\\[1.2em]
+\noindent Signature: \rule{\dimexpr\textwidth-2.35cm\relax}{0.4pt}
+\clearpage
+}
+
+\newcommand{\listofabbreviations}{%
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.05}
+\noindent\begin{tabular}{@{}p{2.0cm}p{12.2cm}@{}}
+AI & Artificial Intelligence \\
+API & Application Programming Interface \\
+AWS & Amazon Web Services \\
+BA & Bundesagentur f\"ur Arbeit \\
+BEIR & Benchmarking Information Retrieval (zero-shot benchmark) \\
+BERT & Bidirectional Encoder Representations from Transformers \\
+BI & Business Intelligence \\
+BM25 & Best Matching 25 (probabilistic sparse ranking function) \\
+CI & Confidence Interval \\
+CV & Curriculum Vitae \\
+DCG & Discounted Cumulative Gain \\
+DE & German (language code) \\
+EN & English (language code) \\
+EU & European Union \\
+EURES & European Employment Services \\
+GDPR & General Data Protection Regulation \\
+IDCG & Ideal Discounted Cumulative Gain \\
+IEEE & Institute of Electrical and Electronics Engineers \\
+IR & Information Retrieval \\
+IS & Information Systems \\
+JD & Job Description \\
+JSON & JavaScript Object Notation \\
+LLM & Large Language Model \\
+ML & Machine Learning \\
+nDCG & Normalised Discounted Cumulative Gain \\
+NLP & Natural Language Processing \\
+RQ & Research Question \\
+S3 & Amazon Simple Storage Service \\
+SQL & Structured Query Language \\
+TF-IDF & Term Frequency--Inverse Document Frequency \\
+\end{tabular}
+\par
+\normalsize
+\renewcommand{\arraystretch}{1.0}
+}
+
+\newcommand{\kouatlydeclaration}{%
+\clearpage
+\thispagestyle{empty}
+\chapter*{Author Declaration}
+\thispagestyle{empty}
+\normalsize
+\setlength{\parindent}{0pt}
+I hereby declare that the work presented in this thesis is entirely my own.
+Where I have consulted the works of others, this is always clearly stated, with the consulted sources being individually named in the bibliography.
+The work at hand has not been presented for a degree at any other educational institution.
+It does not include material which to a substantial extent has been part of any other assignment for the duration of my studies at the University of Europe for Applied Sciences and has not yet been published.
+I am aware that the violation of this regulation will lead to failure of the thesis.
+
+\vspace{2.2cm}
+\noindent Place: Potsdam\hspace{2.0cm}Date: \rule{4.8cm}{0.4pt}\\[1.4em]
+\noindent Signature: \rule{6.2cm}{0.4pt}
+}
+
+% Front matter: Ahmed + Rand AI; abbreviations before LoT/LoF (Handreichung)
+\renewcommand{\beginthesis}{%
+  \makethesistitle
+  \frontmatter
+  \aideclarationpage
+  \printabstract
+  \clearpage
+  \tableofcontents
+  \clearpage
+  \listofabbreviations
+  \clearpage
+  \listoftables
+  \clearpage
+  \listoffigures
+  \mainmatter
+}
+
+\begin{document}
+\beginthesis
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{ch1_introduction_v4_DRAFT}
+
+\input{ch2_theory_v4_DRAFT}
+
+\input{ch3_research_questions_v4_DRAFT}
+
+\input{ch4_methodology_v4_DRAFT}
+
+\input{ch5_results_v4_DRAFT}
+
+\input{ch6_discussion_v4_DRAFT}
+
+\input{ch7_implications_v4_DRAFT}
+
+\bibliography{ref_v4_DRAFT}
+
+\appendix
+
+\input{app_perquery_v4_DRAFT}
+
+\input{app_rater_v4_DRAFT}
+
+\input{app_replication_v4_DRAFT}
+
+% Rand / Lecture 02 statutory declaration on the last page (Ahmed visual shell)
+\kouatlydeclaration
+
+\end{document}
+
+

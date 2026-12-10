@@ -1,0 +1,54 @@
+% =====================================================================
+% app_perquery_v4_DRAFT.tex -- DRAFT, 10 Dec 2026 (prepared with Claude)
+% Replaces appendix chapter "Per-query nDCG@10 scores" (label app:perquery)
+% of main_v3.tex, which still holds v2 numbers. First appendix = Appendix A.
+% Source: evals/results/v3_supervisor/supervisor_analysis.json (per_query).
+% =====================================================================
+\chapter{Per-query nDCG@10 scores}
+\label{app:perquery}
+Table~\ref{tab:app_perquery} lists nDCG@10 for every graded query, on the human reference labels (lower of graders A and B) and, separately, on the language-model judge's labels.
+A dash marks a query in which no pair was graded 1 or higher under that label set; such queries are left out of means and tests.
+
+\begin{table}[ht]
+\centering
+\caption{nDCG@10 per query: human reference and language-model judge.}
+\label{tab:app_perquery}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+ & \multicolumn{3}{c|}{\textbf{Human reference}} & \multicolumn{3}{c|}{\textbf{Language-model judge}} \\
+\textbf{Query} & \textbf{Wizard} & \textbf{TF-IDF} & \textbf{Semantic} & \textbf{Wizard} & \textbf{TF-IDF} & \textbf{Semantic} \\
+\hline
+\texttt{v3\_skills\_01} & 0.50 & 0.50 & 0.00 & 0.27 & 0.27 & 0.49 \\
+\hline
+\texttt{v3\_skills\_05} & 0.47 & 0.37 & 0.67 & 0.84 & 0.68 & 0.64 \\
+\hline
+\texttt{v3\_skills\_09} & 0.70 & 0.70 & 0.68 & 0.48 & 0.48 & 0.43 \\
+\hline
+\texttt{v3\_seniority\_03} & 0.28 & 0.66 & 0.77 & 0.20 & 0.11 & 0.50 \\
+\hline
+\texttt{v3\_seniority\_07} & 0.75 & 0.17 & 0.14 & 0.78 & 0.39 & 0.24 \\
+\hline
+\texttt{v3\_seniority\_10} & -- & -- & -- & 0.80 & 0.60 & 1.00 \\
+\hline
+\texttt{v3\_language\_07} & 0.10 & 0.51 & 0.62 & 0.22 & 0.45 & 0.49 \\
+\hline
+\texttt{v3\_language\_08} & 0.00 & 0.00 & 0.47 & 0.03 & 0.30 & 0.62 \\
+\hline
+\texttt{v3\_language\_09} & 0.00 & 0.00 & 1.00 & 0.63 & 0.54 & 0.35 \\
+\hline
+\texttt{v3\_location\_01} & 0.22 & 0.44 & 0.61 & 0.47 & 0.24 & 0.45 \\
+\hline
+\texttt{v3\_location\_05} & 0.30 & 0.23 & 0.47 & 0.26 & 0.27 & 0.62 \\
+\hline
+\texttt{v3\_location\_09} & 0.54 & 0.29 & 0.31 & 0.39 & 0.32 & 0.00 \\
+\hline
+\texttt{v3\_visa\_03} & -- & -- & -- & 0.44 & 0.41 & 0.35 \\
+\hline
+\texttt{v3\_visa\_07} & -- & -- & -- & -- & -- & -- \\
+\hline
+\texttt{v3\_visa\_10} & -- & -- & -- & 0.00 & 0.18 & 0.39 \\
+\hline
+\end{tabular}
+\end{table}
