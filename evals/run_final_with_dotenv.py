@@ -25,6 +25,7 @@ def load_dotenv(path: Path) -> None:
 
 def main() -> int:
     load_dotenv(ROOT / ".env")
+    load_dotenv(ROOT / "aws-keys-do-not-commit.txt")
     has_openai = bool(os.environ.get("OPENAI_API_KEY"))
     print(f"OPENAI_API_KEY set: {has_openai}")
     cmd = [sys.executable, str(ROOT / "evals" / "run_final_matching_eval.py")]
@@ -34,7 +35,8 @@ def main() -> int:
         cmd.extend(["--out", str(out)])
     else:
         print("No OpenAI key — writing offline smoke only.")
-    return subprocess.call(cmd, cwd=str(ROOT))
+    # Pass env so child process sees loaded keys
+    return subprocess.call(cmd, cwd=str(ROOT), env=os.environ.copy())
 
 
 if __name__ == "__main__":

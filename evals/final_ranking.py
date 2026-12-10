@@ -6,11 +6,24 @@ import re
 from collections import Counter
 from typing import Callable
 
-_TOKEN = re.compile(r"[a-z0-9_]{3,}")
+# Keep 2-char tokens (AI, ML, BI, IT, C1, DE, EN) and German letters after fold.
+_TOKEN = re.compile(r"[a-z0-9_]{2,}", re.UNICODE)
+
+
+def _fold_de(text: str) -> str:
+    t = (text or "").lower()
+    for src, dst in (
+        ("ä", "ae"),
+        ("ö", "oe"),
+        ("ü", "ue"),
+        ("ß", "ss"),
+    ):
+        t = t.replace(src, dst)
+    return t
 
 
 def _tokens(text: str) -> list[str]:
-    return _TOKEN.findall((text or "").lower())
+    return _TOKEN.findall(_fold_de(text))
 
 
 def _overlap(query_toks: list[str], doc_toks: list[str]) -> float:
@@ -33,12 +46,15 @@ def wizard_rank(query: str, jobs: list[dict], top_k: int = 20) -> list[str]:
         "hamburg",
         "cologne",
         "frankfurt",
+        "london",
         "amsterdam",
         "vienna",
         "remote",
         "germany",
         "netherlands",
         "eu",
+        "uk",
+        "united kingdom",
     ):
         if city in low:
             loc_hint.append(city)

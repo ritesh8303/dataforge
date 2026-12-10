@@ -7,20 +7,20 @@
 
 | Method | nDCG@10 | P@5 | Recall@20 |
 |---|---:|---:|---:|
-| wizard | 0.6318 | 0.5880 | 0.5738 |
-| tfidf | 0.7758 | 0.7040 | 0.7537 |
-| semantic | 0.2148 | 0.2240 | 0.2326 |
+| wizard | 0.2821 | 0.2800 | 0.3472 |
+| tfidf | 0.4963 | 0.5080 | 0.4876 |
+| semantic | 0.1741 | 0.1720 | 0.1821 |
 
 ## Overall paired tests
 
-- **semantic_minus_wizard**: mean=-0.417, CI=[-0.5082, -0.3213], Wilcoxon p≈0.0
-- **semantic_minus_tfidf**: mean=-0.5611, CI=[-0.6351, -0.4852], Wilcoxon p≈0.0
-- **wizard_minus_tfidf**: mean=-0.144, CI=[-0.234, -0.0637], Wilcoxon p≈0.0068
+- **semantic_minus_wizard**: mean=-0.108, CI=[-0.186, -0.0291], Wilcoxon p≈0.0065
+- **semantic_minus_tfidf**: mean=-0.3222, CI=[-0.3963, -0.2463], Wilcoxon p≈0.0
+- **wizard_minus_tfidf**: mean=-0.2143, CI=[-0.2698, -0.1615], Wilcoxon p≈0.0
 
 ## Category nDCG@10 (descriptive)
 
-- **language**: wizard=0.6183, tfidf=0.8420, semantic=0.1655
-- **location**: wizard=0.7731, tfidf=0.8189, semantic=0.1364
-- **seniority**: wizard=0.6532, tfidf=0.7511, semantic=0.3899
-- **skills**: wizard=0.8345, tfidf=0.7942, semantic=0.2965
-- **visa**: wizard=0.2799, tfidf=0.6729, semantic=0.0855
+- **language**: wizard=0.2008, tfidf=0.4989, semantic=0.1106
+- **location**: wizard=0.4052, tfidf=0.5251, semantic=0.2609
+- **seniority**: wizard=0.4597, tfidf=0.6680, semantic=0.3073
+- **skills**: wizard=0.3291, tfidf=0.6213, semantic=0.1245
+- **visa**: wizard=0.0157, tfidf=0.1685, semantic=0.0673

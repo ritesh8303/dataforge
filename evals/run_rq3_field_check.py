@@ -59,10 +59,16 @@ def human_fields(job: dict) -> dict:
     tl = t.lower()
     loc = str(job.get("location") or "")
 
-    if INTERN.search(t):
-        seniority = "internship"
-    elif WS.search(t):
+    # Prefer working_student when both Werkstudent and Praktikant appear
+    # (e.g. "Werkstudent / Praktikant") so dual ads are not dropped as internship-only.
+    has_ws = bool(WS.search(t))
+    has_intern = bool(INTERN.search(t))
+    if has_ws and has_intern:
         seniority = "working_student"
+    elif has_ws:
+        seniority = "working_student"
+    elif has_intern:
+        seniority = "internship"
     elif JUNIOR.search(t) and not SENIOR_BAD.search(t):
         seniority = "junior"
     elif SENIOR_BAD.search(t):
@@ -115,6 +121,16 @@ def human_fields(job: dict) -> dict:
         "work_mode": work_mode,
         "city": city,
     }
+
+
+def _norm_city(x: str | None) -> str:
+    raw = str(x or "").strip().lower()
+    if not raw or raw in {"unclear", "unknown", "none", "null", "n/a"}:
+        return "unclear"
+    for c in ("berlin", "munich", "hamburg", "london", "frankfurt", "cologne"):
+        if c in raw:
+            return c
+    return raw
 
 
 def _norm_sen(x: str | None) -> str:
@@ -172,6 +188,8 @@ def compare_fields(human: dict, model: dict) -> dict[str, bool]:
         ),
         "work_mode": human["work_mode"] == str(model.get("work_mode") or "").lower()
         or (human["work_mode"] == "remote" and "remote" in str(model.get("work_mode") or "").lower()),
+        # Proposal RQ3 location field: city/place token from the ad.
+        "location": _norm_city(human.get("city")) == _norm_city(model.get("city") or model.get("location")),
     }
 
 
@@ -193,11 +211,13 @@ def llm_enrich_job(job: dict) -> tuple[dict, str, bool]:
 
     prompt = (
         "Extract job fields as JSON with keys: seniority, visa_stance, language, "
-        "english_ok, work_mode. "
+        "english_ok, work_mode, city. "
         "seniority one of: internship, working_student, junior, mid, senior, unclear. "
         "visa_stance one of: sponsorship_offered, relocation_support, eu_citizens_only, not_mentioned. "
         "language one of: en, de, bilingual, unclear. english_ok boolean. "
-        "work_mode one of: remote, hybrid, onsite.\n\n"
+        "work_mode one of: remote, hybrid, onsite. "
+        "city: main work city if stated (berlin, munich, hamburg, london, frankfurt, cologne) "
+        "or unclear if remote-only / not stated.\n\n"
         f"TITLE: {job.get('title')}\nLOCATION: {job.get('location')}\n"
         f"DESCRIPTION: {(job.get('description') or '')[:1500]}\n"
     )
@@ -226,6 +246,7 @@ def llm_enrich_job(job: dict) -> tuple[dict, str, bool]:
             "language": parsed.get("language"),
             "english_ok": parsed.get("english_ok"),
             "work_mode": parsed.get("work_mode"),
+            "city": parsed.get("city") or parsed.get("location"),
         }
         return model, "llm", True
     except Exception as e:
@@ -238,12 +259,15 @@ def model_from_rules(job: dict) -> dict:
         str(job.get("description") or ""),
         str(job.get("tags") or ""),
     )
+    # Rules path also emits a city token so location is always scorable.
+    city = human_fields(job).get("city")
     return {
         "seniority": r.get("seniority"),
         "visa_stance": r.get("visa_stance"),
         "language": "en" if r.get("english_ok") else ("de" if r.get("languages_required") else "unclear"),
         "english_ok": r.get("english_ok"),
         "work_mode": r.get("work_mode") or ("remote" if job.get("is_remote") else "onsite"),
+        "city": city,
     }
 
 
@@ -273,7 +297,10 @@ def passes_filter(job: dict, fields: dict, query: dict) -> bool:
             }
         return True
     if cat == "location":
-        loc = f"{job.get('location') or ''} {fields.get('work_mode') or ''}".lower()
+        loc = (
+            f"{job.get('location') or ''} {fields.get('work_mode') or ''} "
+            f"{fields.get('city') or fields.get('location') or ''}"
+        ).lower()
         if "remote" in c:
             return "remote" in loc or fields.get("work_mode") == "remote"
         for city in ("berlin", "munich", "hamburg", "london", "frankfurt", "cologne"):
@@ -289,8 +316,24 @@ def passes_filter(job: dict, fields: dict, query: dict) -> bool:
 
 
 def main() -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="RQ3 field check + filtered semantic lists")
+    parser.add_argument(
+        "--offline",
+        action="store_true",
+        help="Allow LocalProvider embed fallback (smoke only; not thesis claim)",
+    )
+    args = parser.parse_args()
+
     _load_key()
     os.environ.setdefault("AI_ENABLED", "true")
+    allow_local = bool(args.offline)
+    if not allow_local and not (
+        os.environ.get("OPENAI_API_KEY") or os.environ.get("OPENAI_API_KEY".lower())
+    ):
+        # still try — router will raise ProviderExhaustedError if OpenAI fails
+        pass
 
     jobs = json.loads((FINAL / "jobs_snapshot.json").read_text(encoding="utf-8"))
     labels = json.loads((FINAL / "labels_author.json").read_text(encoding="utf-8"))
@@ -323,18 +366,35 @@ def main() -> int:
             }
         )
 
-    # accuracy
-    fields = ["seniority", "visa_stance", "language", "work_mode"]
+    # accuracy — proposal names seniority, language, location, visa; work_mode kept as support
+    fields = ["seniority", "visa_stance", "language", "location", "work_mode"]
     acc = {
-        f: round(sum(1 for r in rows if r["correct"][f]) / len(rows), 3) if rows else 0.0
+        f: round(sum(1 for r in rows if r["correct"].get(f)) / len(rows), 3) if rows else 0.0
         for f in fields
     }
+    # Primary RQ3 mean uses the four proposal constraint fields (not work_mode).
+    proposal_fields = ["seniority", "visa_stance", "language", "location"]
+    mean_proposal = round(sum(acc[f] for f in proposal_fields) / len(proposal_fields), 3)
     format_valid = round(sum(1 for r in rows if r["json_valid"]) / len(rows), 3) if rows else 0.0
 
     # Part 2: filtered short lists on constraint queries
     router = ModelRouter()
-    index = build_embedding_index(jobs, router)
+    index = build_embedding_index(
+        jobs,
+        router,
+        force=True,
+        allow_local_fallback=allow_local,
+    )
+    providers = {e.get("provider") for e in index if e.get("vector")}
+    models = {e.get("model") for e in index if e.get("vector")}
+    if not allow_local and providers - {"openai"}:
+        raise SystemExit(
+            f"RQ3 live run expected openai embeddings; got providers={providers} models={models}"
+        )
     vectors = {e["job_id"]: e["vector"] for e in index if e.get("job_id") and e.get("vector")}
+
+    def _embed_query(t: str, _r=router, _allow=allow_local) -> list[float]:
+        return _r.embed("embed", t, allow_local_fallback=_allow).vector
 
     # precompute model fields for all snapshot jobs (rules — cheap; LLM only on sample)
     all_human = {jid: human_fields(j) for jid, j in jmap.items()}
@@ -344,12 +404,15 @@ def main() -> int:
         hit = next((r for r in rows if r["job_id"] == jid), None)
         all_model[jid] = hit["model"] if hit else model_from_rules(j)
 
-    constraint_qs = [
-        q
-        for q in labels
-        if q.get("category") in {"seniority", "language", "location", "visa"}
-        and q.get("relevance_grades")
-    ][:8]
+    # ~2 queries per constraint category (proposal: about 5–10 total)
+    constraint_qs = []
+    for cat in ("seniority", "language", "location", "visa"):
+        cat_qs = [
+            q
+            for q in labels
+            if q.get("category") == cat and q.get("relevance_grades")
+        ][:2]
+        constraint_qs.extend(cat_qs)
 
     filter_rows = []
     for q in constraint_qs:
@@ -359,7 +422,7 @@ def main() -> int:
             qtext,
             jobs,
             vectors,
-            embed_fn=lambda t, _r=router: _r.embed("embed", t).vector,
+            embed_fn=_embed_query,
             top_k=20,
         )
         human_pool = [j for j in jobs if passes_filter(j, all_human[str(j["job_id"])], q)]
@@ -373,7 +436,7 @@ def main() -> int:
                 qtext,
                 pool,
                 {str(j["job_id"]): vectors[str(j["job_id"])] for j in pool if str(j["job_id"]) in vectors},
-                embed_fn=lambda t, _r=router: _r.embed("embed", t).vector,
+                embed_fn=_embed_query,
                 top_k=20,
             )
 
@@ -412,23 +475,35 @@ def main() -> int:
         "llm_enriched": llm_ok,
         "format_validity": format_valid,
         "field_accuracy_vs_human_rules": acc,
-        "mean_field_accuracy": round(sum(acc.values()) / len(acc), 3),
+        "mean_field_accuracy": mean_proposal,
+        "mean_field_accuracy_including_work_mode": round(sum(acc.values()) / len(acc), 3),
+        "proposal_fields": proposal_fields,
         "n_filter_queries": len(filter_rows),
         "mean_ndcg_semantic_full": mean("ndcg_semantic_full"),
         "mean_ndcg_human_filter": mean("ndcg_semantic_human_filter"),
         "mean_ndcg_model_filter": mean("ndcg_semantic_model_filter"),
         "h4_plain": (
             f"Format/JSON-like fields present on {format_valid:.0%} of sample, but "
-            f"mean field accuracy vs human reading is only {round(sum(acc.values())/len(acc), 3):.0%}. "
+            f"mean field accuracy vs human reading is only {mean_proposal:.0%} "
+            f"(seniority/language/location/visa). "
             "Valid structure is not the same as a correct field (H4)."
         ),
         "filter_plain": (
-            f"On {len(filter_rows)} constraint queries, mean nDCG@10: "
+            f"On {len(filter_rows)} constraint queries (balanced across seniority/"
+            f"language/location/visa), mean nDCG@10: "
             f"semantic-only={mean('ndcg_semantic_full')}, "
             f"human-field-filter+semantic={mean('ndcg_semantic_human_filter')}, "
             f"model-field-filter+semantic={mean('ndcg_semantic_model_filter')}."
         ),
-        "cost_summary": {"llm_enrich_calls": cost_calls},
+        "cost_summary": {
+            "llm_enrich_calls": cost_calls,
+            **router.cost_logger.summary(),
+            "embed_providers": sorted(providers),
+            "embed_models": sorted(str(m) for m in models),
+            "n_job_vectors": len(vectors),
+            "allow_local_fallback": allow_local,
+            "offline_flag": bool(args.offline),
+        },
     }
 
     out = {

@@ -24,11 +24,17 @@ def cosine_similarity(a: list[float], b: list[float]) -> float:
 
 
 def job_text(job: dict[str, Any]) -> str:
+    """Full job text for embedding — location + untruncated description.
+
+    Matches TF-IDF/wizard field coverage for the locked thesis comparison
+    (no silent [:1500] truncation; location is included).
+    """
     parts = [
         str(job.get("title", "")),
         str(job.get("company", "")),
+        str(job.get("location", "")),
         str(job.get("tags", "")),
-        str(job.get("description", ""))[:1500],
+        str(job.get("description", "")),
         str(job.get("ai_summary", "")),
         str(job.get("ai_skills", "")),
     ]
@@ -49,6 +55,7 @@ def build_embedding_index(
     *,
     existing: list[dict] | None = None,
     force: bool = False,
+    allow_local_fallback: bool | None = None,
 ) -> list[dict]:
     """Build list of {job_id, vector, model, provider, content_hash} for jobs.
 
@@ -89,7 +96,11 @@ def build_embedding_index(
                 }
             )
             continue
-        emb = router.embed("embed", text)
+        emb = router.embed(
+            "embed",
+            text,
+            allow_local_fallback=allow_local_fallback,
+        )
         index.append(
             {
                 "job_id": jid,

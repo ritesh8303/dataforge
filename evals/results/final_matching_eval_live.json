@@ -9,94 +9,94 @@
   "warning": "",
   "averages": {
     "wizard": {
-      "ndcg@10": 0.6318,
-      "p@5": 0.588,
-      "recall@20": 0.5738,
+      "ndcg@10": 0.2821,
+      "p@5": 0.28,
+      "recall@20": 0.3472,
       "n": 50
     },
     "tfidf": {
-      "ndcg@10": 0.7758,
-      "p@5": 0.704,
-      "recall@20": 0.7537,
+      "ndcg@10": 0.4963,
+      "p@5": 0.508,
+      "recall@20": 0.4876,
       "n": 50
     },
     "semantic": {
-      "ndcg@10": 0.4784,
-      "p@5": 0.464,
-      "recall@20": 0.4958,
+      "ndcg@10": 0.4028,
+      "p@5": 0.428,
+      "recall@20": 0.3669,
       "n": 50
     }
   },
   "category_ndcg@10": {
     "skills": {
-      "wizard": 0.8345,
-      "tfidf": 0.7942,
-      "semantic": 0.6234
+      "wizard": 0.3291,
+      "tfidf": 0.6213,
+      "semantic": 0.6066
     },
     "seniority": {
-      "wizard": 0.6532,
-      "tfidf": 0.7511,
-      "semantic": 0.5977
+      "wizard": 0.4597,
+      "tfidf": 0.668,
+      "semantic": 0.6143
     },
     "language": {
-      "wizard": 0.6183,
-      "tfidf": 0.842,
-      "semantic": 0.5834
+      "wizard": 0.2008,
+      "tfidf": 0.4989,
+      "semantic": 0.2892
     },
     "location": {
-      "wizard": 0.7731,
-      "tfidf": 0.8189,
-      "semantic": 0.3215
+      "wizard": 0.4052,
+      "tfidf": 0.5251,
+      "semantic": 0.4883
     },
     "visa": {
-      "wizard": 0.2799,
-      "tfidf": 0.6729,
-      "semantic": 0.2662
+      "wizard": 0.0157,
+      "tfidf": 0.1685,
+      "semantic": 0.0156
     }
   },
   "comparisons": {
     "semantic_minus_wizard": {
-      "mean_diff_ndcg10": -0.1534,
+      "mean_diff_ndcg10": 0.1207,
       "bootstrap_95_ci": [
-        -0.2425,
-        -0.0634
+        0.0647,
+        0.1774
       ],
       "wilcoxon_signed_rank": {
-        "n_nonzero": 48,
-        "W_plus": 305.0,
-        "W_minus": 871.0,
-        "z": -2.903,
-        "p_approx": 0.0037
+        "n_nonzero": 39,
+        "W_plus": 655.0,
+        "W_minus": 125.0,
+        "z": -3.698,
+        "p_approx": 0.0002
       },
       "n_pairs": 50
     },
     "semantic_minus_tfidf": {
-      "mean_diff_ndcg10": -0.2974,
+      "mean_diff_ndcg10": -0.0935,
       "bootstrap_95_ci": [
-        -0.3752,
-        -0.218
+        -0.1538,
+        -0.0363
       ],
       "wilcoxon_signed_rank": {
-        "n_nonzero": 50,
-        "W_plus": 57.0,
-        "W_minus": 1218.0,
-        "z": -5.604,
-        "p_approx": 0.0
+        "n_nonzero": 42,
+        "W_plus": 217.0,
+        "W_minus": 686.0,
+        "z": -2.932,
+        "p_approx": 0.0034
       },
       "n_pairs": 50
     },
     "wizard_minus_tfidf": {
-      "mean_diff_ndcg10": -0.144,
+      "mean_diff_ndcg10": -0.2143,
       "bootstrap_95_ci": [
-        -0.234,
-        -0.0637
+        -0.2698,
+        -0.1615
       ],
       "wilcoxon_signed_rank": {
-        "n_nonzero": 48,
-        "W_plus": 324.0,
-        "W_minus": 852.0,
-        "z": -2.708,
-        "p_approx": 0.0068
+        "n_nonzero": 42,
+        "W_plus": 31.0,
+        "W_minus": 872.0,
+        "z": -5.258,
+        "p_approx": 0.0
       },
       "n_pairs": 50
     }
@@ -106,289 +106,289 @@
       {
         "query_id": "final_skills_01",
         "category": "skills",
-        "ndcg@10": 0.9434,
-        "p@5": 1.0,
-        "recall@20": 0.48
+        "ndcg@10": 0.2654,
+        "p@5": 0.4,
+        "recall@20": 0.32
       },
       {
         "query_id": "final_skills_02",
         "category": "skills",
-        "ndcg@10": 0.6602,
-        "p@5": 0.6,
-        "recall@20": 0.48
+        "ndcg@10": 0.3227,
+        "p@5": 0.4,
+        "recall@20": 0.24
       },
       {
         "query_id": "final_skills_03",
         "category": "skills",
-        "ndcg@10": 0.8776,
-        "p@5": 0.8,
-        "recall@20": 0.24
+        "ndcg@10": 0.3797,
+        "p@5": 0.2,
+        "recall@20": 0.2
       },
       {
         "query_id": "final_skills_04",
         "category": "skills",
-        "ndcg@10": 0.8791,
-        "p@5": 1.0,
-        "recall@20": 0.4
+        "ndcg@10": 0.4439,
+        "p@5": 0.4,
+        "recall@20": 0.36
       },
       {
         "query_id": "final_skills_05",
         "category": "skills",
-        "ndcg@10": 0.6699,
-        "p@5": 0.6,
-        "recall@20": 0.6
+        "ndcg@10": 0.2221,
+        "p@5": 0.2,
+        "recall@20": 0.36
       },
       {
         "query_id": "final_skills_06",
         "category": "skills",
-        "ndcg@10": 1.0,
-        "p@5": 1.0,
-        "recall@20": 0.8
+        "ndcg@10": 0.3536,
+        "p@5": 0.6,
+        "recall@20": 0.28
       },
       {
         "query_id": "final_skills_07",
         "category": "skills",
-        "ndcg@10": 0.5242,
-        "p@5": 0.8,
+        "ndcg@10": 0.0937,
+        "p@5": 0.2,
         "recall@20": 0.24
       },
       {
         "query_id": "final_skills_08",
         "category": "skills",
-        "ndcg@10": 1.0,
-        "p@5": 1.0,
-        "recall@20": 0.8
+        "ndcg@10": 0.6563,
+        "p@5": 0.4,
+        "recall@20": 0.52
       },
       {
         "query_id": "final_skills_09",
         "category": "skills",
-        "ndcg@10": 0.8773,
-        "p@5": 1.0,
-        "recall@20": 0.56
+        "ndcg@10": 0.1867,
+        "p@5": 0.4,
+        "recall@20": 0.32
       },
       {
         "query_id": "final_skills_10",
         "category": "skills",
-        "ndcg@10": 0.9133,
-        "p@5": 1.0,
-        "recall@20": 0.44
+        "ndcg@10": 0.3669,
+        "p@5": 0.4,
+        "recall@20": 0.32
       },
       {
         "query_id": "final_seniority_01",
         "category": "seniority",
-        "ndcg@10": 0.8164,
-        "p@5": 0.4,
-        "recall@20": 1.0
+        "ndcg@10": 0.5132,
+        "p@5": 0.2,
+        "recall@20": 0.6667
       },
       {
         "query_id": "final_seniority_02",
         "category": "seniority",
-        "ndcg@10": 0.5556,
-        "p@5": 0.6,
-        "recall@20": 0.3
+        "ndcg@10": 0.6383,
+        "p@5": 0.8,
+        "recall@20": 0.4
       },
       {
         "query_id": "final_seniority_03",
         "category": "seniority",
-        "ndcg@10": 1.0,
-        "p@5": 1.0,
-        "recall@20": 0.8
+        "ndcg@10": 0.5294,
+        "p@5": 0.4,
+        "recall@20": 0.36
       },
       {
         "query_id": "final_seniority_04",
         "category": "seniority",
-        "ndcg@10": 0.7516,
-        "p@5": 0.6,
-        "recall@20": 1.0
+        "ndcg@10": 0.649,
+        "p@5": 0.4,
+        "recall@20": 0.6667
       },
       {
         "query_id": "final_seniority_05",
         "category": "seniority",
-        "ndcg@10": 0.4811,
+        "ndcg@10": 0.5236,
         "p@5": 0.6,
-        "recall@20": 0.5
+        "recall@20": 0.4
       },
       {
         "query_id": "final_seniority_06",
         "category": "seniority",
-        "ndcg@10": 0.4374,
-        "p@5": 0.4,
+        "ndcg@10": 0.1518,
+        "p@5": 0.0,
         "recall@20": 0.16
       },
       {
         "query_id": "final_seniority_07",
         "category": "seniority",
-        "ndcg@10": 0.9721,
-        "p@5": 0.6,
-        "recall@20": 1.0
+        "ndcg@10": 0.5767,
+        "p@5": 0.4,
+        "recall@20": 0.6667
       },
       {
         "query_id": "final_seniority_08",
         "category": "seniority",
-        "ndcg@10": 0.8879,
-        "p@5": 1.0,
-        "recall@20": 0.8
+        "ndcg@10": 0.5533,
+        "p@5": 0.6,
+        "recall@20": 0.6
       },
       {
         "query_id": "final_seniority_09",
         "category": "seniority",
-        "ndcg@10": 0.1125,
-        "p@5": 0.0,
+        "ndcg@10": 0.1222,
+        "p@5": 0.2,
         "recall@20": 0.12
       },
       {
         "query_id": "final_seniority_10",
         "category": "seniority",
-        "ndcg@10": 0.5174,
-        "p@5": 0.4,
+        "ndcg@10": 0.339,
+        "p@5": 0.2,
         "recall@20": 1.0
       },
       {
         "query_id": "final_language_01",
         "category": "language",
-        "ndcg@10": 0.686,
-        "p@5": 0.4,
-        "recall@20": 0.5833
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.1667
       },
       {
         "query_id": "final_language_02",
         "category": "language",
-        "ndcg@10": 0.7324,
-        "p@5": 1.0,
-        "recall@20": 0.64
+        "ndcg@10": 0.1625,
+        "p@5": 0.2,
+        "recall@20": 0.28
       },
       {
         "query_id": "final_language_03",
         "category": "language",
-        "ndcg@10": 0.2897,
+        "ndcg@10": 0.1702,
         "p@5": 0.2,
-        "recall@20": 0.25
+        "recall@20": 0.0833
       },
       {
         "query_id": "final_language_04",
         "category": "language",
-        "ndcg@10": 0.8097,
-        "p@5": 1.0,
-        "recall@20": 0.52
+        "ndcg@10": 0.5082,
+        "p@5": 0.8,
+        "recall@20": 0.36
       },
       {
         "query_id": "final_language_05",
         "category": "language",
-        "ndcg@10": 0.2984,
-        "p@5": 0.4,
-        "recall@20": 0.3333
+        "ndcg@10": 0.0419,
+        "p@5": 0.0,
+        "recall@20": 0.4167
       },
       {
         "query_id": "final_language_06",
         "category": "language",
-        "ndcg@10": 0.7219,
-        "p@5": 1.0,
-        "recall@20": 0.6
+        "ndcg@10": 0.1388,
+        "p@5": 0.2,
+        "recall@20": 0.28
       },
       {
         "query_id": "final_language_07",
         "category": "language",
-        "ndcg@10": 0.5347,
-        "p@5": 0.4,
-        "recall@20": 0.4167
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0833
       },
       {
         "query_id": "final_language_08",
         "category": "language",
-        "ndcg@10": 0.674,
+        "ndcg@10": 0.4704,
         "p@5": 0.4,
-        "recall@20": 0.6
+        "recall@20": 0.4
       },
       {
         "query_id": "final_language_09",
         "category": "language",
-        "ndcg@10": 0.8145,
-        "p@5": 0.8,
-        "recall@20": 1.0
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.2
       },
       {
         "query_id": "final_language_10",
         "category": "language",
-        "ndcg@10": 0.6213,
-        "p@5": 0.8,
-        "recall@20": 0.64
+        "ndcg@10": 0.5162,
+        "p@5": 0.4,
+        "recall@20": 0.36
       },
       {
         "query_id": "final_location_01",
         "category": "location",
-        "ndcg@10": 0.7854,
-        "p@5": 1.0,
-        "recall@20": 0.72
+        "ndcg@10": 0.454,
+        "p@5": 0.4,
+        "recall@20": 0.4
       },
       {
         "query_id": "final_location_02",
         "category": "location",
-        "ndcg@10": 0.8553,
-        "p@5": 1.0,
-        "recall@20": 0.68
+        "ndcg@10": 0.2893,
+        "p@5": 0.4,
+        "recall@20": 0.28
       },
       {
         "query_id": "final_location_03",
         "category": "location",
-        "ndcg@10": 0.9952,
-        "p@5": 0.8,
+        "ndcg@10": 0.8385,
+        "p@5": 0.6,
         "recall@20": 1.0
       },
       {
         "query_id": "final_location_04",
         "category": "location",
-        "ndcg@10": 1.0,
-        "p@5": 0.4,
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
         "recall@20": 1.0
       },
       {
         "query_id": "final_location_05",
         "category": "location",
-        "ndcg@10": 0.2474,
-        "p@5": 0.2,
-        "recall@20": 0.4286
+        "ndcg@10": 0.647,
+        "p@5": 0.8,
+        "recall@20": 0.7143
       },
       {
         "query_id": "final_location_06",
         "category": "location",
-        "ndcg@10": 0.9149,
-        "p@5": 0.8,
-        "recall@20": 0.76
+        "ndcg@10": 0.3864,
+        "p@5": 0.4,
+        "recall@20": 0.36
       },
       {
         "query_id": "final_location_07",
         "category": "location",
-        "ndcg@10": 0.4307,
-        "p@5": 0.2,
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
         "recall@20": 1.0
       },
       {
         "query_id": "final_location_08",
         "category": "location",
-        "ndcg@10": 0.694,
-        "p@5": 0.8,
-        "recall@20": 0.6
+        "ndcg@10": 0.4038,
+        "p@5": 0.6,
+        "recall@20": 0.52
       },
       {
         "query_id": "final_location_09",
         "category": "location",
-        "ndcg@10": 0.8482,
-        "p@5": 1.0,
-        "recall@20": 0.48
+        "ndcg@10": 0.2173,
+        "p@5": 0.2,
+        "recall@20": 0.32
       },
       {
         "query_id": "final_location_10",
         "category": "location",
-        "ndcg@10": 0.9603,
+        "ndcg@10": 0.816,
         "p@5": 1.0,
-        "recall@20": 0.72
+        "recall@20": 0.6
       },
       {
         "query_id": "final_visa_01",
         "category": "visa",
-        "ndcg@10": 0.3028,
+        "ndcg@10": 0.0,
         "p@5": 0.0,
-        "recall@20": 1.0
+        "recall@20": 0.0
       },
       {
         "query_id": "final_visa_02",
@@ -407,9 +407,9 @@
       {
         "query_id": "final_visa_04",
         "category": "visa",
-        "ndcg@10": 1.0,
-        "p@5": 0.6,
-        "recall@20": 1.0
+        "ndcg@10": 0.1567,
+        "p@5": 0.0,
+        "recall@20": 0.3333
       },
       {
         "query_id": "final_visa_05",
@@ -428,9 +428,9 @@
       {
         "query_id": "final_visa_07",
         "category": "visa",
-        "ndcg@10": 0.8855,
-        "p@5": 0.6,
-        "recall@20": 1.0
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
       },
       {
         "query_id": "final_visa_08",
@@ -444,86 +444,86 @@
         "category": "visa",
         "ndcg@10": 0.0,
         "p@5": 0.0,
-        "recall@20": 0.3333
+        "recall@20": 0.0
       },
       {
         "query_id": "final_visa_10",
         "category": "visa",
-        "ndcg@10": 0.6105,
-        "p@5": 0.2,
-        "recall@20": 0.6667
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
       }
     ],
     "tfidf": [
       {
         "query_id": "final_skills_01",
         "category": "skills",
-        "ndcg@10": 0.6843,
-        "p@5": 0.8,
-        "recall@20": 0.44
-      },
-      {
-        "query_id": "final_skills_02",
-        "category": "skills",
-        "ndcg@10": 0.5619,
-        "p@5": 0.8,
-        "recall@20": 0.48
-      },
-      {
-        "query_id": "final_skills_03",
-        "category": "skills",
-        "ndcg@10": 0.8501,
-        "p@5": 0.8,
-        "recall@20": 0.24
-      },
-      {
-        "query_id": "final_skills_04",
-        "category": "skills",
-        "ndcg@10": 0.8071,
+        "ndcg@10": 0.5917,
         "p@5": 0.8,
         "recall@20": 0.36
       },
       {
+        "query_id": "final_skills_02",
+        "category": "skills",
+        "ndcg@10": 0.5331,
+        "p@5": 0.6,
+        "recall@20": 0.4
+      },
+      {
+        "query_id": "final_skills_03",
+        "category": "skills",
+        "ndcg@10": 0.8269,
+        "p@5": 0.4,
+        "recall@20": 0.2
+      },
+      {
+        "query_id": "final_skills_04",
+        "category": "skills",
+        "ndcg@10": 0.5079,
+        "p@5": 0.2,
+        "recall@20": 0.24
+      },
+      {
         "query_id": "final_skills_05",
         "category": "skills",
-        "ndcg@10": 0.7223,
-        "p@5": 1.0,
-        "recall@20": 0.56
+        "ndcg@10": 0.6274,
+        "p@5": 0.8,
+        "recall@20": 0.4
       },
       {
         "query_id": "final_skills_06",
         "category": "skills",
-        "ndcg@10": 0.9184,
+        "ndcg@10": 0.7846,
         "p@5": 1.0,
-        "recall@20": 0.68
+        "recall@20": 0.44
       },
       {
         "query_id": "final_skills_07",
         "category": "skills",
-        "ndcg@10": 0.7496,
-        "p@5": 0.8,
-        "recall@20": 0.28
+        "ndcg@10": 0.2041,
+        "p@5": 0.2,
+        "recall@20": 0.2
       },
       {
         "query_id": "final_skills_08",
         "category": "skills",
-        "ndcg@10": 1.0,
-        "p@5": 1.0,
-        "recall@20": 0.64
+        "ndcg@10": 0.8201,
+        "p@5": 0.6,
+        "recall@20": 0.6
       },
       {
         "query_id": "final_skills_09",
         "category": "skills",
-        "ndcg@10": 0.7728,
-        "p@5": 0.8,
-        "recall@20": 0.52
+        "ndcg@10": 0.6832,
+        "p@5": 1.0,
+        "recall@20": 0.36
       },
       {
         "query_id": "final_skills_10",
         "category": "skills",
-        "ndcg@10": 0.8755,
+        "ndcg@10": 0.634,
         "p@5": 0.8,
-        "recall@20": 0.4
+        "recall@20": 0.44
       },
       {
         "query_id": "final_seniority_01",
@@ -535,508 +535,508 @@
       {
         "query_id": "final_seniority_02",
         "category": "seniority",
-        "ndcg@10": 0.8794,
+        "ndcg@10": 0.8098,
         "p@5": 1.0,
-        "recall@20": 1.0
+        "recall@20": 0.9
       },
       {
         "query_id": "final_seniority_03",
         "category": "seniority",
-        "ndcg@10": 0.89,
+        "ndcg@10": 0.7008,
         "p@5": 0.8,
-        "recall@20": 0.68
+        "recall@20": 0.32
       },
       {
         "query_id": "final_seniority_04",
         "category": "seniority",
-        "ndcg@10": 0.8146,
+        "ndcg@10": 0.6833,
         "p@5": 0.6,
         "recall@20": 1.0
       },
       {
         "query_id": "final_seniority_05",
         "category": "seniority",
-        "ndcg@10": 0.707,
+        "ndcg@10": 0.6444,
         "p@5": 0.8,
-        "recall@20": 1.0
+        "recall@20": 0.8
       },
       {
         "query_id": "final_seniority_06",
         "category": "seniority",
-        "ndcg@10": 1.0,
-        "p@5": 1.0,
-        "recall@20": 0.72
+        "ndcg@10": 0.4249,
+        "p@5": 0.6,
+        "recall@20": 0.2
       },
       {
         "query_id": "final_seniority_07",
         "category": "seniority",
-        "ndcg@10": 0.6806,
+        "ndcg@10": 0.5634,
         "p@5": 0.6,
         "recall@20": 1.0
       },
       {
         "query_id": "final_seniority_08",
         "category": "seniority",
-        "ndcg@10": 0.8939,
-        "p@5": 1.0,
-        "recall@20": 0.9
+        "ndcg@10": 0.8476,
+        "p@5": 0.8,
+        "recall@20": 0.7
       },
       {
         "query_id": "final_seniority_09",
         "category": "seniority",
-        "ndcg@10": 0.2312,
+        "ndcg@10": 0.2421,
         "p@5": 0.2,
-        "recall@20": 0.44
+        "recall@20": 0.08
       },
       {
         "query_id": "final_seniority_10",
         "category": "seniority",
-        "ndcg@10": 0.6064,
+        "ndcg@10": 0.9558,
         "p@5": 0.4,
         "recall@20": 1.0
       },
       {
         "query_id": "final_language_01",
         "category": "language",
-        "ndcg@10": 0.6865,
-        "p@5": 0.6,
-        "recall@20": 0.75
+        "ndcg@10": 0.2637,
+        "p@5": 0.4,
+        "recall@20": 0.4167
       },
       {
         "query_id": "final_language_02",
         "category": "language",
-        "ndcg@10": 0.8092,
-        "p@5": 0.8,
-        "recall@20": 0.56
+        "ndcg@10": 0.4548,
+        "p@5": 0.6,
+        "recall@20": 0.4
       },
       {
         "query_id": "final_language_03",
         "category": "language",
-        "ndcg@10": 0.7629,
-        "p@5": 1.0,
-        "recall@20": 0.75
+        "ndcg@10": 0.4191,
+        "p@5": 0.6,
+        "recall@20": 0.6667
       },
       {
         "query_id": "final_language_04",
         "category": "language",
-        "ndcg@10": 0.9686,
-        "p@5": 1.0,
-        "recall@20": 0.56
+        "ndcg@10": 0.6365,
+        "p@5": 0.8,
+        "recall@20": 0.36
       },
       {
         "query_id": "final_language_05",
         "category": "language",
-        "ndcg@10": 0.757,
-        "p@5": 0.8,
-        "recall@20": 0.75
+        "ndcg@10": 0.5442,
+        "p@5": 0.4,
+        "recall@20": 0.4167
       },
       {
         "query_id": "final_language_06",
         "category": "language",
-        "ndcg@10": 0.873,
-        "p@5": 0.8,
-        "recall@20": 0.56
+        "ndcg@10": 0.585,
+        "p@5": 0.4,
+        "recall@20": 0.36
       },
       {
         "query_id": "final_language_07",
         "category": "language",
-        "ndcg@10": 0.93,
-        "p@5": 1.0,
-        "recall@20": 0.8333
+        "ndcg@10": 0.4194,
+        "p@5": 0.4,
+        "recall@20": 0.5
       },
       {
         "query_id": "final_language_08",
         "category": "language",
-        "ndcg@10": 0.9068,
-        "p@5": 0.8,
-        "recall@20": 1.0
+        "ndcg@10": 0.5296,
+        "p@5": 0.6,
+        "recall@20": 0.8
       },
       {
         "query_id": "final_language_09",
         "category": "language",
-        "ndcg@10": 0.8882,
-        "p@5": 1.0,
-        "recall@20": 0.9
+        "ndcg@10": 0.4226,
+        "p@5": 0.4,
+        "recall@20": 0.7
       },
       {
         "query_id": "final_language_10",
         "category": "language",
-        "ndcg@10": 0.8374,
-        "p@5": 0.8,
-        "recall@20": 0.56
+        "ndcg@10": 0.7141,
+        "p@5": 1.0,
+        "recall@20": 0.44
       },
       {
         "query_id": "final_location_01",
         "category": "location",
-        "ndcg@10": 0.4884,
-        "p@5": 0.6,
-        "recall@20": 0.52
+        "ndcg@10": 0.455,
+        "p@5": 0.8,
+        "recall@20": 0.44
       },
       {
         "query_id": "final_location_02",
         "category": "location",
-        "ndcg@10": 0.89,
+        "ndcg@10": 0.7156,
         "p@5": 0.8,
-        "recall@20": 0.64
+        "recall@20": 0.4
       },
       {
         "query_id": "final_location_03",
         "category": "location",
-        "ndcg@10": 0.9763,
-        "p@5": 1.0,
+        "ndcg@10": 0.9231,
+        "p@5": 0.8,
         "recall@20": 1.0
       },
       {
         "query_id": "final_location_04",
         "category": "location",
-        "ndcg@10": 1.0,
-        "p@5": 0.4,
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
         "recall@20": 1.0
       },
       {
         "query_id": "final_location_05",
         "category": "location",
-        "ndcg@10": 0.8544,
+        "ndcg@10": 0.5493,
         "p@5": 1.0,
-        "recall@20": 0.8571
+        "recall@20": 0.7619
       },
       {
         "query_id": "final_location_06",
         "category": "location",
-        "ndcg@10": 0.6976,
-        "p@5": 0.6,
-        "recall@20": 0.6
+        "ndcg@10": 0.6209,
+        "p@5": 1.0,
+        "recall@20": 0.44
       },
       {
         "query_id": "final_location_07",
         "category": "location",
-        "ndcg@10": 1.0,
-        "p@5": 0.2,
+        "ndcg@10": 0.3562,
+        "p@5": 0.0,
         "recall@20": 1.0
       },
       {
         "query_id": "final_location_08",
         "category": "location",
-        "ndcg@10": 0.5619,
+        "ndcg@10": 0.5961,
         "p@5": 0.8,
-        "recall@20": 0.64
+        "recall@20": 0.68
       },
       {
         "query_id": "final_location_09",
         "category": "location",
-        "ndcg@10": 0.8263,
-        "p@5": 0.8,
-        "recall@20": 0.6
+        "ndcg@10": 0.4885,
+        "p@5": 0.6,
+        "recall@20": 0.4
       },
       {
         "query_id": "final_location_10",
         "category": "location",
-        "ndcg@10": 0.8942,
-        "p@5": 1.0,
-        "recall@20": 0.6
+        "ndcg@10": 0.5462,
+        "p@5": 0.6,
+        "recall@20": 0.56
       },
       {
         "query_id": "final_visa_01",
         "category": "visa",
-        "ndcg@10": 1.0,
-        "p@5": 0.6,
-        "recall@20": 1.0
+        "ndcg@10": 0.4693,
+        "p@5": 0.2,
+        "recall@20": 0.6667
       },
       {
         "query_id": "final_visa_02",
         "category": "visa",
-        "ndcg@10": 0.5366,
-        "p@5": 0.4,
-        "recall@20": 1.0
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
       },
       {
         "query_id": "final_visa_03",
         "category": "visa",
-        "ndcg@10": 0.8848,
-        "p@5": 0.4,
-        "recall@20": 1.0
+        "ndcg@10": 0.6735,
+        "p@5": 0.2,
+        "recall@20": 0.3333
       },
       {
         "query_id": "final_visa_04",
         "category": "visa",
-        "ndcg@10": 0.9595,
-        "p@5": 0.6,
+        "ndcg@10": 0.5419,
+        "p@5": 0.2,
         "recall@20": 1.0
       },
       {
         "query_id": "final_visa_05",
         "category": "visa",
-        "ndcg@10": 0.1453,
-        "p@5": 0.2,
-        "recall@20": 1.0
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
       },
       {
         "query_id": "final_visa_06",
         "category": "visa",
-        "ndcg@10": 0.7654,
-        "p@5": 0.4,
-        "recall@20": 0.6667
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
       },
       {
         "query_id": "final_visa_07",
         "category": "visa",
-        "ndcg@10": 0.4525,
-        "p@5": 0.2,
-        "recall@20": 1.0
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
       },
       {
         "query_id": "final_visa_08",
         "category": "visa",
-        "ndcg@10": 0.3228,
-        "p@5": 0.2,
-        "recall@20": 1.0
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
       },
       {
         "query_id": "final_visa_09",
         "category": "visa",
-        "ndcg@10": 0.9585,
-        "p@5": 0.4,
-        "recall@20": 1.0
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
       },
       {
         "query_id": "final_visa_10",
         "category": "visa",
-        "ndcg@10": 0.7039,
-        "p@5": 0.4,
-        "recall@20": 1.0
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
       }
     ],
     "semantic": [
       {
         "query_id": "final_skills_01",
         "category": "skills",
-        "ndcg@10": 0.5663,
-        "p@5": 1.0,
-        "recall@20": 0.48
+        "ndcg@10": 0.6481,
+        "p@5": 0.8,
+        "recall@20": 0.44
       },
       {
         "query_id": "final_skills_02",
         "category": "skills",
-        "ndcg@10": 0.7163,
+        "ndcg@10": 0.6746,
         "p@5": 0.8,
-        "recall@20": 0.56
+        "recall@20": 0.52
       },
       {
         "query_id": "final_skills_03",
         "category": "skills",
-        "ndcg@10": 0.8699,
+        "ndcg@10": 0.8053,
         "p@5": 0.6,
-        "recall@20": 0.24
+        "recall@20": 0.28
       },
       {
         "query_id": "final_skills_04",
         "category": "skills",
-        "ndcg@10": 0.4741,
-        "p@5": 0.6,
-        "recall@20": 0.4
+        "ndcg@10": 0.4892,
+        "p@5": 0.8,
+        "recall@20": 0.28
       },
       {
         "query_id": "final_skills_05",
         "category": "skills",
-        "ndcg@10": 0.8116,
+        "ndcg@10": 0.8486,
         "p@5": 0.8,
-        "recall@20": 0.6
+        "recall@20": 0.48
       },
       {
         "query_id": "final_skills_06",
         "category": "skills",
-        "ndcg@10": 0.6844,
-        "p@5": 0.6,
-        "recall@20": 0.44
+        "ndcg@10": 0.7779,
+        "p@5": 0.8,
+        "recall@20": 0.4
       },
       {
         "query_id": "final_skills_07",
         "category": "skills",
-        "ndcg@10": 0.1269,
-        "p@5": 0.0,
-        "recall@20": 0.2
+        "ndcg@10": 0.1708,
+        "p@5": 0.4,
+        "recall@20": 0.16
       },
       {
         "query_id": "final_skills_08",
         "category": "skills",
-        "ndcg@10": 0.9364,
-        "p@5": 1.0,
-        "recall@20": 0.64
+        "ndcg@10": 0.7026,
+        "p@5": 0.6,
+        "recall@20": 0.48
       },
       {
         "query_id": "final_skills_09",
         "category": "skills",
-        "ndcg@10": 0.4935,
+        "ndcg@10": 0.3946,
         "p@5": 0.4,
-        "recall@20": 0.44
+        "recall@20": 0.32
       },
       {
         "query_id": "final_skills_10",
         "category": "skills",
-        "ndcg@10": 0.5549,
-        "p@5": 0.8,
+        "ndcg@10": 0.5538,
+        "p@5": 1.0,
         "recall@20": 0.36
       },
       {
         "query_id": "final_seniority_01",
         "category": "seniority",
-        "ndcg@10": 0.8253,
+        "ndcg@10": 0.98,
         "p@5": 0.6,
         "recall@20": 1.0
       },
       {
         "query_id": "final_seniority_02",
         "category": "seniority",
-        "ndcg@10": 0.8412,
-        "p@5": 1.0,
-        "recall@20": 0.9
+        "ndcg@10": 0.7622,
+        "p@5": 0.6,
+        "recall@20": 0.8
       },
       {
         "query_id": "final_seniority_03",
         "category": "seniority",
-        "ndcg@10": 0.5919,
-        "p@5": 0.4,
-        "recall@20": 0.48
+        "ndcg@10": 0.3996,
+        "p@5": 0.6,
+        "recall@20": 0.2
       },
       {
         "query_id": "final_seniority_04",
         "category": "seniority",
-        "ndcg@10": 0.3113,
-        "p@5": 0.4,
-        "recall@20": 1.0
+        "ndcg@10": 0.2152,
+        "p@5": 0.2,
+        "recall@20": 0.6667
       },
       {
         "query_id": "final_seniority_05",
         "category": "seniority",
-        "ndcg@10": 0.6805,
-        "p@5": 0.8,
-        "recall@20": 0.8
+        "ndcg@10": 0.6371,
+        "p@5": 1.0,
+        "recall@20": 0.7
       },
       {
         "query_id": "final_seniority_06",
         "category": "seniority",
-        "ndcg@10": 0.385,
+        "ndcg@10": 0.2673,
         "p@5": 0.4,
-        "recall@20": 0.36
+        "recall@20": 0.16
       },
       {
         "query_id": "final_seniority_07",
         "category": "seniority",
-        "ndcg@10": 0.7002,
+        "ndcg@10": 0.924,
         "p@5": 0.6,
         "recall@20": 1.0
       },
       {
         "query_id": "final_seniority_08",
         "category": "seniority",
-        "ndcg@10": 0.798,
-        "p@5": 1.0,
-        "recall@20": 0.6
+        "ndcg@10": 0.7785,
+        "p@5": 0.8,
+        "recall@20": 0.7
       },
       {
         "query_id": "final_seniority_09",
         "category": "seniority",
-        "ndcg@10": 0.2014,
+        "ndcg@10": 0.2941,
         "p@5": 0.4,
-        "recall@20": 0.4
+        "recall@20": 0.16
       },
       {
         "query_id": "final_seniority_10",
         "category": "seniority",
-        "ndcg@10": 0.6419,
-        "p@5": 0.4,
+        "ndcg@10": 0.8847,
+        "p@5": 0.2,
         "recall@20": 1.0
       },
       {
         "query_id": "final_language_01",
         "category": "language",
-        "ndcg@10": 0.5778,
-        "p@5": 0.8,
-        "recall@20": 0.6667
+        "ndcg@10": 0.2203,
+        "p@5": 0.4,
+        "recall@20": 0.25
       },
       {
         "query_id": "final_language_02",
         "category": "language",
-        "ndcg@10": 0.6206,
-        "p@5": 0.6,
-        "recall@20": 0.52
+        "ndcg@10": 0.2517,
+        "p@5": 0.4,
+        "recall@20": 0.36
       },
       {
         "query_id": "final_language_03",
         "category": "language",
-        "ndcg@10": 0.6257,
+        "ndcg@10": 0.373,
         "p@5": 0.4,
-        "recall@20": 0.8333
+        "recall@20": 0.25
       },
       {
         "query_id": "final_language_04",
         "category": "language",
-        "ndcg@10": 0.6635,
-        "p@5": 0.8,
-        "recall@20": 0.48
+        "ndcg@10": 0.295,
+        "p@5": 0.4,
+        "recall@20": 0.32
       },
       {
         "query_id": "final_language_05",
         "category": "language",
-        "ndcg@10": 0.6644,
-        "p@5": 0.6,
-        "recall@20": 0.4167
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0833
       },
       {
         "query_id": "final_language_06",
         "category": "language",
-        "ndcg@10": 0.5079,
-        "p@5": 0.6,
-        "recall@20": 0.44
+        "ndcg@10": 0.3409,
+        "p@5": 0.4,
+        "recall@20": 0.32
       },
       {
         "query_id": "final_language_07",
         "category": "language",
-        "ndcg@10": 0.4675,
-        "p@5": 0.4,
-        "recall@20": 0.6667
+        "ndcg@10": 0.0342,
+        "p@5": 0.0,
+        "recall@20": 0.1667
       },
       {
         "query_id": "final_language_08",
         "category": "language",
-        "ndcg@10": 0.7469,
-        "p@5": 0.6,
-        "recall@20": 0.8
+        "ndcg@10": 0.4704,
+        "p@5": 0.4,
+        "recall@20": 0.6
       },
       {
         "query_id": "final_language_09",
         "category": "language",
-        "ndcg@10": 0.3508,
-        "p@5": 0.6,
-        "recall@20": 0.8
+        "ndcg@10": 0.3273,
+        "p@5": 0.2,
+        "recall@20": 0.4
       },
       {
         "query_id": "final_language_10",
         "category": "language",
-        "ndcg@10": 0.6087,
-        "p@5": 0.6,
-        "recall@20": 0.44
+        "ndcg@10": 0.5793,
+        "p@5": 0.8,
+        "recall@20": 0.32
       },
       {
         "query_id": "final_location_01",
         "category": "location",
-        "ndcg@10": 0.3421,
-        "p@5": 0.4,
-        "recall@20": 0.24
+        "ndcg@10": 0.5686,
+        "p@5": 0.8,
+        "recall@20": 0.4
       },
       {
         "query_id": "final_location_02",
         "category": "location",
-        "ndcg@10": 0.4885,
+        "ndcg@10": 0.6678,
         "p@5": 0.6,
-        "recall@20": 0.32
+        "recall@20": 0.4
       },
       {
         "query_id": "final_location_03",
         "category": "location",
-        "ndcg@10": 0.0,
-        "p@5": 0.0,
-        "recall@20": 0.4
+        "ndcg@10": 0.4996,
+        "p@5": 0.4,
+        "recall@20": 0.6
       },
       {
         "query_id": "final_location_04",
@@ -1048,16 +1048,16 @@
       {
         "query_id": "final_location_05",
         "category": "location",
-        "ndcg@10": 0.4283,
-        "p@5": 0.6,
-        "recall@20": 0.3333
+        "ndcg@10": 0.7521,
+        "p@5": 1.0,
+        "recall@20": 0.7143
       },
       {
         "query_id": "final_location_06",
         "category": "location",
-        "ndcg@10": 0.431,
-        "p@5": 0.6,
-        "recall@20": 0.28
+        "ndcg@10": 0.5613,
+        "p@5": 0.8,
+        "recall@20": 0.4
       },
       {
         "query_id": "final_location_07",
@@ -1069,51 +1069,51 @@
       {
         "query_id": "final_location_08",
         "category": "location",
-        "ndcg@10": 0.357,
+        "ndcg@10": 0.6201,
         "p@5": 0.6,
-        "recall@20": 0.24
+        "recall@20": 0.52
       },
       {
         "query_id": "final_location_09",
         "category": "location",
-        "ndcg@10": 0.6718,
+        "ndcg@10": 0.4441,
         "p@5": 0.6,
-        "recall@20": 0.36
+        "recall@20": 0.28
       },
       {
         "query_id": "final_location_10",
         "category": "location",
-        "ndcg@10": 0.4963,
-        "p@5": 0.6,
-        "recall@20": 0.32
+        "ndcg@10": 0.7696,
+        "p@5": 0.8,
+        "recall@20": 0.52
       },
       {
         "query_id": "final_visa_01",
         "category": "visa",
-        "ndcg@10": 0.7586,
-        "p@5": 0.2,
-        "recall@20": 1.0
-      },
-      {
-        "query_id": "final_visa_02",
-        "category": "visa",
-        "ndcg@10": 0.1947,
+        "ndcg@10": 0.1564,
         "p@5": 0.0,
         "recall@20": 0.3333
       },
       {
+        "query_id": "final_visa_02",
+        "category": "visa",
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
+      },
+      {
         "query_id": "final_visa_03",
         "category": "visa",
-        "ndcg@10": 0.1947,
+        "ndcg@10": 0.0,
         "p@5": 0.0,
         "recall@20": 0.3333
       },
       {
         "query_id": "final_visa_04",
         "category": "visa",
-        "ndcg@10": 0.1631,
+        "ndcg@10": 0.0,
         "p@5": 0.0,
-        "recall@20": 0.6667
+        "recall@20": 0.3333
       },
       {
         "query_id": "final_visa_05",
@@ -1125,16 +1125,16 @@
       {
         "query_id": "final_visa_06",
         "category": "visa",
-        "ndcg@10": 0.1672,
+        "ndcg@10": 0.0,
         "p@5": 0.0,
-        "recall@20": 0.6667
+        "recall@20": 0.0
       },
       {
         "query_id": "final_visa_07",
         "category": "visa",
-        "ndcg@10": 0.6105,
-        "p@5": 0.2,
-        "recall@20": 0.6667
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.3333
       },
       {
         "query_id": "final_visa_08",
@@ -1146,38 +1146,46 @@
       {
         "query_id": "final_visa_09",
         "category": "visa",
-        "ndcg@10": 0.425,
-        "p@5": 0.2,
-        "recall@20": 0.3333
+        "ndcg@10": 0.0,
+        "p@5": 0.0,
+        "recall@20": 0.0
       },
       {
         "query_id": "final_visa_10",
         "category": "visa",
-        "ndcg@10": 0.148,
+        "ndcg@10": 0.0,
         "p@5": 0.0,
-        "recall@20": 0.3333
+        "recall@20": 0.0
       }
     ]
   },
   "cost_summary": {
-    "total_cost_usd": 0.000247,
+    "total_cost_usd": 0.001453,
     "total_calls": 170,
-    "avg_latency_ms": 367.84,
+    "avg_latency_ms": 690.83,
     "by_provider": {
       "openai": {
         "calls": 170,
-        "cost_usd": 0.00024746,
-        "latency_ms": 62533.24270001394,
+        "cost_usd": 0.0014533200000000001,
+        "latency_ms": 117440.38049999924,
         "failures": 0
       }
     },
     "by_task": {
       "embed": {
         "calls": 170,
-        "cost_usd": 0.00024746,
-        "latency_ms": 62533.24270001394,
+        "cost_usd": 0.0014533200000000001,
+        "latency_ms": 117440.38049999924,
         "failures": 0
       }
-    }
+    },
+    "embed_providers": [
+      "openai"
+    ],
+    "embed_models": [
+      "text-embedding-3-small"
+    ],
+    "n_job_vectors": 120,
+    "allow_local_fallback": false
   }
 }
