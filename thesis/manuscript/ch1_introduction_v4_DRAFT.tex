@@ -1,0 +1,85 @@
+% ch1_introduction_v4_DRAFT.tex -- DRAFT 10 Dec 2026 (prepared with Claude).
+% Chapter 1 of main_v3.tex with three changes: pilot paragraph (old numbers removed),
+% specific objectives + "What this work adds" (v4 design), appendix sentence.
+% Everything else is word for word from main_v3.tex.
+\chapter{Introduction}
+
+Early-career job seekers looking for data roles in Germany and neighbouring countries usually have to consult several job boards.
+BA Jobsuche, EURES, Arbeitnow, Berlin Startup Jobs and company career pages all publish ads, but the fields never line up cleanly.
+Even the same skill can be written three different ways.
+What a seeker actually needs is a short list that still respects hard rules: junior versus senior, German versus English, Berlin versus remote, visa wording if it exists.
+
+I built DataForge before this master's work.
+It is a live European early-career data and AI job store on an S3 lakehouse \citep[cf.][]{armbrust2021lakehouse} in Frankfurt, organised in three layers that DataForge calls Bronze, Silver and Gold.
+The site already has a keyword Career Matching Wizard and an embedding-based Match path.
+That product work is the \emph{case}.
+The research question is narrower: on this store, when does semantic ranking help, and when is a keyword method safer?
+
+\section{Background}
+Keyword search has long been the default on job boards: it counts the terms that a query and an advert share and ranks the adverts by that overlap.
+It is easy to explain, and it keeps tokens such as ``Berlin'' or ``Werkstudent'' in the score.
+The downside is paraphrase: ``NLP'' and ``natural language processing'' may not meet.
+
+Semantic matching flips that trade-off.
+Embeddings compare meaning, so wording can drift and the job still rises.
+The failure mode studied here is different.
+A list can look skill-relevant and still push a Munich on-site role, a senior title, or a visa-blocked advert to someone who asked for the opposite.
+
+Surveys map content-based, collaborative and hybrid job recommenders \citep[cf.][]{deruijt2021jrs}; \citep[cf.][pp.~5127--5142]{alotaibi2012survey}.
+Person-job fit papers push neural joint models on big platforms \citep[cf.][pp.~25--34]{qin2018personjob}; \citep[cf.][pp.~1--17]{zhu2018personjob}.
+This study is deliberately smaller: one seeker-facing store, typed queries and a few fixed rankers.
+
+An early pilot and a first full evaluation did not show a clear win for semantic matching either way.
+Both used relevance labels that were not made by people, so their scores are not reported here (Section~\ref{sec:first_eval}).
+For this reason the study does not try to force a semantic win.
+I test \emph{when} it helps and when the keyword baseline is safer, with labels that two people graded by hand.
+
+\section{Problem statement}
+An average near-tie can hide two stories.
+Either embeddings are just weak on this corpus, or they help on some query types and fail on others.
+The failure that matters for a seeker is concrete: the top-10 looks related, yet a working-student rule, a language rule, a city, or a visa line is gone.
+The wizard is clumsier with paraphrases, but those hard words often stay visible.
+I study that trade-off with a locked plan on DataForge (the approved research proposal).
+
+\section{Research objectives}
+\subsection{General objective}
+Find when semantic job matching on DataForge ranks suitable jobs higher than the keyword wizard, and when it does not.
+Explain misses where seniority, language, location or visa wording matters.
+
+\subsection{Specific objectives}
+\begin{enumerate}
+\item Read literature on job matching, keyword versus semantic search, ranking metrics, relevance judgement, and the line between seeker advice and hiring tools.
+\item Write a new query set of 50 natural queries, ten each for skills, seniority, language, location and visa, and freeze grading criteria before any pair is graded.
+\item Compare three methods that stay distinct --- wizard, TF-IDF, semantic embeddings --- overall and by category, on human-graded pairs from complete queries.
+\item Test overall differences with a paired randomization test and bootstrap intervals (the proposal named the Wilcoxon signed-rank test, which is kept as a secondary check; Section~\ref{sec:deviations}).
+\item Check whether semantic short lists contain more adverts that clearly break a hard requirement, and keep those apart from adverts that only do not mention it.
+\item Check language-model fields for seniority, language, location and visa against a human reading of a job sample.
+\item Have every pair graded by two people independently, report their agreement, and compare a language-model judge with them, reporting its results separately.
+\item Write the thesis and the required research paper with a substantial theoretical background chapter.
+\end{enumerate}
+
+\section{What this work adds}
+The thesis adds a typed comparison of keyword and semantic ranking on 500 complete adverts, graded by two people on 359 pairs from 15 complete queries; a count of adverts in each short list that break a hard requirement, kept apart from adverts that are only silent on it; a human check of language-model fields; and a direct comparison of a language-model judge with two human graders on the same pairs.
+It also documents how a first evaluation with rule-made labels was found and replaced (Section~\ref{sec:first_eval}).
+Cost, provider choice and lakehouse operations stay in the method notes --- not as extra research questions.
+I also keep clear non-goals: no lakehouse rebuild, no multi-provider comparison, no cost model as a research claim, and no ranking of people for employers.
+Every deviation from the registered plan is listed in Section~\ref{sec:deviations}.
+
+\section{How the chapters are organised}
+Chapter~2 is the long literature chapter.
+Chapter~3 locks RQ1--RQ3 and H1--H4.
+Chapter~4 covers design, data, the rankers, the labels and significance.
+Chapter~5 is results.
+Chapter~6 discusses when semantic matching helps and when it does not.
+Chapter~7 covers implications, future work and the conclusions.
+The appendices give per-query scores, the human grading details and the replication material.
+References are one Harvard list.
+
+
+
+\section{Author motivation and practical context}
+I built the store, so a poor short list is a practical problem for me rather than an abstract one.
+If the Match path promotes the wrong city, a seeker loses time on adverts that cannot work for them.
+That is the reason for a small, typed comparison instead of a larger neural architecture.
+The research paper reports the same claim in IEEE form; the thesis keeps the longer argument, the limitations and the full literature chapter.
+

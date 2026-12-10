@@ -91,3 +91,10 @@ The claim checks used a fetch tool's account of each paper's full text (Smucker,
 
 ## Status (4 Dec 2026)
 All fixes 1–8 have been applied to final_submission/main.tex, ref.bib and paper/ieee_paper.tex. The randomization test is now primary in the thesis and in v3_evaluate.py. The 7 new references were added. Backups: *_before_refcheck.*
+
+## Addendum (10 Dec 2026, v4)
+- v4 cites 51 keys: the 49 above (incl. the 7 added 4 Dec) plus two new ones.
+- cohen1968weighted: checked on PubMed 19673146 (Psychol Bull 70(4):213–220, doi 10.1037/h0026256); title corrected ("agreement *with* provision"). Full text only via APA PsycNET; exact page of the formula still to be confirmed by the author.
+- efron1993bootstrap: Routledge ISBN 978-0-412-04231-7; Ch. 13 "Confidence intervals based on bootstrap percentiles", pp. 168–177 (from the book's table of contents and course notes citing those pages). Not read in full; the author is to check.
+- Crossref could not be reached from this session on 10 Dec, so the 49 earlier entries were not re-resolved; they are unchanged since the 4 Dec check (same keys and fields).
+- Open: hevner2004dsr pages 75–105 vs Crossref 75–106; yin2018case edition/chapter.

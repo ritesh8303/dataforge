@@ -1,0 +1,528 @@
+% =====================================================================
+% ch4_methodology_v4_DRAFT.tex  --  DRAFT, 9 Dec 2026 (prepared with Claude)
+%
+% Replaces ch4_methodology_v3.tex for the supervisor evaluation plan
+% (Prof. Ahmed, 6 Dec 2026). ch4_methodology_v3.tex is NOT changed.
+% To try it: in main_v3.tex change \input{ch4_methodology_v3} to
+% \input{ch4_methodology_v4_DRAFT}.
+%
+% Markers:
+%   \PH{...}           red [NUMBER: ...]  = fill in after grading / the judge run
+%   \authorcheck{...}  red [AUTHOR TO CONFIRM: ...] (already defined in main_v3.tex)
+%   % KEPT FROM v3     = text copied word for word from ch4_methodology_v3.tex
+%   % NEW / % CHANGED  = new or rewritten text
+% What was removed from v3 and why: see v4_DRAFT_CHANGES.md.
+% Plain draft on purpose: rewrite every sentence in your own words.
+% =====================================================================
+\providecommand{\PH}[1]{\textcolor{red}{\textbf{[NUMBER: #1]}}}
+\providecommand{\authorcheck}[1]{\textcolor{red}{\textbf{[AUTHOR TO CONFIRM: #1]}}}
+
+\chapter{Methodology}
+
+% CHANGED
+\section{Research design}
+I treat this as design science on one running system \citep[cf.][pp.~75--105]{hevner2004dsr}; \citep[cf.][pp.~45--77]{peffers2007dsrm}.
+DataForge is the artefact, and the contribution is a careful evaluation of the ranking methods it already uses.
+A single case is enough here, because I want to know when one method helps on this store, not which method is best for every job board \citep[cf.][]{yin2018case}.
+
+The main evidence is a set of 359 query--job pairs that two people graded by hand, each without seeing the other's grades or the method that found the job.
+The three overall comparisons between the keyword wizard, TF-IDF and semantic ranking on these human grades carry the confirmatory claim at $\alpha=0.05$.
+Everything reported per query category is descriptive, because each category has only three queries.
+A language-model judge graded the same pairs with the same rules.
+Its grades are used for one separate question: how far an automatic judge agrees with the human graders, and where it does not.
+Its results are always reported apart from the human results and are never mixed with them.
+
+The snapshot, the queries and the rankings were frozen on 3 December 2026.
+The grading criteria (version 1.0) and the evaluation set were frozen on 6 December 2026, before any pair was graded (Section~\ref{sec:run_order}).
+Every difference from the approved proposal is listed in Section~\ref{sec:deviations}.
+
+% CHANGED (v2 paragraph shortened, 3 Dec design added)
+\section{Earlier evaluations and why they were replaced}
+\label{sec:first_eval}
+A first evaluation was run in October and November 2026 on 120 jobs and 50 template queries.
+A check of its code and data in December showed three problems.
+First, all 737 relevance grades came from a keyword-overlap rule and were never changed by a person; my own manual grades agreed with them only at chance level ($\kappa=-0.03$, $n=20$).
+Because the rule counts shared words, it favours keyword rankers by construction.
+Second, 98 of the 120 adverts were stored in cut form, so lines about language or visa near the end of an advert were often missing.
+Third, the queries followed a fixed template that repeated the constraint word, which also helps exact-match methods.
+
+On 3 December 2026 I built a new snapshot with complete adverts and 50 natural queries (Section~\ref{sec:datasets}).
+The first plan for grading it was to let a language model grade all 1{,}633 pooled pairs and to use a human sample only to check the model.
+I discussed this plan with my first supervisor, and on 6 December 2026 it was replaced, before any pair had been graded and before the judge had been run.
+The supervisor asked for five changes: grade about 350 pairs from complete queries in all five categories, with the jobs of all three methods; use a blind and independent second grader and weighted Cohen's $\kappa$; report the language-model grades separately from the human grades and study where they disagree; treat a requirement that an advert does not mention differently from one it clearly states and the seeker does not meet, especially for language and visa; and fix the grading criteria before grading starts.
+This chapter describes that design.
+
+The ranking methods were not changed between the evaluations.
+No result from the earlier evaluations is reported as a finding; they appear only as lessons in Section~\ref{sec:validity}.
+
+% KEPT FROM v3, except the last paragraph of the section (CHANGED)
+\section{Choice of method and alternatives}
+\label{sec:method_choice}
+Several research methods could answer the question of when semantic matching helps. I chose an offline test-collection evaluation inside a design-science case study, and this section explains why, with the main alternatives and their costs.
+
+\paragraph{Online A/B test or user study.}
+A live test with real seekers would measure what matters most in the end: whether people find and apply to suitable jobs. It is also the only way to see effects that an offline score cannot show, because offline and online results can disagree \citep[cf.][pp.~169--176]{garcin2014offline}. It was not chosen for three reasons. DataForge does not yet have enough traffic for a powered experiment within the 16-week thesis period, a live test with personal data would need consent and data-protection work \citep[cf.][]{eu2016gdpr}, and the results would mix ranking quality with interface effects. A live study is therefore future work (Chapter~7).
+
+\paragraph{Literature-only thesis.}
+A structured literature review would avoid data collection entirely, but it could not say how the three methods behave on this store, with its German--English adverts and early-career constraints. The research gap in Chapter~2 is exactly that missing case evidence.
+
+\paragraph{Training a new neural model.}
+A trained person-job model or a fine-tuned encoder could perform better \citep[cf.][pp.~25--34]{qin2018personjob}; \citep[cf.][]{lavi2021consultantbert}, but it needs large labelled data that a small seeker-facing store does not have, and it would turn the thesis into model engineering instead of an evaluation of the methods the product already uses.
+
+\paragraph{Offline test-collection evaluation (chosen).}
+A frozen set of jobs, a fixed set of typed queries and graded relevance judgements make the comparison reproducible and fair to every method \citep[cf.][pp.~355--370]{voorhees2001philosophy}. Its main weaknesses are known. Judging only the pooled top results can underestimate methods that find unjudged relevant jobs \citep[cf.][pp.~307--314]{zobel1998reliable}, offline scores are not online behaviour, and the labels depend on who or what judges relevance. Language models can now produce such judgements cheaply, but they need to be checked against human grades before they can be trusted \citep[cf.][pp.~39--50]{faggioli2023perspectives}; \citep[cf.][]{clarke2024llmjudge}. This study answers these weaknesses with pooling over all three compared methods, two independent human graders as the reference, a language-model judge that is compared with the humans and reported on its own, and explicit limits in Chapter~6.
+
+The design-science frame \citep[cf.][pp.~75--105]{hevner2004dsr}; \citep[cf.][pp.~45--77]{peffers2007dsrm} fits because the artefact already exists and the question is its usefulness for a stated purpose. The case-study frame \citep[cf.][]{yin2018case} fits because the evidence is bounded by one store and one snapshot, which also limits how far the results can be generalised.
+
+% KEPT FROM v3 (word for word)
+\section{Case system: DataForge}
+Jobs sit in a lakehouse on S3 in Frankfurt \citep[cf.][]{armbrust2021lakehouse}, in three layers that the project names Bronze (raw), Silver (cleaned) and Gold (serving).
+The product already offers the keyword Career Matching Wizard and a Match path that can use dense embeddings.
+That engineering is prior work: it is the case setting, not the thesis deliverable.
+Structured language-model tags (seniority, visa stance, language, city, work mode) are not used by the RQ1 rankers; they are used only in RQ3.
+
+The platform around the evaluation was made more robust during the thesis period (state on 5 December 2026).
+The OpenAI and Match API keys are now stored only in AWS Systems Manager Parameter Store as encrypted values; the Terraform configuration no longer contains them.
+Terraform manages only the configuration of the Lambda functions, and the code is deployed by a separate script that bundles the Python dependencies.
+If the Match API cannot read its key, it now refuses requests (status code 503) instead of running without authentication.
+Failed pipeline runs in AWS Step Functions are logged as errors, and email alerts are active.
+Jobs API responses are split into pages so that each response stays under the 6~MB limit of AWS Lambda.
+
+Two data-quality signals are shown to users.
+A job counts as stale when it is older than 14 days.
+A job that is stale and also has a dead link is placed in the ``dead'' trust tier, because a dead link is the stronger signal, and the platform reports a breakdown so that the counts add up (on 5 December 2026: 737 stale jobs, of which 710 are in the stale tier and 27 have a dead link).
+Link health is now checked every week by a scheduled GitHub Action.
+Before this change the last check was about two months old and had found 3 dead links; the first weekly check found 32.
+None of these changes affects the evaluation, because it reads frozen snapshots (Section~\ref{sec:datasets}).
+
+\section{Datasets}
+\label{sec:datasets}
+% KEPT FROM v3 (word for word)
+\paragraph{Job snapshot.}
+On 3 December 2026 I exported all 10{,}875 live adverts from the DataForge Jobs API and kept the 4{,}904 that belong to data and AI work.
+From this pool a script drew 500 adverts (seed 20261203) using fixed quotas for 14 groups, so that every query category has enough adverts to find: working student 45, internship 40, junior 45, visa-related 90, German-language 45, English-only 25, Berlin 40, Munich 20, Hamburg 20, Frankfurt 15, Cologne 12, London 25, remote 40 and other 38.
+Where the API text was cut, the script fetched the full text from the advert page; 25 candidates whose full text could not be recovered were replaced by others from the same group.
+Left-over HTML was removed from 330 descriptions.
+In the frozen snapshot no description is cut; lengths range from 861 to 19{,}097 characters (median 5{,}295).
+The sources are company career pages (301), Arbeitnow (86), the Federal Employment Agency (78), EURES (17), Himalayas (11), Jobicy (5) and Remotive (2).
+The adverts mix German and English, often within one text.
+
+% CHANGED
+\paragraph{Queries.}
+On 3 December 2026 I wrote 50 queries, ten per category: skills, seniority, language, location and visa.
+They are phrased as a seeker would type them, without a template; two are in German.
+Each constraint query names one hard constraint, such as working student, German as working language, a city, or visa support.
+All 50 were ranked and frozen, but only 15 of them, three per category, are graded in this study.
+Section~\ref{sec:evalset} explains how the 15 were chosen, and Table~\ref{tab:eval_queries} lists them.
+Appendix~\ref{app:replication} lists all 50.
+
+\begin{table}[ht]
+\centering
+\caption{The 15 graded queries (three per category) and the number of pairs each adds to the evaluation set.}
+\label{tab:eval_queries}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{2.6cm}|Y|c|}
+\hline
+\textbf{ID} & \textbf{Constraint} & \textbf{Query text} & \textbf{Pairs} \\
+\hline
+\texttt{v3\_skills\_01} & (none) & Entry-level data analyst role using SQL and Python to build dashboards and reports & 25 \\
+\hline
+\texttt{v3\_skills\_05} & (none) & Data scientist role doing statistics, experimentation and predictive modelling in Python & 21 \\
+\hline
+\texttt{v3\_skills\_09} & (none) & MLOps engineer automating model training and deployment with Docker and Kubernetes & 24 \\
+\hline
+\texttt{v3\_seniority\_03} & working student & Part-time student job in machine learning or AI while I study & 23 \\
+\hline
+\texttt{v3\_seniority\_07} & internship & Machine learning internship working on real production models & 20 \\
+\hline
+\texttt{v3\_seniority\_10} & junior & Junior software engineer role in a data or AI team & 27 \\
+\hline
+\texttt{v3\_language\_07} & German & Deutschsprachige Stelle als Data Analyst oder BI Analyst & 23 \\
+\hline
+\texttt{v3\_language\_08} & German & Data engineer job where German is the main working language & 25 \\
+\hline
+\texttt{v3\_language\_09} & German & Machine-Learning-Entwickler mit sehr guten Deutschkenntnissen & 25 \\
+\hline
+\texttt{v3\_location\_01} & Berlin & Data analyst job in Berlin & 21 \\
+\hline
+\texttt{v3\_location\_05} & Hamburg & Data or BI analyst role in Hamburg & 25 \\
+\hline
+\texttt{v3\_location\_09} & remote & Fully remote data engineering job & 24 \\
+\hline
+\texttt{v3\_visa\_03} & relocation and visa support & Machine learning engineer job with relocation and visa support & 25 \\
+\hline
+\texttt{v3\_visa\_07} & visa support & Data role with visa support for applicants from outside the EU & 26 \\
+\hline
+\texttt{v3\_visa\_10} & visa sponsorship & Product analyst role with sponsorship for a residence permit & 25 \\
+\hline
+\multicolumn{3}{|r|}{\textbf{Total}} & \textbf{359} \\
+\hline
+\end{tabularx}
+\end{table}
+
+% NEW figure (10 Dec 2026): figures/fig_pipeline_v4_DRAFT.tex/.pdf
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_pipeline_v4_DRAFT.pdf}
+\caption{Evaluation pipeline: frozen snapshot, queries and rankings; the 359-pair evaluation set graded by two blind human graders and, separately, by a language-model judge; the human field check for RQ3.}
+\label{fig:pipeline}
+\end{figure}
+Figure~\ref{fig:pipeline} shows the whole pipeline.
+
+% CHANGED (BM25 and filter lists are no longer graded)
+\section{Ranking methods}
+All methods rank all 500 adverts for every query, and the top 20 are stored.
+Ties are broken by job identifier.
+Only the top 10 of each list is graded.
+
+\paragraph{Keyword wizard.}
+The product's Career Matching Wizard scores token overlap: skills 60\%, title 20\% and location 20\%.
+Tokens are lower-case strings of at least two letters or digits after German character folding, so short tokens such as AI, ML, BI, DE and EN are kept.
+
+\paragraph{TF-IDF.}
+A local TF-IDF model with the same tokeniser reads title, location, description and tags; terms are weighted as in Equation~\eqref{eq:tfidf} and compared by cosine similarity (Equation~\eqref{eq:cosine}) \citep[cf.][pp.~513--523]{salton1988termweighting}.
+For a document $d$ with term frequency $c(t,d)$, length $|d|$, collection size $N$ and document frequency $\mathrm{df}(t)$,
+\begin{equation}
+\label{eq:tfidf}
+\mathrm{tf\text{-}idf}(t,d)=\frac{c(t,d)}{|d|}\left(\log\frac{1+N}{1+\mathrm{df}(t)}+1\right).
+\end{equation}
+Cosine similarity between query vector $q$ and document vector $d$ is
+\begin{equation}
+\label{eq:cosine}
+\cos(q,d)=\frac{q\cdot d}{\|q\|\,\|d\|}.
+\end{equation}
+
+\paragraph{Semantic embeddings.}
+OpenAI \texttt{text-embedding-3-small} embeds each query and each advert (title, company, location, tags and description), and adverts are ranked by cosine similarity \citep[cf.][]{openai2024embeddings}; \citep[cf.][pp.~3982--3992]{reimers2019sbert}.
+The input is capped at 24{,}000 characters to stay inside the model's input limit; no advert in the snapshot is longer, so no text is cut.
+
+\paragraph{Lists that are not graded.}
+On 3 December 2026 three more lists were also produced: BM25, and two lists that filter by a structured field before semantic ranking.
+They are not part of the evaluation set, because the supervisor plan covers the three methods named in the proposal.
+They are therefore not scored in this thesis; BM25 and the filter-then-rank idea are named as future work in Chapter~7.
+
+% NEW
+\section{Evaluation set}
+\label{sec:evalset}
+\paragraph{Unit of sampling.}
+The unit of sampling is a whole query, not a single pair.
+For a chosen query, every job that any of the three methods ranks in its top 10 becomes one pair.
+Jobs found by more than one method appear once.
+Because every job in every method's top 10 is graded, all scores at depth 10 are fully judged for these queries \citep[cf.][pp.~307--314]{zobel1998reliable}.
+
+\paragraph{Choice of queries.}
+The target was about 350 pairs, the same number of queries in every category.
+With three queries per category, the target is about 70 pairs per category.
+For each category, a script listed all triples of its ten queries whose pooled pair count is closest to 70 and drew one triple at random (seed 20261206).
+The choice looked only at pool sizes, never at the job texts or at any method's score.
+The pool sizes of single queries ranged from 20 to 29 pairs.
+
+\paragraph{Result.}
+The set has 15 queries, 359 pairs and 215 distinct adverts: 70 pairs for skills, 70 for seniority, 73 for language, 70 for location and 76 for visa.
+Only 12 pairs were found by all three methods, so the three methods mostly return different jobs.
+Before grading, a script marked 12 pairs (6 adverts) as German-language adverts without any line about language; these are analysed as a separate group, because the criteria treat them as ``not mentioned'' for German (Section~\ref{sec:criteria}).
+
+\paragraph{Blinding.}
+The grading sheet shows only the query text and the advert (title, company, location and full text).
+It has no method name, rank, score, job identifier or query identifier, and the pairs are shuffled across queries.
+The link from each pair to its query and its methods is kept in a separate key file that the graders do not open.
+A manifest stores SHA-256 checksums of the input files (snapshot, queries, rankings) and of the sheet and the key, and the script made no API call.
+
+% NEW
+\section{Grading criteria}
+\label{sec:criteria}
+The criteria were written for this study and frozen as version 1.0 on 6 December 2026, after the supervisor agreed to them and before any pair was graded.
+From then on no wording may change.
+If a gap appears during grading, it is written in a freeze log, grading continues under version 1.0, and the gap is reported as a limitation.
+No rule was changed after version 1.0, and the freeze log has no later entry.
+The same rules apply to grader A, grader B and the language-model judge.
+
+\paragraph{Scale.}
+Each pair gets one grade from 0 to 3 (Table~\ref{tab:relevance_scale}).
+The question behind every grade is whether this candidate would reasonably apply to this job and could be hired for it.
+The gaps between the grades are meant to be equal, so that a weighted $\kappa$ can treat a 3-versus-2 disagreement as smaller than a 3-versus-0 one.
+For precision, a pair counts as relevant when its grade is 2 or 3; nDCG uses the grade itself.
+
+\begin{table}[ht]
+\centering
+\caption{Relevance scale of the grading criteria (version 1.0).}
+\label{tab:relevance_scale}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}p{2.6cm}|Y|}
+\hline
+\textbf{Grade} & \textbf{Label} & \textbf{Definition} \\
+\hline
+3 & Highly relevant & Same role and seniority. The candidate meets every must-have the advert states. No blocker. \\
+\hline
+2 & Relevant & Same or closely related role. Exactly one must-have is missing or only partly met, or the seniority is one step off. \\
+\hline
+1 & Marginally relevant & Related field or shared skills, but a different role focus, seniority two or more steps off, or two or more must-haves missing. \\
+\hline
+0 & Not relevant & A different occupation, or a hard requirement that the candidate clearly does not meet. \\
+\hline
+\end{tabularx}
+\end{table}
+
+A \emph{must-have} is something the advert marks as required (for example ``required'', ``must'', ``erforderlich'', or a plain list of requirements).
+Something marked ``preferred'', ``a plus'' or ``von Vorteil'' is a nice-to-have and never lowers a grade by itself.
+
+\paragraph{Not mentioned and not met.}
+This is the main change against the earlier rubric, in which an advert that did not state a constraint was graded 0.
+Now a requirement only counts against a pair when both sides state it: the advert says it is required, and the query says the candidate does not have it.
+Silence on either side is never a mismatch (Table~\ref{tab:not_mentioned}).
+
+\begin{table}[ht]
+\centering
+\caption{How a requirement affects the grade.}
+\label{tab:not_mentioned}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{2.4cm}|Y|}
+\hline
+\textbf{Advert says} & \textbf{Query says} & \textbf{Status} & \textbf{Effect on grade} \\
+\hline
+Required & Candidate has it & Met & None \\
+\hline
+Required & Candidate clearly lacks it & Not met & Hard requirement: grade 0. Other must-have: one missing must-have. \\
+\hline
+Nice to have & Candidate lacks it & Not met (soft) & None by itself; may decide a tie \\
+\hline
+Nothing & Anything & Not mentioned & None; treated as met \\
+\hline
+Required & Nothing & Unknown & None; treated as met, ``unknown'' flag set \\
+\hline
+\end{tabularx}
+\end{table}
+
+Only four \emph{hard requirements} can force a grade of 0 on their own, because they make hiring impossible rather than harder:
+(1) language, when the advert asks for a level the candidate clearly does not reach and the gap is more than one CEFR level;
+(2) work authorisation, when the advert excludes sponsorship or requires a valid permit and the query says the candidate needs sponsorship;
+(3) a legally required licence or degree;
+(4) on-site work in a city the candidate cannot reach, when the query rules out relocation.
+For language, ``fluent'', ``verhandlungssicher'' or ``native'' is read as C1 or above, ``very good'' or ``sehr gut'' as B2 or above, and ``good'' or ``gut'' as B1 or above.
+A gap of one level or less counts as one missing must-have, not as a blocker.
+
+The language an advert is written in, the company's country and the job title alone do not state a requirement.
+A German-language advert with no line about language is therefore ``not mentioned'' for German.
+Graders tick an ``implicit language'' flag for such pairs so that they can be analysed separately.
+This choice matters most for the language and visa queries, and the effect of it is discussed in Section~\ref{sec:validity}.
+
+\paragraph{Grading steps.}
+Every pair is graded in the same order: check the hard requirements first; judge role fit from the duties (the duties win when title and duties disagree); count missing must-haves (one missing gives at most 2, two or more at most 1); check seniority (one step off gives at most 2, two or more at most 1); take the lowest cap.
+When a case still sits between two grades, the lower grade is chosen.
+Unclear wording is treated as a nice-to-have, and keyword overlap alone earns nothing, so a sales role that lists SQL is still a different occupation.
+An advert that is empty, cut off before its requirements, or not a job advert is marked ``ungradable'' and left out of every metric.
+Graders write one short sentence of reasoning for every grade of 1 or 2 and for every 0 caused by a blocker.
+These sentences are what the disagreement analysis reads.
+
+% NEW
+\section{Human grading}
+\label{sec:human_grading}
+Two people graded all 359 pairs: grader A (the author) and grader B, an independent M.Sc.\ student whose only part in the study was grading; grader B did not contribute to building or evaluating DataForge.
+Grader B's identity is kept confidential; the grades are stored and reported under the codes A and B only.
+Grader B did not see grader A's grades and did not talk about single pairs with anyone until both sets were handed in.
+Both graders worked from the frozen criteria only.
+The instruction sheet of the criteria foresaw ten practice pairs. None were used: both graders started directly on the 359 pairs after reading the criteria, so there was no calibration round. This keeps the two sets fully independent, but it may lower their agreement (Section~\ref{sec:validity}).
+
+Both used the same offline grading page, a single HTML file built from the blind sheet.
+It shows one pair at a time, saves each grade in the browser, and exports the grades as a CSV file.
+It asks for a reason for grades 1 and 2 and for every blocker, and it locks a pair once more than 20 later pairs have been graded, so that early grades are not revised after the grader has seen many other adverts.
+Grader A graded between 7 and 9 December 2026 in several sessions; the median time between two saved grades was 8 seconds.
+Grader B graded all 359 pairs on 9 December 2026 in one session of 29 minutes, a median of 3 seconds per pair.
+The criteria had planned one to two minutes per pair, so both graders, and grader B in particular, worked much faster than planned (Section~\ref{sec:validity}).
+Grader B used only the grades 0 and 3 and set no blocker, flag or reason.
+Before any method score was computed, I decided to accept grader B's file unchanged rather than ask for a second round, and I recorded this decision with a checksum of both files.
+Both sets were complete before any language-model grade was opened.
+
+The \emph{human reference label} of a pair is the lower of the two grades.
+This follows the tie-break rule of the criteria: when two careful readers disagree, the pair sits between two grades, and the lower one is chosen.
+If either grader marked a pair as ungradable, the pair is ungradable.
+Both raw label sets are kept and reported, so that the effect of this choice can be seen.
+
+While the analysis scripts were being built, they were tested on grades that a language model produced inside a code editor.
+These test grades are not human labels.
+They are not used anywhere in the results, and the test run hid all per-method scores \authorcheck{keep this disclosure; it matches MODEL\_GRADES\_README.md}.
+
+% NEW
+\section{Language-model judge}
+\label{sec:llm_judge}
+The judge is OpenAI \texttt{gpt-4o-2024-08-06}, a pinned model snapshot rather than an alias that can change.
+It runs at temperature 0 with structured outputs, so every answer must match a fixed JSON schema.
+Each call grades one pair, so that no grade depends on another pair.
+The system message contains the three rule sections of the criteria word for word, with two short framing sentences: grade only from the text given, check hard requirements before role fit, and choose the lower grade when in doubt.
+The user message contains only the query and the advert, in the same form the human graders saw, without cutting the text.
+The judge sees no method, rank, score or identifier.
+
+The schema asks for the same fields as the grading page: a one-sentence reason, the blocker (none, language, visa, licence or location), the unknown flag, the implicit-language flag, and the grade (0--3 or ungradable).
+The reason comes first, so that the model states its evidence before it gives a grade.
+Studies on test collections report that such judges can order systems much like human judges do \citep[cf.][]{thomas2024llm}; \citep[cf.][]{upadhyay2024llmjudge}, but they can also be biased, and they should not replace human checks \citep[cf.][pp.~39--50]{faggioli2023perspectives}; \citep[cf.][]{clarke2024llmjudge}.
+This is why the judge's grades are reported apart from the human grades in this thesis.
+
+The full run took place on 9 December 2026, after both human sets were complete.
+It used 1{,}056{,}701 input and 16{,}893 output tokens and cost about US\$2.61.
+All 359 answers were valid, and none had to be repeated.
+The judge's grades were stored in a separate folder and were not opened until both human sets were complete.
+
+% NEW
+\section{Agreement and disagreement analysis}
+\label{sec:agreement}
+Agreement is measured for four pairs of label sets: A and B, A and the judge, B and the judge, and the human reference and the judge.
+Only pairs that both sides graded from 0 to 3 are used.
+The main figure is Cohen's weighted $\kappa$ with quadratic weights \citep[cf.][pp.~37--40]{cohen1960kappa}, in its weighted form \citep[cf.][pp.~213--220]{cohen1968weighted} \authorcheck{after reading Cohen (1968), narrow the page range to the page that defines weighted kappa}.
+With $k=4$ grades, observed proportions $o_{ij}$, expected proportions $e_{ij}$ from the two margins, and weights $w_{ij}$,
+\begin{equation}
+\label{eq:wkappa}
+\kappa_w=1-\frac{\sum_{i,j} w_{ij}\,o_{ij}}{\sum_{i,j} w_{ij}\,e_{ij}},\qquad
+w_{ij}=\frac{(i-j)^2}{(k-1)^2}\ \text{(quadratic)},\quad
+w_{ij}=\frac{|i-j|}{k-1}\ \text{(linear)}.
+\end{equation}
+The linear version is reported next to it, together with the exact agreement and the full $4\times4$ confusion matrix.
+The usual verbal bands \citep[cf.][]{landis1977kappa} are used only to describe the values; the criteria fixed no threshold in advance, so no result is accepted or rejected because of a $\kappa$ value.
+
+Pairs from the same query are not independent, because they share one query and one grader's reading of it.
+The 95\% confidence intervals are therefore computed with a bootstrap that resamples whole queries, not single pairs, and the interval is the 2.5th to 97.5th percentile of the resampled values \citep[cf.][pp.~168--177]{efron1993bootstrap} (2{,}000 resamples, seed 42).
+
+Every disagreement between A and B is listed.
+Every gap of two or more points between a human grader and the judge is read by hand and tagged with one cause: language blocker, visa blocker, other blocker, seniority, role fit, rule conflict, or advert quality.
+Pairs with the unknown flag, the implicit-language flag, or the script flag for German adverts without a language line are compared as a separate group, because they are where ``not mentioned'' and ``not met'' are easiest to confuse.
+
+% CHANGED
+\section{Retrieval metrics and statistical tests}
+\label{sec:metrics}
+The primary metric is nDCG@10 \citep[cf.][pp.~422--446]{jarvelin2002ndcg}.
+Support metrics are Precision@5 and Precision@10, with a grade of 2 or more counted as relevant, and the mean grade of the top 10.
+Recall is not reported, because the number of relevant adverts outside the pool is unknown.
+With grade $rel_i$ at rank $i$ and cut-off $k$, this thesis uses the common exponential-gain form of discounted cumulative gain \citep[cf.][pp.~89--96]{burges2005ranknet}, a variant of J\"arvelin and Kek\"al\"ainen's measure \citep[cf.][pp.~422--446]{jarvelin2002ndcg}:
+\begin{equation}
+\label{eq:ndcg}
+\mathrm{DCG@}k=\sum_{i=1}^{k}\frac{2^{rel_i}-1}{\log_2(i+1)},\qquad
+\mathrm{nDCG@}k=\frac{\mathrm{DCG@}k}{\mathrm{IDCG@}k},
+\end{equation}
+where $\mathrm{IDCG@}k$ is the DCG of the best possible order of all graded pairs of the query.
+Precision at a cut-off is
+\begin{equation}
+\label{eq:pr}
+\mathrm{P@}k=\frac{|\{\text{relevant}\}\cap \mathrm{Top}\text{-}k|}{k}.
+\end{equation}
+Ungradable pairs are removed from the lists before scoring.
+A query in which no pair is graded 1 or higher says nothing about the order of the methods; it is left out of means and tests, and the number of such queries is reported.
+
+All metrics are computed twice: once on the human reference labels and once on the judge's labels.
+The two sets of results are reported in separate tables and are never averaged or combined.
+As a check of the lower-of-two rule, the human scores are also computed on grader A's labels alone and on grader B's labels alone.
+
+The confirmatory test for each of the three overall comparisons (semantic--wizard, semantic--TF-IDF, wizard--TF-IDF) is a two-sided paired randomization test on the per-query nDCG@10 differences, with 100{,}000 random sign flips (seed 42) \citep[cf.][pp.~623--632]{smucker2007significance}.
+A Bonferroni correction for the three comparisons is applied ($\alpha/3$).
+Each comparison also reports a 95\% bootstrap confidence interval of the mean difference that resamples queries (2{,}000 resamples, seed 42), and the numbers of wins, losses and ties.
+The Wilcoxon signed-rank test named in the proposal is reported as a secondary check \citep[cf.][pp.~80--83]{wilcoxon1945}.
+With 15 queries the tests have low power, so a non-significant result does not show that two methods are equal.
+Per-category results rest on three queries each; they are shown as numbers per query and are not tested.
+
+% CHANGED
+\section{RQ2: constraint handling}
+\label{sec:rq2method}
+RQ2 asks whether semantic ranking loses mainly because it ignores hard constraints.
+Twelve of the 15 queries name a constraint.
+For each of them I count, in each method's top 10, the pairs that a human grader graded 0 because a hard requirement was clearly not met (a blocker), and, separately, the pairs where the advert does not mention the constraint (unknown or implicit-language flag).
+This split is the point of the supervisor's request: an advert that is silent on visa support is not the same as one that says ``no sponsorship''.
+The rule was fixed before unblinding: a pair counts as \emph{not met} when its human reference grade is 0 and at least one grader recorded a blocker; it counts as \emph{not mentioned} when it is not ``not met'' and either grader set the unknown or implicit-language flag, or the script marked it as a German advert without a language line. All other pairs count as \emph{other}.
+Only human labels are used for this count.
+The counts are shown per method and per query, for the queries on which semantic ranking loses to TF-IDF or the wizard and, as a control, for the queries on which it does not.
+With twelve queries this part is descriptive.
+Two features of the queries limit what it can show.
+The three language queries all ask for German, and the location queries do not rule out relocation, so under the criteria a location mismatch is a normal missing must-have and not a blocker.
+
+% CHANGED (rescoped 9 Dec 2026)
+\section{RQ3: enrichment fields}
+\label{sec:rq3method}
+Under the new plan, RQ3 is answered by the field check only.
+The filter-then-rank comparison of the earlier design is not part of the 359-pair set, so it could only be scored with language-model grades of pairs that no person has graded.
+That would go against the supervisor's request to base findings on human grades, so the comparison is moved to future work (Table~\ref{tab:deviations}).
+The question whether a wrong field can change the short list is therefore answered only indirectly, from the errors the field check finds.
+
+OpenAI \texttt{gpt-4o-mini} extracts five fields from each of the 500 adverts: seniority, language, city, visa stance and work mode.
+It reads the whole advert (capped at 20{,}000 characters; no advert is cut), at temperature 0 and with JSON output.
+A deterministic German--English rule set extracts the same fields as a second reference.
+Accuracy is measured against a human reading: I read 40 adverts, drawn at random across the 14 snapshot groups (seed 20261205), and record what each advert actually says, choosing ``unclear'' or ``not mentioned'' when it says nothing.
+This reading is done without seeing the model or rule values.
+For each field I report the share of adverts on which the model, and the rules, match the human value.
+The proposal names seniority, language, city and visa stance; work mode is reported in addition because the product shows it.
+Because the rules can only name six cities, ``other'' and ``unclear'' are treated as the same value when city values are compared.
+The 40 adverts are read with a separate offline page (\texttt{field\_check\_human.html}) that hides the model and rule values; I did the reading on 9 December 2026 with a simplified version of the page that shows one advert at a time, starts every field on ``unclear'' or ``not mentioned'', and colours sentences that contain simple keywords; it does not show any model or rule value.
+
+% CHANGED
+\section{Model choice, cost and ethics}
+\label{sec:model_cost}
+The semantic method is fixed to OpenAI \texttt{text-embedding-3-small}, as in the proposal; comparing providers is not a research question.
+Embedding the 500 adverts and 50 queries took 11 API calls (599{,}065 tokens, about US\$0.012).
+Extracting the fields from the 500 adverts with \texttt{gpt-4o-mini} took 634{,}617 input tokens (about US\$0.11).
+The language-model judge cost about US\$2.61 for the 359 pairs (Section~\ref{sec:llm_judge}).
+All semantic scores come from the OpenAI API; the evaluation scripts stop if the API does not answer correctly and never use the product's local keyword substitute.
+
+The adverts are public, and no seeker data is used.
+Grader B received only the criteria and the grading page, graded public adverts, and agreed by e-mail to take part before grading began. Grader B's name does not appear in the thesis or in the replication material; files that carry a grader's name are renamed to A and B before they are shared.
+I study short-list advice for seekers on one case, not hiring decisions.
+GDPR and the EU AI Act matter for later product use \citep[cf.][]{eu2016gdpr}; \citep[cf.][]{eu2024aiact}; this chapter only records the evaluation design.
+
+% CHANGED
+\section{How the run was ordered}
+\label{sec:run_order}
+The order of the steps protects the grades from the results.
+\begin{enumerate}
+\item 3 December 2026: snapshot, queries, field extraction and rankings produced and frozen with SHA-256 checksums.
+\item 6 December 2026: grading criteria frozen as version 1.0 after the supervisor agreed; the evaluation set and the blind sheet built from the frozen rankings without any API call.
+\item 7 December 2026: grading page built from the blind sheet.
+\item 7--9 December 2026: human grading by A and B, independently; both sets complete on 9 December.
+\item 9 December 2026: decision to accept grader B's file unchanged, recorded before any method score existed.
+\item 9 December 2026: language-model judge run on all 359 pairs; its output kept apart.
+\item 9 December 2026: only then the key was joined and the agreement, scores and tests computed.
+\end{enumerate}
+This order is the practical form of the design-science evaluate step \citep[cf.][pp.~45--77]{peffers2007dsrm}; \citep[cf.][pp.~75--105]{hevner2004dsr}.
+Replication material (snapshot, queries, rankings, criteria, blind sheet, grades, scripts and result files) is stored under \texttt{evals/v3/}, \texttt{evals/data/v3/} and \texttt{evals/data/v3\_supervisor/} in the DataForge repository; Appendix~\ref{app:replication} lists it.
+
+% CHANGED
+\section{Deviations from the registered plan}
+\label{sec:deviations}
+Table~\ref{tab:deviations} lists every point at which the executed study differs from the approved proposal.
+Each deviation is taken into account in Chapter~6.
+
+\begin{table}[ht]
+\centering
+\caption{Deviations from the registered plan.}
+\label{tab:deviations}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|Y|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|}
+\hline
+\textbf{Change} & \textbf{Reason} & \textbf{When} & \textbf{Affected} \\
+\hline
+Evaluation repeated on a new snapshot with new queries & The first run had rule-made labels, cut adverts and template queries (Section~\ref{sec:first_eval}) & After the first results & All RQs \\
+\hline
+15 queries (3 per category) graded instead of about 50 (10 per category) & About 350 pairs from complete queries was what two people could grade by hand in the time & 6 Dec.\ 2026, before grading & All RQs \\
+\hline
+Two independent human graders on every pair; human reference is the lower grade & Supervisor's request for a blind, independent second grader & 6 Dec.\ 2026 & All scores \\
+\hline
+New grading criteria (v1.0): ``not mentioned'' treated as met; only four hard requirements can force a 0 & The earlier rubric graded silence as failure; supervisor's request & 6 Dec.\ 2026, before grading & All scores, RQ2 \\
+\hline
+Language-model judge added, reported separately & Supervisor allowed model grading if checked against humans and kept apart & 6 Dec.\ 2026 & Agreement analysis \\
+\hline
+Paired randomization test as primary test; Wilcoxon kept as secondary check & Smucker et al.\ (2007) advise against the Wilcoxon test for IR & Before grading & All significance tests \\
+\hline
+Per-category results descriptive only & Three queries per category & 6 Dec.\ 2026 & RQ1 by category \\
+\hline
+BM25 and filter-then-rank lists not graded; RQ3 answered by the 40-advert field check only & Not part of the supervisor set, and the filter lists would have only model grades & 6--9 Dec.\ 2026 & RQ3, BM25 \\
+\hline
+No practice round before grading & Keeps the two graders independent; criteria v1.0 had foreseen ten practice pairs & Before grading & Grader agreement \\
+\hline
+Grader A gave 0 on 4 pairs where the advert was silent on visa or language support, against the rule that silence counts as met & Grader A's deliberate judgement that a seeker who needs a visa or a language exemption cannot rely on a silent advert; grades not changed after unblinding & 7--9 Dec.\ 2026, during grading & Human reference (4 of 359 pairs) \\
+\hline
+Recall@20 dropped & Relevant adverts outside the pool are unknown & 6 Dec.\ 2026 & Support metrics \\
+\hline
+\end{tabularx}
+\end{table}
+
+The new queries were written after the results of the first evaluation were known.
+This is a risk, because I could have written queries that suit one method.
+To limit it, the queries describe typical early-career searches for each category, the ranking methods were not changed, and the 15 graded queries were drawn by a script that saw only pool sizes.

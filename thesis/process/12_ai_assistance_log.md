@@ -16,3 +16,6 @@ A transparent record of which AI tools were used for what. It is the basis for t
 - All relevance grades used for human validation are made by people, without AI help.
 - No data, scores or references were invented. Every reference was verified at Crossref or arXiv ([07](07_reference_verification.md)).
 - The author rewrites the thesis text in his own words before submission (university limits on AI-written text: 20% Kouatly, 25% Ahmed).
+
+## 6–10 Dec 2026
+Claude (Anthropic) helped build the blind grading sheet and page, the judge and analysis scripts, the field-check page, suggested cause tags, and drafted the v4 chapters as plain drafts for the author to rewrite. Cursor was used by the author on 7 Dec to produce two model grade files; these are excluded and documented. All human grades and the field-check reading are the graders' own. The LLM judge (gpt-4o-2024-08-06) is reported separately and never as a human label.

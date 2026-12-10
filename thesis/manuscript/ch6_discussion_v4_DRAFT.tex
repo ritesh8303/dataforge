@@ -1,0 +1,81 @@
+% ch6_discussion_v4_DRAFT.tex -- DRAFT 10 Dec 2026 (prepared with Claude).
+% Full Chapter 6 for the v4 results; replaces Chapter 6 of main_v3.tex (old results).
+% The limitations section is \input from ch6_limitations_v4_DRAFT.tex.
+% Plain draft: rewrite in your own words. Grader B stays anonymous.
+\chapter{Discussion}
+
+\section{How to read the results}
+Three things shape every result in Chapter~5.
+First, the overall comparison rests on 11 informative queries, so the intervals are wide and none of the three tests is significant.
+Second, the human labels are weaker than planned: the two graders agreed only fairly ($\kappa_w=0.36$), used the scale almost as yes or no, and worked much faster than the criteria assumed.
+Third, the order of the methods depends on whose grades are used: on the lower-of-two reference and on grader B's grades semantic ranking is ahead, on grader A's grades the three methods are close.
+The results are therefore best read as a direction to test further, not as a finding that one method is better.
+Category results rest on three queries each and are examples.
+
+\section{When semantic matching helps}
+On the human reference, semantic ranking had the highest mean on every metric, and it was ahead of TF-IDF on 8 of 11 queries and of the wizard on 7.
+The clearest case is the three language queries, which all ask for German.
+Semantic ranking was best on all three, and on two of them the wizard and TF-IDF found nothing that both graders accepted.
+Two of these queries are written in German (for example ``Machine-Learning-Entwickler mit sehr guten Deutschkenntnissen''), and German compound words share few exact tokens with the adverts, while a multilingual embedding can still match the meaning.
+This is the opposite of the first evaluation, in which language was the weakest category for semantic ranking; that result came from rule-made labels and template queries that repeated the language word, which helps exact-match methods (Section~\ref{sec:first_eval}).
+Semantic ranking was also ahead on the Berlin and Hamburg location queries and on the working-student query.
+
+\section{When it does not}
+Semantic ranking did not win everywhere.
+On one skills query (\texttt{v3\_skills\_01}, an entry-level data analyst role with SQL and Python) it found nothing relevant in its top 10 while the other two methods did, and on the internship query and the fully remote query it was behind the wizard.
+These cases fit the risk named in Chapter~2: a whole-advert embedding can rank a similar-looking job high while missing what the seeker asked for, such as the seniority step or the exact role.
+
+For visa, the study cannot say anything.
+Almost every visa pair was graded 0 by both graders (and most also by the judge), so no method could be compared on human grades.
+Part of this is the adverts: few of them say anything about visa support.
+Part of it is grading: on three visa pairs grader A deliberately gave 0 because the advert was silent on visa support, a conscious departure from the rule that silence counts as met (Section~\ref{sec:validity}).
+
+RQ2 asked whether semantic losses come from missed constraints.
+On this set they do not seem to.
+Semantic top-10 lists contained 5 adverts that clearly break a hard requirement, the same as TF-IDF and fewer than the wizard (8), and none on the two constraint queries that semantic ranking lost.
+Semantic lists did contain more adverts that are silent on the requirement (17 against 11 and 12), which fits the idea that dense similarity pays less attention to an explicit rule.
+Because grader B set no blockers, these counts rest on grader A alone and are small.
+
+\section{The language-model judge}
+The judge was used to see whether it could stand in for human grading on a study of this size.
+On this set it could not: it agreed with the human reference less well ($\kappa_w=0.28$) than the two humans agreed with each other.
+The disagreements were not random.
+The judge used the middle grades, while the humans graded almost only 0 or 3, and it set a blocker on 94 pairs against 14 for grader A.
+In about a quarter of its large disagreements with grader A, it applied the frozen rules wrongly, mostly by treating a requirement that one side does not mention as a hard blocker.
+That is exactly the distinction between ``not mentioned'' and ``not met'' that the criteria were written to make, so the judge failed on the point the supervisor asked to be handled with most care.
+This agrees with the view that language-model judgements need checking against people before they are used \citep[cf.][pp.~39--50]{faggioli2023perspectives}; \citep[cf.][]{clarke2024llmjudge}.
+On its own labels the judge gave the same order at the top (semantic first) but a smaller gap, and again no significant difference.
+
+\section{Relation to the literature}
+The results fit the zero-shot literature in one way and differ in another.
+Large person-job fit models and fine-tuned job encoders report clear gains over sparse baselines \citep[cf.][pp.~25--34]{qin2018personjob}; \citep[cf.][pp.~1--17]{zhu2018personjob}; \citep[cf.][]{lavi2021consultantbert}, but they are trained on large labelled job data, and the semantic arm here is a general model used without adaptation.
+BEIR found sparse baselines hard to beat in such zero-shot settings \citep[cf.][]{thakur2021beir}.
+On this snapshot the zero-shot embedder did at least as well as TF-IDF and tended to do better, especially on German-language queries, but the evidence is too weak to claim a gain.
+The study supports the narrower point that results on a small case depend strongly on how relevance is judged: the same rankings gave a TF-IDF lead under rule-made labels, a semantic lead under the lower-of-two human reference, and near equality under one human grader.
+
+\section{Hypotheses on this set}
+All four hypotheses can only be looked at descriptively.
+
+H1 is not supported on this set: semantic ranking was best on only one of the three skills queries (\texttt{v3\_skills\_05}), level on one and clearly worst on another.
+
+H2 is not supported either.
+On the constraint queries that could be scored, semantic ranking was more often ahead than behind, most clearly on the German-language queries; the gain did not disappear.
+Visa could not be judged.
+
+H3 was not tested, because the filter-then-rank lists are not part of the human-graded set (Section~\ref{sec:rq3method}).
+
+H4 is supported.
+All 500 field answers were valid JSON, but against a human reading of 40 adverts the model was right on only 55\% of language values and 57.5\% of seniority and work-mode values; its most common language error was to call a single-language job ``bilingual''.
+
+\input{ch6_limitations_v4_DRAFT}
+
+\section{Advice for a seeker using DataForge}
+On the current evidence a seeker can use the semantic list as the default view without losing quality compared with the keyword lists, but it is not shown to be better.
+For language and visa conditions a seeker should still read the advert, because the language field is often wrong and visa support is rarely stated.
+Enrichment chips should show uncertainty: city and visa stance matched a human reading on 85\% of adverts, language and seniority only on 55\% and 57.5\%.
+
+\section{Remaining uncertainty}
+The largest uncertainty is the human labels, because of the low agreement and the grading speed.
+The second is the small number of queries.
+Visa remains unknown.
+The finding that a language-model judge is not yet a safe substitute is the most robust result, because it holds against each human grader separately ($\kappa_w=0.30$ with grader A, $0.25$ with grader B).

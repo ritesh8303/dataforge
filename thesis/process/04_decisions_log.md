@@ -46,3 +46,9 @@ Each entry: date · decision · options considered · reason · consequence.
 **D12 (5 Dec): Scripts stop on HTTP 401/403.** Applied to `v3_rq3.py` and `v3_llm_judge.py`; `v3_llm_judge.py --test` makes one tiny call to check the key without grading any pair. Reason: a rejected key would otherwise write "unclear" fields or empty grades. Tested offline with a fake key (both stop after the first call). Recorded in the v3 deviations table; no result changes ([13](13_provider_check.md)).
 
 **D13 (5 Dec): Length cut in Chapter 2.** 36,591 → 28,329 characters by removing repetition (method details repeated from Chapter 4, duplicated Garcin/Elsafty/Qin passages, the "why this method fits" subsection already covered in 4.3). No source dropped (checked: same citation keys before and after).
+
+**D14 (6 Dec): Supervisor plan adopted** (Section 1 of [14](14_supervisor_evaluation_v4.md)); criteria v1.0 frozen.
+**D15 (9 Dec, delegated by the author): grader B's identity confidential; no practice round; RQ2 "not met" = reference 0 and ≥1 human blocker; RQ3 narrowed to the 40-advert field check; filter-then-rank and BM25 grading moved to future work.**
+**D16 (9 Dec 22:33 UTC): grader B's file accepted unchanged**, before any method score existed.
+**D17 (10 Dec): grader A's 10 cross-domain 3s and 4 silence-based 0s are reported as deliberate interpretations, not corrected** (author's confirmation).
+**D18 (10 Dec): Efron & Tibshirani cited by ISBN (Routledge) instead of an unverified Springer DOI.**

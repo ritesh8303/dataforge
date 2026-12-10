@@ -1,0 +1,23 @@
+{
+  "n_human_checked": 40,
+  "json_valid_pct": 100.0,
+  "accuracy_vs_human": {
+    "model": {
+      "seniority": 57.5,
+      "language": 55.0,
+      "city": 85.0,
+      "visa_stance": 85.0,
+      "work_mode": 57.5,
+      "mean_proposal_fields": 70.6
+    },
+    "rules": {
+      "seniority": 52.5,
+      "language": 35.0,
+      "city": 60.0,
+      "visa_stance": 82.5,
+      "work_mode": 37.5,
+      "mean_proposal_fields": 57.5
+    }
+  },
+  "cost_usd": 0.1089
+}

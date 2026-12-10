@@ -18,3 +18,10 @@
 | 5 Dec 2026 | Repository tidied | `docs/thesis` → `thesis/legacy`; manuscript snapshot in `thesis/manuscript`; folder map in `evals/README.md`; v2 scripts kept in place (CI, tests and v3 import them) |
 | 5 Dec 2026 | Provider and key check after the production key was found invalid | v2 and v3 OpenAI results confirmed real; thesis text on operations, data quality and silent fallback added ([13](13_provider_check.md)) |
 | 5 Dec 2026 | 401/403 stop fix applied; Chapter 4 rewritten for v3; Chapters 1–3 cut; v3 paper draft; colloquium slides | `main_v3.tex` becomes the working file (Ch 1–7: 73,724 characters); v2 `main.tex` kept unchanged |
+
+## 6–10 Dec 2026 (supervisor evaluation, thesis v4) — details in [14](14_supervisor_evaluation_v4.md)
+- 6 Dec: supervisor plan; criteria v1.0 frozen; blind sheet (359 pairs) and grading page built.
+- 7 Dec: two Cursor model runs found and excluded as non-human.
+- 7–9 Dec: grader A grades; 9 Dec 22:01–22:30 UTC grader B grades; 22:33 B accepted unchanged.
+- 9 Dec 22:35–22:39 UTC: LLM judge run (US$2.61); 22:39 analysis; 23:24 field-check reading saved.
+- 9–10 Dec: v4 drafts of all chapters and appendices; author's answers on grader B and grader A applied; references checked; scripts re-run.

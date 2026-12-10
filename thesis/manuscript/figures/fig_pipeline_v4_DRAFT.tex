@@ -1,0 +1,54 @@
+% fig_pipeline_v4_DRAFT.tex -- DRAFT 10 Dec 2026 (prepared with Claude).
+% Pipeline for the 359-pair design. fig_pipeline_v3.tex/.pdf are unchanged.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\sffamily\small
+\begin{tikzpicture}[
+  box/.style={draw=black!70, rounded corners=2pt, align=center, inner sep=4pt, text width=#1, fill=white, minimum height=1.1cm},
+  box/.default=3.4cm,
+  hum/.style={box=#1, fill=black!8},
+  hum/.default=3.4cm,
+  arr/.style={-{Stealth[length=5pt]}, thick, black!70}]
+% row 1: inputs, frozen 3 Dec 2026
+\node[box] (live) at (0,0)     {Live Jobs API\\10{,}875 adverts};
+\node[box] (snap) at (4.6,0)   {Frozen snapshot\\500 complete adverts};
+\node[box] (q)    at (9.2,0)   {50 natural queries\\(10 per category)};
+% row 2
+\node[box=3.0cm] (fields) at (-0.6,-2) {Field extraction\\gpt-4o-mini, rules};
+\node[box=4.0cm] (rank)   at (4.6,-2)  {Wizard, TF-IDF,\\semantic embeddings\\(frozen 3 Dec 2026)};
+\node[box=3.4cm] (crit)   at (9.2,-2)  {Grading criteria v1.0\\frozen 6 Dec 2026};
+% row 3
+\node[box=4.0cm] (set) at (4.6,-4.3) {Evaluation set: 15 queries\\(3 per category), top 10\\of each method: 359 pairs,\\blind sheet};
+% row 4
+\node[hum=3.0cm] (fh) at (-0.8,-6.7) {Human field check\\40 adverts (author)};
+\node[hum=2.3cm] (ga) at (3.3,-6.7) {Grader A\\(author)};
+\node[hum=2.3cm] (gb) at (6.2,-6.7) {Grader B\\(independent)};
+\node[box=3.0cm] (llm) at (9.8,-6.7) {LLM judge\\gpt-4o-2024-08-06\\one pair per call};
+% row 5
+\node[hum=4.0cm] (ref) at (4.6,-8.7) {Human reference label\\= lower of A and B};
+% row 6: outputs
+\node[box=3.0cm, minimum height=1.6cm] (o3)  at (-0.6,-11) {RQ3: field\\accuracy};
+\node[box=4.6cm, minimum height=1.6cm] (o1)  at (4.6,-11) {Human results: nDCG@10, P@5, P@10,\\paired randomization tests\\RQ1 methods, RQ2 not met / not mentioned};
+\node[box=3.0cm, minimum height=1.6cm] (o4)  at (9.8,-11) {LLM results,\\reported separately};
+\node[box=13.4cm, minimum height=0.9cm] (agr) at (4.6,-12.9) {Agreement between all label sets: weighted $\kappa$ with query-level bootstrap, disagreement review};
+% arrows
+\draw[arr] (live) -- (snap);
+\draw[arr] (snap) -- (rank);
+\draw[arr] (q) -- (rank);
+\draw[arr] (snap.south west) -- (fields.north east);
+\draw[arr] (fields) -- (fh);
+\draw[arr] (rank) -- (set);
+\draw[arr] (set) -- (ga);
+\draw[arr] (set) -- (gb);
+\draw[arr] (set.east) -| (llm);
+\draw[arr, dashed] (crit) -- node[right, font=\footnotesize, pos=0.4]{same rules} (set.north east);
+\draw[arr] (ga) -- (ref);
+\draw[arr] (gb) -- (ref);
+\draw[arr] (ref) -- (o1);
+\draw[arr] (llm) -- (o4);
+\draw[arr] (fh) -- (o3);
+\end{tikzpicture}
+\end{document}

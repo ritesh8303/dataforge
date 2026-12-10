@@ -35,3 +35,8 @@ Everything consulted outside the project's own files, with what it established.
 - EU AI Act: https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng
 - Yin 2018, 6th ed., SAGE, Thousand Oaks, ISBN 978-1-5063-3616-9
 - OpenAI, "New embedding models and API updates", published 25 Jan 2024, accessed 5 Dec 2026
+
+## 10 Dec 2026 (v4 citations)
+- Web search "Cohen 1968 Weighted kappa … Psychological Bulletin 70 213" → https://pubmed.ncbi.nlm.nih.gov/19673146
+- Web search "Efron Tibshirani 1993 An Introduction to the Bootstrap percentile interval" → https://www.routledge.com/An-Introduction-to-the-Bootstrap/Efron-Tibshirani/p/book/9780412042317 ; table of contents https://search.mnlink.org/Record/be2cf329-bd62-4141-bf17-6ab743ddf82a/TOC ; course notes on Ch. 13 (pages 168, 175, 177) https://mason.gmu.edu/~csutton/ch13789bs.html
+- Web search for DOI 10.1007/978-1-4899-4541-9: not confirmed, so the DOI was dropped.
