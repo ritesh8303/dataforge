@@ -68,7 +68,7 @@ Suggested order only — swap freely if a target role weights differently.
 
 1. Unit-economics page from real cost logs. **`scripts/roi_report.py`**
 2. Demo script / short loom for interviews. *(operator)*
-3. Thesis write-up on measured results (`thesis/legacy/RESULTS_DRAFT.md`). **Drafted**
+3. Thesis write-up on measured results (`thesis/manuscript/`). **Drafted**
 4. UI polish (KPIs, visa/entry filters, About). **About + agent filters; dashboard KPIs live**
 5. Budget runbook + README honesty pass. **Done**
 ### Wave 4 — Top-tier product depth (2026-10-01)

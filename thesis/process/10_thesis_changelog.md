@@ -14,3 +14,7 @@ Manuscript folder: `D:\DataForge_Thesis_for_Claude\final_submission\`. The origi
 | 5 Dec | Colloquium slides (13 slides) built as a Claude Slides deck: https://claude.ai/artifact/1UiV9BQUu5HZyATXf7h1Gu | — |
 
 **Current state:** `main.tex` (v2) 81 pages; `main_v3.tex` 77 pages, 0 errors, 0 bibliography warnings, Chapters 1–7 = 73,724 characters (with v2 results still in Chapters 5–7) (limit 82,000; to be fixed in Phase 3).
+
+| Date | Change | Backup |
+|---|---|---|
+| 10 Dec | Repository tidy-up: v4 files renamed without the `_v4_DRAFT` suffix (`main.tex`, `chapters/`, `appendices/`, `abstract.tex`, `ref.bib`, `figures/fig_pipeline.*`); v2 `main.tex` → `archive/main_v2.tex`, `main_v3.tex` + `ch4_methodology_v3.tex` → `archive/`; `main_before_*`, `ref_before_*` and `thesis/legacy/` removed. Text unchanged (v4 PDF text identical before and after). | `D:\dataforge_backup_2026-12-10_before_cleanup\` and git history (commit 93f75681) |

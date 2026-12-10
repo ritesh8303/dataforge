@@ -1,0 +1,6 @@
+# Archived v2/v3 drafts: the class, logo and bib style live one folder up.
+$pdf_mode = 1;
+$bibtex_use = 2;
+ensure_path('TEXINPUTS', '../');
+ensure_path('BSTINPUTS', '../');
+$pdflatex = 'pdflatex -interaction=nonstopmode -file-line-error %O %S';

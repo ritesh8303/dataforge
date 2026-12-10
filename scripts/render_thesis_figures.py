@@ -8,7 +8,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FIG_DIR = ROOT / "thesis" / "legacy" / "latex" / "figures"
+# Pilot-era figures (not used by the current thesis); written next to the archived drafts.
+FIG_DIR = ROOT / "thesis" / "manuscript" / "archive" / "figures"
 PACKAGING_PATH = ROOT / "evals" / "results" / "matching_eval_packaging.json"
 CI_PATH = ROOT / "evals" / "results" / "matching_eval.json"
 
@@ -138,18 +139,6 @@ def main() -> int:
     render_rq3_bars(src, FIG_DIR / "rq3_bars.png", title_suffix=suffix)
     render_rq3_svg(src, FIG_DIR / "rq3_comparison.svg")
 
-    # Keep Overleaf pack copies in sync when present
-    for alt in (
-        ROOT / "thesis" / "legacy" / "_archive" / "overleaf_pack" / "figures",
-        ROOT / "thesis" / "legacy" / "dist" / "ue_thesis_overleaf" / "figures",
-    ):
-        if alt.exists() or (alt.parent.exists()):
-            alt.mkdir(parents=True, exist_ok=True)
-            for name in ("rq3_bars.png", "rq3_comparison.svg"):
-                src_f = FIG_DIR / name
-                if src_f.exists():
-                    (alt / name).write_bytes(src_f.read_bytes())
-                    print(f"Synced {alt / name}")
     return 0
 
 
