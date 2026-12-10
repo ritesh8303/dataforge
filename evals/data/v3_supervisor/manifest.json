@@ -1,0 +1,144 @@
+{
+ "built_at": "2026-12-06T20:54:56.939068+00:00",
+ "script": "evals/v3/v3_supervisor_set.py",
+ "seed": 20261206,
+ "methods": [
+  "wizard",
+  "tfidf",
+  "semantic"
+ ],
+ "depth": 10,
+ "target_pairs": 350,
+ "queries_per_category": 3,
+ "n_queries": 15,
+ "n_pairs": 359,
+ "n_unique_jobs": 215,
+ "pairs_by_category": {
+  "skills": 70,
+  "seniority": 70,
+  "language": 73,
+  "location": 70,
+  "visa": 76
+ },
+ "pairs_found_by_all_three": 12,
+ "german_ads": 71,
+ "german_no_language_line_pairs": 12,
+ "german_no_language_line_jobs": 6,
+ "query_selection": {
+  "skills": {
+   "pool_sizes": {
+    "v3_skills_01": 25,
+    "v3_skills_02": 21,
+    "v3_skills_03": 23,
+    "v3_skills_04": 27,
+    "v3_skills_05": 21,
+    "v3_skills_06": 20,
+    "v3_skills_07": 28,
+    "v3_skills_08": 23,
+    "v3_skills_09": 24,
+    "v3_skills_10": 27
+   },
+   "triples_at_best_distance": 8,
+   "chosen": [
+    "v3_skills_01",
+    "v3_skills_05",
+    "v3_skills_09"
+   ],
+   "pairs": 70
+  },
+  "seniority": {
+   "pool_sizes": {
+    "v3_seniority_01": 27,
+    "v3_seniority_02": 27,
+    "v3_seniority_03": 23,
+    "v3_seniority_04": 29,
+    "v3_seniority_05": 21,
+    "v3_seniority_06": 26,
+    "v3_seniority_07": 20,
+    "v3_seniority_08": 26,
+    "v3_seniority_09": 24,
+    "v3_seniority_10": 27
+   },
+   "triples_at_best_distance": 8,
+   "chosen": [
+    "v3_seniority_03",
+    "v3_seniority_07",
+    "v3_seniority_10"
+   ],
+   "pairs": 70
+  },
+  "language": {
+   "pool_sizes": {
+    "v3_language_01": 28,
+    "v3_language_02": 25,
+    "v3_language_03": 28,
+    "v3_language_04": 28,
+    "v3_language_05": 26,
+    "v3_language_06": 25,
+    "v3_language_07": 23,
+    "v3_language_08": 25,
+    "v3_language_09": 25,
+    "v3_language_10": 27
+   },
+   "triples_at_best_distance": 6,
+   "chosen": [
+    "v3_language_07",
+    "v3_language_08",
+    "v3_language_09"
+   ],
+   "pairs": 73
+  },
+  "location": {
+   "pool_sizes": {
+    "v3_location_01": 21,
+    "v3_location_02": 26,
+    "v3_location_03": 25,
+    "v3_location_04": 26,
+    "v3_location_05": 25,
+    "v3_location_06": 23,
+    "v3_location_07": 22,
+    "v3_location_08": 24,
+    "v3_location_09": 24,
+    "v3_location_10": 27
+   },
+   "triples_at_best_distance": 10,
+   "chosen": [
+    "v3_location_01",
+    "v3_location_05",
+    "v3_location_09"
+   ],
+   "pairs": 70
+  },
+  "visa": {
+   "pool_sizes": {
+    "v3_visa_01": 27,
+    "v3_visa_02": 28,
+    "v3_visa_03": 25,
+    "v3_visa_04": 27,
+    "v3_visa_05": 29,
+    "v3_visa_06": 28,
+    "v3_visa_07": 26,
+    "v3_visa_08": 27,
+    "v3_visa_09": 27,
+    "v3_visa_10": 25
+   },
+   "triples_at_best_distance": 1,
+   "chosen": [
+    "v3_visa_03",
+    "v3_visa_07",
+    "v3_visa_10"
+   ],
+   "pairs": 76
+  }
+ },
+ "inputs_sha256": {
+  "jobs_snapshot_v3.json": "995f35025e29ae1e66d99aa473d78b6e924f91f9c301e32066f82974d8cb60c9",
+  "queries_v3.json": "d539a191b5c2356a3a530e251efcf1e8caa980144690bef61ce1ce87a5b34fd5",
+  "rankings_v3.json": "12e5e5d675f5469599f3d615a64e1cfc62db988dbf6254d6b121280d5cb7134c"
+ },
+ "outputs_sha256": {
+  "grading_sheet_blind.csv": "93b4c11622b292298e75750346404b65acc2597a4ed2df9265708950a8749d53",
+  "KEY_do_not_share.csv": "26008673c4e01b57e6ba48c01713ea8bd62216cc570985e9d1876a2c8006b21c"
+ },
+ "api_calls": 0
+}

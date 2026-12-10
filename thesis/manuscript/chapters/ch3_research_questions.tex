@@ -1,0 +1,37 @@
+% chapters/ch3_research_questions.tex -- DRAFT 10 Dec 2026 (prepared with Claude).
+% Chapter 3 of main_v3.tex. RQ1-RQ3 and H1-H4 stay word for word (they are registered);
+% only the explanatory sentences around them are updated for the v4 design.
+\chapter{Research Questions}
+The questions below follow the approved research proposal on purpose.
+I am not rebuilding the lakehouse, and I am not turning cost or provider choice into separate RQs.
+
+\section{Research questions}
+\textbf{RQ1.} For which query types do semantic embeddings rank relevant jobs higher than the keyword wizard and TF-IDF, and for which types do they not?
+
+\textbf{RQ2.} When semantic embeddings lose, is that because they miss an explicit constraint such as seniority, language, location, or visa eligibility?
+
+\textbf{RQ3.} How often are the language-model fields for those constraints correct on a sample, and can a wrong field change the short list?
+
+RQ1 is the primary overall ranking comparison, on human-graded relevance.
+RQ2 asks whether losses look like missed hard rules; it separates adverts that clearly break a requirement from adverts that only do not mention it.
+RQ3 stays small: field accuracy on a human-checked sample of 40 adverts.
+Its second part, whether a wrong field changes the short list, could not be tested on human grades in the final design and is left to future work (Section~\ref{sec:rq3method}).
+
+\section{Hypotheses}
+\begin{enumerate}
+\item[\textbf{H1.}] On skill queries, semantic embeddings score higher than the keyword wizard and higher than TF-IDF on nDCG@10.
+\item[\textbf{H2.}] On seniority, language, location, and visa queries, the wizard or TF-IDF scores higher, or the semantic gain disappears.
+\item[\textbf{H3.}] On a small set of constraint queries, keeping only jobs that match a correct field, and then ranking by semantic similarity, can raise the quality of the short list.
+\item[\textbf{H4.}] A valid JSON field is not the same as a correct field. Human checks on a sample will show errors that a format check misses.
+\end{enumerate}
+
+H1 is allowed to fail.
+A clear ``no'' still counts if the plan was frozen first.
+With three graded queries per category, H1 and H2 can only be looked at descriptively; the confirmatory claim is the overall comparison.
+H3 is not tested in this thesis, for the reason given under RQ3.
+
+\section{Out of scope as research questions}
+I still log integration notes, which model I used, and rough API cost.
+Those notes support the method; they are not RQs.
+Ranking candidates for employers is out.
+The tool advises the seeker; it does not score people for hiring \citep[cf.][pp.~97--112]{veale2021aiact}; \citep[cf.][]{eu2024aiact}.

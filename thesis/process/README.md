@@ -25,6 +25,6 @@ Thesis: *When Semantic Job Matching Helps, and When It Does Not: A Case Study on
 - **Evaluation code:** `evals/v3/` (current) and `evals/*.py` (v2, locked)
 - **Evaluation data:** `evals/data/v3/` (frozen 3 Dec 2026; see `freeze_manifest.json`) and `evals/data/final/` (v2)
 - **Results:** `evals/results/`
-- **Thesis manuscript:** `thesis/manuscript/` (snapshot; working copy in `D:\DataForge_Thesis_for_Claude\final_submission\`)
-- **Earlier drafts and proposal:** `thesis/legacy/`
+- **Thesis manuscript:** `thesis/manuscript/` (current v4 in `main.tex`; v2/v3 drafts in `manuscript/archive/`)
+- **Earlier drafts and proposal:** removed from the tree on 10 Dec 2026 (in git history, commit 93f75681)
 - **Review reports:** `D:\DataForge_Thesis_for_Claude\review\`

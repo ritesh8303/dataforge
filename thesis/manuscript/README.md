@@ -1,28 +1,29 @@
-DataForge M.Sc. Thesis — Overleaf upload pack
-==============================================
+# Thesis manuscript
 
-HOW TO UPLOAD
-1. Overleaf -> New Project -> Upload Project
-2. Select DataForge_Thesis_Overleaf.zip
-3. Settings -> Compiler = pdfLaTeX
-4. Settings -> Main document = main.tex
-5. Click Recompile (run twice if bibliography looks incomplete)
+*When Semantic Job Matching Helps, and When It Does Not: A Case Study on DataForge* (M.Sc. Data Science, UE).
 
-INCLUDED FILES (project root)
-- main.tex          thesis body (all chapters inline)
-- uethesis.cls      Prof. Ahmed UE thesis class
-- ue-logo.pdf       title-page logo
-- ref.bib           Harvard bibliography data
-- agsm.bst          Harvard/agsm style (bundled for reliable compile)
-- latexmkrc         pdfLaTeX + BibTeX automation
+## Current version (v4, supervisor evaluation)
 
-NOT INCLUDED (on purpose)
-- chapters/ mirrors (main.tex is the single source of truth)
-- IEEE research paper (separate: docs/thesis/paper/)
+| Path | Contents |
+|---|---|
+| `main.tex` / `main.pdf` | Thesis entry point and latest build |
+| `abstract.tex` | Abstract |
+| `chapters/` | `ch1_introduction` … `ch7_implications` (`ch5_rq3_results` and `ch6_limitations` are `\input` from Ch 5 and Ch 6) |
+| `appendices/` | A per-query scores, B rater agreement, C replication |
+| `figures/` | `fig_pipeline.tex` (TikZ source) and `fig_pipeline.pdf` |
+| `ref.bib` | Bibliography (Harvard, `agsm.bst`) |
+| `uethesis.cls`, `agsm.bst`, `ue-logo.pdf` | Prof. Ahmed's template: do not change |
+| `CHANGES_v4.md` | What changed from v3 to v4, and the decisions behind it |
+| `paper/` | IEEE paper drafts (compile on Overleaf with `IEEEtran`) |
+| `archive/` | Earlier drafts: `main_v2.tex` (v2, rule-made labels) and `main_v3.tex` + `ch4_methodology_v3.tex` (v3 method), with their PDFs and figures |
 
-BEFORE SUPERVISOR SEND
-- Replace TODO-MATRICULATION with your real number
-- Rewrite AI draft prose in your own words
-- Check PDF: title page, abstract, TOC, chapters, references
+## Build
 
-Compile tip: if refs show as [?], Recompile once more (BibTeX needs a second pass).
+```powershell
+cd thesis\manuscript
+latexmk -pdf main.tex
+```
+
+Same as `pdflatex main; bibtex main; pdflatex main; pdflatex main`. The archived drafts build the same way from `archive\` (`latexmk -pdf main_v3.tex`); their `latexmkrc` finds the template one folder up.
+
+Build output (`*.aux`, `*.log`, …) is git-ignored.

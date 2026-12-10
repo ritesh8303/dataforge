@@ -99,3 +99,35 @@ apikey.env
 
 # Full live Jobs API dump for v3 (large; frozen snapshot is in git)
 evals/data/v3/live_all_jobs_raw_v3.json
+
+# ---- Thesis: confidential grading data (local only, never commit) ----
+/grades_*.csv
+/fields_human.csv
+evals/data/v3_supervisor/human/*.csv
+evals/data/v3_supervisor/KEY_do_not_share.csv
+evals/data/v3_supervisor/llm_hidden/grades_llm.csv
+evals/data/v3_supervisor/llm_hidden/llm_raw.jsonl
+evals/data/v3_supervisor/model_grades_cursor_*.csv
+evals/data/v3_supervisor/_model_grades_cursor_run*/
+evals/data/v3_supervisor/MODEL_GRADES_README.md
+evals/data/v3_supervisor/grading_sheet_blind.xlsx
+evals/data/v3/fields_human.csv
+evals/data/v3/_fields_*.json
+evals/data/v3/_model_fields_*.csv
+evals/results/v3_supervisor/DUMMY_*/
+
+# ---- Thesis LaTeX build output ----
+thesis/manuscript/**/*.aux
+thesis/manuscript/**/*.bbl
+thesis/manuscript/**/*.blg
+thesis/manuscript/**/*.fdb_latexmk
+thesis/manuscript/**/*.fls
+thesis/manuscript/**/*.lof
+thesis/manuscript/**/*.lot
+thesis/manuscript/**/*.log
+thesis/manuscript/**/*.out
+thesis/manuscript/**/*.toc
+thesis/manuscript/**/*.synctex.gz
+
+# Local editor config
+.cursor/
