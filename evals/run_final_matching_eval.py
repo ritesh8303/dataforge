@@ -107,17 +107,35 @@ def main() -> int:
 
     router = ModelRouter()
     embedder = "openai:text-embedding-3-small"
+    allow_local = True
     if not args.live_embeddings:
         _offline = type("Offline", (), {"name": "offline", "available": lambda self: False})()
         for name in ("openai", "anthropic", "bedrock", "azure", "mistral"):
             router._providers[name] = _offline
         embedder = "local-tfidf (smoke; not main semantic claim)"
+    else:
+        # Live thesis run: never silently poison ranks with LocalProvider hashes.
+        allow_local = False
 
-    index = build_embedding_index(jobs, router)
+    index = build_embedding_index(
+        jobs,
+        router,
+        force=True,
+        allow_local_fallback=allow_local,
+    )
+    providers = {e.get("provider") for e in index if e.get("vector")}
+    models = {e.get("model") for e in index if e.get("vector")}
+    if args.live_embeddings and providers - {"openai"}:
+        raise SystemExit(
+            f"Live run expected openai embeddings only; got providers={providers} models={models}"
+        )
     vectors = {e["job_id"]: e["vector"] for e in index if e.get("job_id") and e.get("vector")}
 
     methods = {"wizard": [], "tfidf": [], "semantic": []}
     by_cat: dict[str, dict[str, list]] = {}
+
+    def _embed_query(t: str, _r=router, _allow=allow_local) -> list[float]:
+        return _r.embed("embed", t, allow_local_fallback=_allow).vector
 
     for item in labels:
         grades = {k: float(v) for k, v in (item.get("relevance_grades") or {}).items() if float(v) > 0}
@@ -133,7 +151,7 @@ def main() -> int:
             query,
             jobs,
             vectors,
-            embed_fn=lambda t, _r=router: _r.embed("embed", t).vector,
+            embed_fn=_embed_query,
             top_k=20,
         )
         for name, ranked in (("wizard", wiz), ("tfidf", tf), ("semantic", sem)):
@@ -197,7 +215,13 @@ def main() -> int:
         "category_ndcg@10": category_avg,
         "comparisons": comparisons,
         "details": methods,
-        "cost_summary": router.cost_logger.summary(),
+        "cost_summary": {
+            **router.cost_logger.summary(),
+            "embed_providers": sorted(providers),
+            "embed_models": sorted(str(m) for m in models),
+            "n_job_vectors": len(vectors),
+            "allow_local_fallback": allow_local,
+        },
     }
 
     out_path = Path(args.out)

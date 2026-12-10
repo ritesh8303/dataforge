@@ -158,12 +158,26 @@ class ModelRouter:
             span.metadata["fallback"] = True
             return resp
 
-    def embed(self, task: str, text: str, **kwargs: Any) -> EmbeddingResponse:
+    def embed(
+        self,
+        task: str,
+        text: str,
+        *,
+        allow_local_fallback: bool | None = None,
+        **kwargs: Any,
+    ) -> EmbeddingResponse:
         self._guard()
         profile = self.get_profile(task if task in TASK_PROFILES else "embed")
+        allow_local = self._allow_local_fallback(task, allow_local_fallback)
         last_error = ""
-        with self.trace_logger.span(f"embed:{task or 'embed'}", task=task or "embed") as span:
+        with self.trace_logger.span(
+            f"embed:{task or 'embed'}",
+            task=task or "embed",
+            allow_local_fallback=allow_local,
+        ) as span:
             for provider in self._ordered_providers(profile):
+                if provider.name == "local" and not allow_local:
+                    continue
                 try:
                     resp = provider.embed(text, **kwargs)
                     record = self.cost_logger.log(
@@ -176,6 +190,7 @@ class ModelRouter:
                         success=True,
                     )
                     span.metadata["provider"] = resp.provider
+                    span.metadata["model_id"] = resp.model_id
                     span.metadata["cost_usd"] = record.cost_usd
                     return resp
                 except Exception as e:
@@ -190,6 +205,11 @@ class ModelRouter:
                         success=False,
                         error=last_error,
                     )
+            if not allow_local:
+                span.error = last_error or "providers_exhausted"
+                raise ProviderExhaustedError(
+                    f"No provider succeeded for embed task={task} (local fallback disabled): {last_error}"
+                )
             resp = self._providers["local"].embed(text)
             self.cost_logger.log(
                 task=task or "embed",

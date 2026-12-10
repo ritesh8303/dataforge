@@ -4,20 +4,56 @@
     "llm_enriched": 40,
     "format_validity": 1.0,
     "field_accuracy_vs_human_rules": {
-      "seniority": 0.625,
-      "visa_stance": 0.925,
-      "language": 0.8,
-      "work_mode": 0.675
+      "seniority": 0.525,
+      "visa_stance": 0.825,
+      "language": 0.775,
+      "location": 0.95,
+      "work_mode": 0.7
     },
-    "mean_field_accuracy": 0.756,
+    "mean_field_accuracy": 0.769,
+    "mean_field_accuracy_including_work_mode": 0.755,
+    "proposal_fields": [
+      "seniority",
+      "visa_stance",
+      "language",
+      "location"
+    ],
     "n_filter_queries": 8,
-    "mean_ndcg_semantic_full": 0.6417,
-    "mean_ndcg_human_filter": 0.6465,
-    "mean_ndcg_model_filter": 0.7902,
-    "h4_plain": "Format/JSON-like fields present on 100% of sample, but mean field accuracy vs human reading is only 76%. Valid structure is not the same as a correct field (H4).",
-    "filter_plain": "On 8 constraint queries, mean nDCG@10: semantic-only=0.6417, human-field-filter+semantic=0.6465, model-field-filter+semantic=0.7902.",
+    "mean_ndcg_semantic_full": 0.4509,
+    "mean_ndcg_human_filter": 0.5707,
+    "mean_ndcg_model_filter": 0.5535,
+    "h4_plain": "Format/JSON-like fields present on 100% of sample, but mean field accuracy vs human reading is only 77% (seniority/language/location/visa). Valid structure is not the same as a correct field (H4).",
+    "filter_plain": "On 8 constraint queries (balanced across seniority/language/location/visa), mean nDCG@10: semantic-only=0.4509, human-field-filter+semantic=0.5707, model-field-filter+semantic=0.5535.",
     "cost_summary": {
-      "llm_enrich_calls": 40
+      "llm_enrich_calls": 40,
+      "total_cost_usd": 0.001444,
+      "total_calls": 144,
+      "avg_latency_ms": 387.4,
+      "by_provider": {
+        "openai": {
+          "calls": 144,
+          "cost_usd": 0.0014441400000000004,
+          "latency_ms": 55785.75229999842,
+          "failures": 0
+        }
+      },
+      "by_task": {
+        "embed": {
+          "calls": 144,
+          "cost_usd": 0.0014441400000000004,
+          "latency_ms": 55785.75229999842,
+          "failures": 0
+        }
+      },
+      "embed_providers": [
+        "openai"
+      ],
+      "embed_models": [
+        "text-embedding-3-small"
+      ],
+      "n_job_vectors": 120,
+      "allow_local_fallback": false,
+      "offline_flag": false
     }
   },
   "sample_rows": [
@@ -25,26 +61,28 @@
       "job_id": "sem_exeon-analytics_systems-engineer_remote-job",
       "title": "Systems Engineer",
       "human": {
-        "seniority": "unclear",
-        "visa_stance": "not_mentioned",
-        "language": "de",
-        "english_ok": false,
+        "seniority": "junior",
+        "visa_stance": "sponsorship_offered",
+        "language": "bilingual",
+        "english_ok": true,
         "work_mode": "remote",
         "city": "unclear"
       },
       "model": {
-        "seniority": "unclear",
+        "seniority": "mid",
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "remote"
+        "work_mode": "remote",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
-        "seniority": true,
-        "visa_stance": true,
-        "language": false,
-        "work_mode": true
+        "seniority": false,
+        "visa_stance": false,
+        "language": true,
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -60,18 +98,20 @@
         "city": "unclear"
       },
       "model": {
-        "seniority": "junior",
+        "seniority": "unclear",
         "visa_stance": "not_mentioned",
         "language": "bilingual",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "remote",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
-        "seniority": false,
+        "seniority": true,
         "visa_stance": true,
         "language": true,
-        "work_mode": false
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -91,14 +131,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "berlin"
       },
       "model_source": "llm",
       "correct": {
         "seniority": true,
         "visa_stance": true,
         "language": true,
-        "work_mode": false
+        "work_mode": false,
+        "location": true
       },
       "json_valid": true
     },
@@ -114,18 +156,20 @@
         "city": "unclear"
       },
       "model": {
-        "seniority": "mid",
+        "seniority": "unclear",
         "visa_stance": "not_mentioned",
-        "language": "en",
+        "language": "unclear",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "unclear",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
-        "seniority": false,
+        "seniority": true,
         "visa_stance": true,
         "language": true,
-        "work_mode": true
+        "work_mode": false,
+        "location": true
       },
       "json_valid": true
     },
@@ -135,8 +179,8 @@
       "human": {
         "seniority": "senior",
         "visa_stance": "not_mentioned",
-        "language": "de",
-        "english_ok": false,
+        "language": "bilingual",
+        "english_ok": true,
         "work_mode": "onsite",
         "city": "munich"
       },
@@ -145,14 +189,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "munich"
       },
       "model_source": "llm",
       "correct": {
         "seniority": true,
         "visa_stance": true,
-        "language": false,
-        "work_mode": true
+        "language": true,
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -162,8 +208,8 @@
       "human": {
         "seniority": "senior",
         "visa_stance": "not_mentioned",
-        "language": "unclear",
-        "english_ok": null,
+        "language": "de",
+        "english_ok": false,
         "work_mode": "onsite",
         "city": "berlin"
       },
@@ -172,14 +218,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "berlin"
       },
       "model_source": "llm",
       "correct": {
         "seniority": true,
         "visa_stance": true,
-        "language": true,
-        "work_mode": true
+        "language": false,
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -199,14 +247,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "london"
       },
       "model_source": "llm",
       "correct": {
         "seniority": true,
         "visa_stance": false,
         "language": true,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -226,14 +276,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "hybrid"
+        "work_mode": "onsite",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
         "seniority": true,
         "visa_stance": true,
         "language": true,
-        "work_mode": false
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -249,18 +301,20 @@
         "city": "unclear"
       },
       "model": {
-        "seniority": "junior",
+        "seniority": "unclear",
         "visa_stance": "not_mentioned",
-        "language": "en",
-        "english_ok": true,
-        "work_mode": "onsite"
+        "language": "unclear",
+        "english_ok": false,
+        "work_mode": "onsite",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
-        "seniority": true,
+        "seniority": false,
         "visa_stance": true,
         "language": true,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -276,18 +330,20 @@
         "city": "unclear"
       },
       "model": {
-        "seniority": "junior",
+        "seniority": "mid",
         "visa_stance": "not_mentioned",
         "language": "de",
         "english_ok": false,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
         "seniority": false,
         "visa_stance": true,
         "language": true,
-        "work_mode": false
+        "work_mode": false,
+        "location": true
       },
       "json_valid": true
     },
@@ -303,18 +359,20 @@
         "city": "berlin"
       },
       "model": {
-        "seniority": "unclear",
+        "seniority": "senior",
         "visa_stance": "not_mentioned",
-        "language": "bilingual",
+        "language": "en",
         "english_ok": true,
-        "work_mode": "hybrid"
+        "work_mode": "hybrid",
+        "city": "london"
       },
       "model_source": "llm",
       "correct": {
-        "seniority": false,
+        "seniority": true,
         "visa_stance": true,
         "language": true,
-        "work_mode": false
+        "work_mode": false,
+        "location": false
       },
       "json_valid": true
     },
@@ -322,7 +380,7 @@
       "job_id": "sem_databricks_director-international-communications_london-united-kingdom",
       "title": "Director, International Communications",
       "human": {
-        "seniority": "unclear",
+        "seniority": "senior",
         "visa_stance": "not_mentioned",
         "language": "unclear",
         "english_ok": null,
@@ -334,14 +392,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "london"
       },
       "model_source": "llm",
       "correct": {
-        "seniority": false,
+        "seniority": true,
         "visa_stance": true,
         "language": true,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -349,7 +409,7 @@
       "job_id": "sem_wolt_manager-tax-data-analytics-engineer_berlin-germany-helsinki-finland-london-united-kingdom",
       "title": "Manager - Tax Data Analytics Engineer",
       "human": {
-        "seniority": "junior",
+        "seniority": "senior",
         "visa_stance": "not_mentioned",
         "language": "de",
         "english_ok": false,
@@ -361,14 +421,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "hybrid"
+        "work_mode": "onsite",
+        "city": "berlin"
       },
       "model_source": "llm",
       "correct": {
         "seniority": false,
         "visa_stance": true,
         "language": false,
-        "work_mode": false
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -384,18 +446,20 @@
         "city": "unclear"
       },
       "model": {
-        "seniority": "junior",
+        "seniority": "unclear",
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "remote"
+        "work_mode": "remote",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
-        "seniority": true,
+        "seniority": false,
         "visa_stance": true,
         "language": true,
-        "work_mode": false
+        "work_mode": false,
+        "location": true
       },
       "json_valid": true
     },
@@ -415,14 +479,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "london"
       },
       "model_source": "llm",
       "correct": {
         "seniority": false,
         "visa_stance": true,
         "language": true,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -432,24 +498,26 @@
       "human": {
         "seniority": "junior",
         "visa_stance": "not_mentioned",
-        "language": "unclear",
-        "english_ok": null,
+        "language": "en",
+        "english_ok": true,
         "work_mode": "onsite",
         "city": "unclear"
       },
       "model": {
-        "seniority": "junior",
+        "seniority": "unclear",
         "visa_stance": "not_mentioned",
-        "language": "en",
+        "language": "unclear",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
-        "seniority": true,
+        "seniority": false,
         "visa_stance": true,
         "language": true,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -469,14 +537,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "munich"
       },
       "model_source": "llm",
       "correct": {
         "seniority": true,
         "visa_stance": true,
         "language": false,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -484,7 +554,7 @@
       "job_id": "sem_mixpanel_customer-value-architect-emea_london-uk-hybrid",
       "title": "Customer Value Architect, EMEA",
       "human": {
-        "seniority": "unclear",
+        "seniority": "senior",
         "visa_stance": "not_mentioned",
         "language": "unclear",
         "english_ok": null,
@@ -496,14 +566,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "hybrid"
+        "work_mode": "hybrid",
+        "city": "london"
       },
       "model_source": "llm",
       "correct": {
-        "seniority": true,
+        "seniority": false,
         "visa_stance": true,
         "language": true,
-        "work_mode": false
+        "work_mode": false,
+        "location": true
       },
       "json_valid": true
     },
@@ -511,7 +583,7 @@
       "job_id": "sem_raisin_ai-platform-engineer_berlin-berlin-germany",
       "title": "AI Platform Engineer (m/f/d)",
       "human": {
-        "seniority": "unclear",
+        "seniority": "senior",
         "visa_stance": "not_mentioned",
         "language": "de",
         "english_ok": false,
@@ -523,14 +595,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "berlin"
       },
       "model_source": "llm",
       "correct": {
         "seniority": false,
         "visa_stance": true,
         "language": false,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -539,10 +613,10 @@
       "title": "Senior CRM Specialist",
       "human": {
         "seniority": "senior",
-        "visa_stance": "not_mentioned",
+        "visa_stance": "relocation_support",
         "language": "unclear",
         "english_ok": null,
-        "work_mode": "onsite",
+        "work_mode": "hybrid",
         "city": "berlin"
       },
       "model": {
@@ -550,14 +624,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "hybrid",
+        "city": "berlin"
       },
       "model_source": "llm",
       "correct": {
         "seniority": true,
-        "visa_stance": true,
+        "visa_stance": false,
         "language": true,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -565,26 +641,28 @@
       "job_id": "sem_glow25_accounting-manager-accounts-payable-all-genders_remote-germany-only",
       "title": "Accounting Manager \u2013 Accounts Payable (all genders)",
       "human": {
-        "seniority": "unclear",
-        "visa_stance": "not_mentioned",
-        "language": "de",
-        "english_ok": false,
+        "seniority": "working_student",
+        "visa_stance": "sponsorship_offered",
+        "language": "bilingual",
+        "english_ok": true,
         "work_mode": "remote",
         "city": "berlin"
       },
       "model": {
-        "seniority": "mid",
-        "visa_stance": "eu_citizens_only",
-        "language": "de",
-        "english_ok": true,
-        "work_mode": "remote"
+        "seniority": "unclear",
+        "visa_stance": "not_mentioned",
+        "language": "unclear",
+        "english_ok": false,
+        "work_mode": "remote",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
         "seniority": false,
         "visa_stance": false,
-        "language": true,
-        "work_mode": true
+        "language": false,
+        "work_mode": true,
+        "location": false
       },
       "json_valid": true
     },
@@ -604,14 +682,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "remote"
+        "work_mode": "remote",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
         "seniority": true,
         "visa_stance": false,
         "language": true,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -631,14 +711,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "london"
       },
       "model_source": "llm",
       "correct": {
         "seniority": true,
         "visa_stance": true,
         "language": true,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -647,25 +729,27 @@
       "title": "Senior User Researcher - Personal buying experience (f/m/d)",
       "human": {
         "seniority": "senior",
-        "visa_stance": "not_mentioned",
-        "language": "unclear",
-        "english_ok": null,
+        "visa_stance": "sponsorship_offered",
+        "language": "bilingual",
+        "english_ok": true,
         "work_mode": "onsite",
         "city": "unclear"
       },
       "model": {
         "seniority": "senior",
         "visa_stance": "not_mentioned",
-        "language": "en",
-        "english_ok": true,
-        "work_mode": "onsite"
+        "language": "unclear",
+        "english_ok": false,
+        "work_mode": "onsite",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
         "seniority": true,
-        "visa_stance": true,
-        "language": true,
-        "work_mode": true
+        "visa_stance": false,
+        "language": false,
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -673,7 +757,7 @@
       "job_id": "sem_wolt_consumer-growth-strategy-manager-emea_berlin-germany-frankfurt-am-main-germany-munich-germany",
       "title": "Consumer Growth Strategy Manager, EMEA",
       "human": {
-        "seniority": "junior",
+        "seniority": "senior",
         "visa_stance": "not_mentioned",
         "language": "de",
         "english_ok": false,
@@ -681,18 +765,20 @@
         "city": "berlin"
       },
       "model": {
-        "seniority": "mid",
+        "seniority": "unclear",
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "hybrid"
+        "work_mode": "onsite",
+        "city": "berlin"
       },
       "model_source": "llm",
       "correct": {
         "seniority": false,
         "visa_stance": true,
         "language": false,
-        "work_mode": false
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -712,14 +798,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "london"
       },
       "model_source": "llm",
       "correct": {
         "seniority": true,
         "visa_stance": true,
         "language": true,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -727,7 +815,7 @@
       "job_id": "sem_box_benefits-analyst_warsaw-poland",
       "title": "Benefits Analyst",
       "human": {
-        "seniority": "junior",
+        "seniority": "senior",
         "visa_stance": "not_mentioned",
         "language": "unclear",
         "english_ok": null,
@@ -739,14 +827,16 @@
         "visa_stance": "not_mentioned",
         "language": "unclear",
         "english_ok": false,
-        "work_mode": "unclear"
+        "work_mode": "unclear",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
         "seniority": false,
         "visa_stance": true,
         "language": true,
-        "work_mode": false
+        "work_mode": false,
+        "location": true
       },
       "json_valid": true
     },
@@ -758,22 +848,24 @@
         "visa_stance": "not_mentioned",
         "language": "bilingual",
         "english_ok": true,
-        "work_mode": "onsite",
+        "work_mode": "hybrid",
         "city": "berlin"
       },
       "model": {
-        "seniority": "junior",
+        "seniority": "unclear",
         "visa_stance": "not_mentioned",
         "language": "bilingual",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "berlin"
       },
       "model_source": "llm",
       "correct": {
-        "seniority": true,
+        "seniority": false,
         "visa_stance": true,
         "language": true,
-        "work_mode": true
+        "work_mode": false,
+        "location": true
       },
       "json_valid": true
     },
@@ -789,18 +881,20 @@
         "city": "unclear"
       },
       "model": {
-        "seniority": "junior",
+        "seniority": "unclear",
         "visa_stance": "not_mentioned",
-        "language": "en",
+        "language": "unclear",
         "english_ok": true,
-        "work_mode": "remote"
+        "work_mode": "remote",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
-        "seniority": true,
+        "seniority": false,
         "visa_stance": true,
         "language": true,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -816,18 +910,20 @@
         "city": "london"
       },
       "model": {
-        "seniority": "unclear",
+        "seniority": "mid",
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "london"
       },
       "model_source": "llm",
       "correct": {
-        "seniority": true,
+        "seniority": false,
         "visa_stance": true,
         "language": true,
-        "work_mode": false
+        "work_mode": false,
+        "location": true
       },
       "json_valid": true
     },
@@ -847,14 +943,16 @@
         "visa_stance": "not_mentioned",
         "language": "de",
         "english_ok": false,
-        "work_mode": "onsite"
+        "work_mode": "unclear",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
         "seniority": false,
         "visa_stance": true,
         "language": true,
-        "work_mode": false
+        "work_mode": false,
+        "location": true
       },
       "json_valid": true
     },
@@ -872,16 +970,18 @@
       "model": {
         "seniority": "senior",
         "visa_stance": "not_mentioned",
-        "language": "en",
+        "language": "unclear",
         "english_ok": true,
-        "work_mode": "remote"
+        "work_mode": "remote",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
         "seniority": true,
         "visa_stance": true,
         "language": true,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -901,14 +1001,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "berlin"
       },
       "model_source": "llm",
       "correct": {
         "seniority": true,
         "visa_stance": true,
         "language": false,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -926,16 +1028,18 @@
       "model": {
         "seniority": "senior",
         "visa_stance": "not_mentioned",
-        "language": "bilingual",
+        "language": "en",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "berlin"
       },
       "model_source": "llm",
       "correct": {
         "seniority": true,
         "visa_stance": true,
         "language": false,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -945,8 +1049,8 @@
       "human": {
         "seniority": "senior",
         "visa_stance": "not_mentioned",
-        "language": "unclear",
-        "english_ok": null,
+        "language": "en",
+        "english_ok": true,
         "work_mode": "onsite",
         "city": "unclear"
       },
@@ -955,14 +1059,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
         "seniority": true,
         "visa_stance": true,
         "language": true,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -970,7 +1076,7 @@
       "job_id": "sem_affirm_manager-global-payroll_remote-uk",
       "title": "Manager, Global Payroll",
       "human": {
-        "seniority": "unclear",
+        "seniority": "senior",
         "visa_stance": "not_mentioned",
         "language": "unclear",
         "english_ok": null,
@@ -978,18 +1084,20 @@
         "city": "unclear"
       },
       "model": {
-        "seniority": "mid",
+        "seniority": "unclear",
         "visa_stance": "not_mentioned",
-        "language": "en",
+        "language": "unclear",
         "english_ok": true,
-        "work_mode": "remote"
+        "work_mode": "remote",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
         "seniority": false,
         "visa_stance": true,
         "language": true,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -1005,18 +1113,20 @@
         "city": "unclear"
       },
       "model": {
-        "seniority": "mid",
+        "seniority": "unclear",
         "visa_stance": "not_mentioned",
         "language": "bilingual",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "unclear",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
-        "seniority": false,
+        "seniority": true,
         "visa_stance": true,
         "language": true,
-        "work_mode": true
+        "work_mode": false,
+        "location": true
       },
       "json_valid": true
     },
@@ -1024,10 +1134,10 @@
       "job_id": "sem_doctolib_senior-site-reliability-engineer-x-f-m_berlin-berlin",
       "title": "Senior Site Reliability Engineer (x/f/m)",
       "human": {
-        "seniority": "senior",
-        "visa_stance": "not_mentioned",
-        "language": "unclear",
-        "english_ok": null,
+        "seniority": "working_student",
+        "visa_stance": "sponsorship_offered",
+        "language": "bilingual",
+        "english_ok": true,
         "work_mode": "onsite",
         "city": "berlin"
       },
@@ -1036,14 +1146,16 @@
         "visa_stance": "not_mentioned",
         "language": "en",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "berlin"
       },
       "model_source": "llm",
       "correct": {
-        "seniority": true,
-        "visa_stance": true,
+        "seniority": false,
+        "visa_stance": false,
         "language": true,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -1063,14 +1175,16 @@
         "visa_stance": "not_mentioned",
         "language": "unclear",
         "english_ok": false,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "unclear"
       },
       "model_source": "llm",
       "correct": {
         "seniority": false,
         "visa_stance": true,
         "language": true,
-        "work_mode": true
+        "work_mode": true,
+        "location": true
       },
       "json_valid": true
     },
@@ -1090,14 +1204,16 @@
         "visa_stance": "not_mentioned",
         "language": "unclear",
         "english_ok": true,
-        "work_mode": "onsite"
+        "work_mode": "onsite",
+        "city": "london"
       },
       "model_source": "llm",
       "correct": {
         "seniority": true,
         "visa_stance": true,
         "language": true,
-        "work_mode": false
+        "work_mode": false,
+        "location": true
       },
       "json_valid": true
     }
@@ -1106,248 +1222,272 @@
     {
       "query_id": "final_seniority_01",
       "category": "seniority",
-      "n_pool_human": 1,
-      "n_pool_model": 3,
-      "ndcg_semantic_full": 0.8253,
-      "ndcg_semantic_human_filter": 0.2887,
-      "ndcg_semantic_model_filter": 0.858,
+      "n_pool_human": 9,
+      "n_pool_model": 7,
+      "ndcg_semantic_full": 0.98,
+      "ndcg_semantic_human_filter": 1.0,
+      "ndcg_semantic_model_filter": 1.0,
       "top5_full": [
-        "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
         "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
-        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
+        "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
         "sem_mayer-beschl-ge_teamleitung-data-analytics_at-at323",
-        "sem_hellofresh_werkstudent-rezeptmanagement-all-genders_berlin-berlin-germany"
+        "sem_hellofresh_werkstudent-rezeptmanagement-all-genders_berlin-berlin-germany",
+        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany"
       ],
       "top5_human_filter": [
-        "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany"
+        "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
+        "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
+        "sem_hellofresh_werkstudent-rezeptmanagement-all-genders_berlin-berlin-germany",
+        "sem_patronus_senior-e-commerce-d2c-manager_berlin",
+        "sem_interlead_senior-performance-marketing-manager_berlin"
       ],
       "top5_model_filter": [
-        "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
         "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
-        "sem_hellofresh_werkstudent-rezeptmanagement-all-genders_berlin-berlin-germany"
+        "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
+        "sem_hellofresh_werkstudent-rezeptmanagement-all-genders_berlin-berlin-germany",
+        "sem_patronus_senior-e-commerce-d2c-manager_berlin",
+        "sem_interlead_senior-performance-marketing-manager_berlin"
       ]
     },
     {
       "query_id": "final_seniority_02",
       "category": "seniority",
-      "n_pool_human": 10,
-      "n_pool_model": 8,
-      "ndcg_semantic_full": 0.8412,
-      "ndcg_semantic_human_filter": 0.9939,
-      "ndcg_semantic_model_filter": 0.873,
+      "n_pool_human": 9,
+      "n_pool_model": 9,
+      "ndcg_semantic_full": 0.7622,
+      "ndcg_semantic_human_filter": 0.8704,
+      "ndcg_semantic_model_filter": 0.8704,
       "top5_full": [
-        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
         "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
         "sem_celonis_intern-deployment-engineer-data-ai_munich-germany",
-        "sem_palantir-lever_software-engineer-internship-query-engines_london-united-kingdom",
-        "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin"
+        "sem_apaleo_senior-software-engineer-net_munich-bavaria-germany",
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin"
       ],
       "top5_human_filter": [
-        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
         "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
         "sem_celonis_intern-deployment-engineer-data-ai_munich-germany",
         "sem_palantir-lever_software-engineer-internship-query-engines_london-united-kingdom",
-        "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin"
+        "sem_migros-bank_ai-plattformengineer_ch-ch040"
       ],
       "top5_model_filter": [
-        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
         "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
         "sem_celonis_intern-deployment-engineer-data-ai_munich-germany",
         "sem_palantir-lever_software-engineer-internship-query-engines_london-united-kingdom",
         "sem_migros-bank_ai-plattformengineer_ch-ch040"
       ]
     },
     {
-      "query_id": "final_seniority_03",
-      "category": "seniority",
-      "n_pool_human": 32,
-      "n_pool_model": 59,
-      "ndcg_semantic_full": 0.5919,
-      "ndcg_semantic_human_filter": 0.8974,
-      "ndcg_semantic_model_filter": 0.6638,
+      "query_id": "final_language_01",
+      "category": "language",
+      "n_pool_human": 34,
+      "n_pool_model": 67,
+      "ndcg_semantic_full": 0.2203,
+      "ndcg_semantic_human_filter": 0.4726,
+      "ndcg_semantic_model_filter": 0.4679,
       "top5_full": [
-        "sem_pix4d_junior-business-data-analyst_lausanne-switzerland",
-        "sem_box_benefits-analyst_warsaw-poland",
-        "sem_junior-data-scientist-downstream-demand-forecast-value-chain_senior-user-researcher-personal-buying-experience_villeneuve-d-ascq-nord",
-        "sem_cision_analyst-weekend-english-german-speaking_bulgaria",
-        "sem_sumup_senior-product-data-analyst-consumer-growth_london-england-united-kingdom"
-      ],
-      "top5_human_filter": [
-        "sem_pix4d_junior-business-data-analyst_lausanne-switzerland",
-        "sem_box_benefits-analyst_warsaw-poland",
-        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
-        "sem_highmark-health_summer-2027-evaluation-analytics-graduate-intern_worldwide-remote",
-        "sem_wolt_support-associate-fulltime-student-ljubljana_ljubljana-slovenia"
-      ],
-      "top5_model_filter": [
-        "sem_pix4d_junior-business-data-analyst_lausanne-switzerland",
-        "sem_cision_analyst-weekend-english-german-speaking_bulgaria",
-        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
-        "sem_itech-consult_associate-oligonucleotides-analytics_ch-ch031",
-        "sem_highmark-health_summer-2027-evaluation-analytics-graduate-intern_worldwide-remote"
-      ]
-    },
-    {
-      "query_id": "final_seniority_04",
-      "category": "seniority",
-      "n_pool_human": 1,
-      "n_pool_model": 3,
-      "ndcg_semantic_full": 0.3113,
-      "ndcg_semantic_human_filter": 0.1854,
-      "ndcg_semantic_model_filter": 0.9514,
-      "top5_full": [
-        "sem_migros-bank_ai-plattformengineer_ch-ch040",
-        "sem_delivery-hero_senior-machine-learning-engineer-logistics-optimization-machine-learning-engineer_de",
-        "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716",
-        "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
-        "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany"
-      ],
-      "top5_human_filter": [
-        "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany"
-      ],
-      "top5_model_filter": [
-        "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
-        "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
-        "sem_hellofresh_werkstudent-rezeptmanagement-all-genders_berlin-berlin-germany"
-      ]
-    },
-    {
-      "query_id": "final_seniority_05",
-      "category": "seniority",
-      "n_pool_human": 10,
-      "n_pool_model": 8,
-      "ndcg_semantic_full": 0.6805,
-      "ndcg_semantic_human_filter": 0.8972,
-      "ndcg_semantic_model_filter": 0.7395,
-      "top5_full": [
-        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
-        "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
-        "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
-        "sem_celonis_intern-deployment-engineer-data-ai_munich-germany",
-        "sem_migros-bank_ai-plattformengineer_ch-ch040"
-      ],
-      "top5_human_filter": [
-        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
-        "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
-        "sem_celonis_intern-deployment-engineer-data-ai_munich-germany",
-        "sem_migros-bank_ai-plattformengineer_ch-ch040",
-        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany"
-      ],
-      "top5_model_filter": [
-        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
-        "sem_celonis_intern-deployment-engineer-data-ai_munich-germany",
-        "sem_migros-bank_ai-plattformengineer_ch-ch040",
-        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
-        "sem_palantir-lever_software-engineer-internship-query-engines_london-united-kingdom"
-      ]
-    },
-    {
-      "query_id": "final_seniority_06",
-      "category": "seniority",
-      "n_pool_human": 32,
-      "n_pool_model": 59,
-      "ndcg_semantic_full": 0.385,
-      "ndcg_semantic_human_filter": 0.8113,
-      "ndcg_semantic_model_filter": 0.573,
-      "top5_full": [
-        "sem_junior-data-scientist-downstream-demand-forecast-value-chain_senior-user-researcher-personal-buying-experience_villeneuve-d-ascq-nord",
-        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
-        "sem_doximity_senior-software-engineer-data_latam-canada-usa",
-        "sem_pix4d_junior-business-data-analyst_lausanne-switzerland",
-        "sem_datafold_forward-deployed-data-engineer-eu_europe"
-      ],
-      "top5_human_filter": [
-        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
-        "sem_pix4d_junior-business-data-analyst_lausanne-switzerland",
-        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
-        "sem_wolt_support-associate-fulltime-student-ljubljana_ljubljana-slovenia",
-        "sem_celonis_intern-deployment-engineer-data-ai_munich-germany"
-      ],
-      "top5_model_filter": [
-        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
-        "sem_pix4d_junior-business-data-analyst_lausanne-switzerland",
+        "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
         "sem_datafold_forward-deployed-data-engineer-eu_europe",
-        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
-        "sem_wolt_support-associate-fulltime-student-ljubljana_ljubljana-slovenia"
+        "sem_elastic_sales-development-representative-african-region-english-speaking_barcelona-spain",
+        "sem_vercel_business-development-representative-uk-i_hybrid-london",
+        "sem_itech-consult_product-safety-specialist_ch-ch031"
+      ],
+      "top5_human_filter": [
+        "sem_elastic_sales-development-representative-african-region-english-speaking_barcelona-spain",
+        "sem_itech-consult_product-safety-specialist_ch-ch031",
+        "sem_doctolib_senior-site-reliability-engineer-x-f-m_berlin-berlin",
+        "sem_databricks_manager-field-engineering-france_paris-france",
+        "sem_raisin_hr-application-manager_berlin-berlin-germany"
+      ],
+      "top5_model_filter": [
+        "sem_elastic_sales-development-representative-african-region-english-speaking_barcelona-spain",
+        "sem_itech-consult_product-safety-specialist_ch-ch031",
+        "sem_wolt_manager-tax-data-analytics-engineer_berlin-germany-helsinki-finland-london-united-kingdom",
+        "sem_databricks_director-international-communications_london-united-kingdom",
+        "sem_doctolib_senior-site-reliability-engineer-x-f-m_berlin-berlin"
       ]
     },
     {
-      "query_id": "final_seniority_07",
-      "category": "seniority",
-      "n_pool_human": 1,
-      "n_pool_model": 3,
-      "ndcg_semantic_full": 0.7002,
-      "ndcg_semantic_human_filter": 0.1065,
-      "ndcg_semantic_model_filter": 0.7364,
+      "query_id": "final_language_02",
+      "category": "language",
+      "n_pool_human": 56,
+      "n_pool_model": 6,
+      "ndcg_semantic_full": 0.2517,
+      "ndcg_semantic_human_filter": 0.2898,
+      "ndcg_semantic_model_filter": 0.648,
       "top5_full": [
-        "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
+        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+        "sem_glow25_accounting-manager-accounts-payable-all-genders_remote-germany-only",
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_hellofresh_mechatroniker-instandhaltung-all-genders_verden-niedersachsen-germany",
+        "sem_raisin_hr-application-manager_berlin-berlin-germany"
+      ],
+      "top5_human_filter": [
+        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+        "sem_glow25_accounting-manager-accounts-payable-all-genders_remote-germany-only",
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_hellofresh_mechatroniker-instandhaltung-all-genders_verden-niedersachsen-germany",
+        "sem_raisin_hr-application-manager_berlin-berlin-germany"
+      ],
+      "top5_model_filter": [
+        "sem_itech-consult_product-safety-specialist_ch-ch031",
+        "sem_werhahn-nauen-ohg-vertreten-durch-basalt-actien-gesellschaft_data-ai-lead-informatiker-in_de-deb18-de300",
+        "sem_wolt_support-associate-kundenservice-in-teilzeit-englisch-c1-und-deutsch-c1_berlin-germany",
+        "sem_wolt_support-associate-kundenservice-in-vollzeit-englisch-c1-und-deutsch-c1_berlin-germany",
+        "sem_sandoz_qc-analyst-ii-d-w-m_at-at335"
+      ]
+    },
+    {
+      "query_id": "final_location_01",
+      "category": "location",
+      "n_pool_human": 39,
+      "n_pool_model": 39,
+      "ndcg_semantic_full": 0.5686,
+      "ndcg_semantic_human_filter": 0.6366,
+      "ndcg_semantic_model_filter": 0.6366,
+      "top5_full": [
+        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+        "sem_getyourguide_senior-analyst-fp-a-revenue-planning_berlin",
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_hellofresh_demand-planner-f-m-x_berlin-berlin-germany",
+        "sem_hellofresh_senior-marketing-data-analyst-pricing-all-genders_berlin-berlin-germany"
+      ],
+      "top5_human_filter": [
+        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+        "sem_getyourguide_senior-analyst-fp-a-revenue-planning_berlin",
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_hellofresh_demand-planner-f-m-x_berlin-berlin-germany",
+        "sem_hellofresh_senior-marketing-data-analyst-pricing-all-genders_berlin-berlin-germany"
+      ],
+      "top5_model_filter": [
+        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+        "sem_getyourguide_senior-analyst-fp-a-revenue-planning_berlin",
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_hellofresh_demand-planner-f-m-x_berlin-berlin-germany",
+        "sem_hellofresh_senior-marketing-data-analyst-pricing-all-genders_berlin-berlin-germany"
+      ]
+    },
+    {
+      "query_id": "final_location_02",
+      "category": "location",
+      "n_pool_human": 44,
+      "n_pool_model": 88,
+      "ndcg_semantic_full": 0.6678,
+      "ndcg_semantic_human_filter": 1.0,
+      "ndcg_semantic_model_filter": 0.8048,
+      "top5_full": [
+        "sem_doximity_senior-software-engineer-data_latam-canada-usa",
+        "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+        "sem_databricks_staff-forward-deployed-engineer_berlin-germany-munich-germany",
+        "sem_fivetran_senior-account-executive-enterprise_remote-germany-emea",
+        "sem_databricks_manager-field-engineering-france_paris-france"
+      ],
+      "top5_human_filter": [
+        "sem_doximity_senior-software-engineer-data_latam-canada-usa",
+        "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+        "sem_fivetran_senior-account-executive-enterprise_remote-germany-emea",
+        "sem_palantir-lever_software-engineer-query-engines_london-united-kingdom",
+        "sem_clickhouse_senior-software-engineer-cloud-infrastructure-emea-remote_the-netherlands"
+      ],
+      "top5_model_filter": [
+        "sem_doximity_senior-software-engineer-data_latam-canada-usa",
+        "sem_fivetran_senior-sales-engineer-enterprise-german-speaking_remote-ireland-emea",
+        "sem_databricks_staff-forward-deployed-engineer_berlin-germany-munich-germany",
+        "sem_fivetran_senior-account-executive-enterprise_remote-germany-emea",
+        "sem_databricks_manager-field-engineering-france_paris-france"
+      ]
+    },
+    {
+      "query_id": "final_visa_01",
+      "category": "visa",
+      "n_pool_human": 19,
+      "n_pool_model": 11,
+      "ndcg_semantic_full": 0.1564,
+      "ndcg_semantic_human_filter": 0.2961,
+      "ndcg_semantic_model_filter": 0.0,
+      "top5_full": [
+        "sem_getyourguide_senior-analyst-fp-a-revenue-planning_berlin",
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+        "sem_pix4d_junior-business-data-analyst_lausanne-switzerland",
+        "sem_mayer-beschl-ge_teamleitung-data-analytics_at-at323"
+      ],
+      "top5_human_filter": [
+        "sem_pix4d_junior-business-data-analyst_lausanne-switzerland",
+        "sem_highmark-health_summer-2027-evaluation-analytics-graduate-intern_worldwide-remote",
+        "sem_apaleo_senior-software-engineer-net_munich-bavaria-germany",
+        "sem_raisin_hr-application-manager_berlin-berlin-germany",
+        "sem_exeon-analytics_systems-engineer_remote-job"
+      ],
+      "top5_model_filter": [
+        "sem_pix4d_junior-business-data-analyst_lausanne-switzerland",
+        "sem_apaleo_senior-software-engineer-net_munich-bavaria-germany",
         "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
-        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
+        "sem_vercel_business-development-representative-uk-i_hybrid-london",
+        "sem_interlead_senior-performance-marketing-manager_berlin"
+      ]
+    },
+    {
+      "query_id": "final_visa_02",
+      "category": "visa",
+      "n_pool_human": 19,
+      "n_pool_model": 11,
+      "ndcg_semantic_full": 0.0,
+      "ndcg_semantic_human_filter": 0.0,
+      "ndcg_semantic_model_filter": 0.0,
+      "top5_full": [
+        "sem_getyourguide_senior-software-engineer-backend-focused_berlin",
+        "sem_apaleo_senior-software-engineer-net_munich-bavaria-germany",
+        "sem_doctolib_senior-site-reliability-engineer-x-f-m_berlin-berlin",
         "sem_merck-kgaa_software-engineer-all-genders-full-part-time-informatiker-in_de-de716",
-        "sem_hellofresh_werkstudent-rezeptmanagement-all-genders_berlin-berlin-germany"
+        "sem_exeon-analytics_systems-engineer_remote-job"
       ],
       "top5_human_filter": [
-        "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany"
-      ],
-      "top5_model_filter": [
-        "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
+        "sem_apaleo_senior-software-engineer-net_munich-bavaria-germany",
+        "sem_doctolib_senior-site-reliability-engineer-x-f-m_berlin-berlin",
+        "sem_exeon-analytics_systems-engineer_remote-job",
         "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
-        "sem_hellofresh_werkstudent-rezeptmanagement-all-genders_berlin-berlin-germany"
-      ]
-    },
-    {
-      "query_id": "final_seniority_08",
-      "category": "seniority",
-      "n_pool_human": 10,
-      "n_pool_model": 8,
-      "ndcg_semantic_full": 0.798,
-      "ndcg_semantic_human_filter": 0.992,
-      "ndcg_semantic_model_filter": 0.9261,
-      "top5_full": [
-        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
-        "sem_highmark-health_summer-2027-evaluation-analytics-graduate-intern_worldwide-remote",
-        "sem_celonis_intern-deployment-engineer-data-ai_munich-germany",
-        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
-        "sem_palantir-lever_software-engineer-internship-query-engines_london-united-kingdom"
-      ],
-      "top5_human_filter": [
-        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
-        "sem_highmark-health_summer-2027-evaluation-analytics-graduate-intern_worldwide-remote",
-        "sem_celonis_intern-deployment-engineer-data-ai_munich-germany",
-        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
-        "sem_palantir-lever_software-engineer-internship-query-engines_london-united-kingdom"
+        "sem_7nxt_crm-manager-lifecycle-engagement_berlin"
       ],
       "top5_model_filter": [
-        "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
-        "sem_highmark-health_summer-2027-evaluation-analytics-graduate-intern_worldwide-remote",
-        "sem_celonis_intern-deployment-engineer-data-ai_munich-germany",
-        "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
-        "sem_palantir-lever_software-engineer-internship-query-engines_london-united-kingdom"
+        "sem_apaleo_senior-software-engineer-net_munich-bavaria-germany",
+        "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
+        "sem_7nxt_crm-manager-lifecycle-engagement_berlin",
+        "sem_vercel_business-development-representative-uk-i_hybrid-london",
+        "sem_interlead_senior-performance-marketing-manager_berlin"
       ]
     }
   ],
   "example_query": {
-    "query_id": "final_seniority_01",
+    "query_id": "final_seniority_02",
     "category": "seniority",
-    "n_pool_human": 1,
-    "n_pool_model": 3,
-    "ndcg_semantic_full": 0.8253,
-    "ndcg_semantic_human_filter": 0.2887,
-    "ndcg_semantic_model_filter": 0.858,
+    "n_pool_human": 9,
+    "n_pool_model": 9,
+    "ndcg_semantic_full": 0.7622,
+    "ndcg_semantic_human_filter": 0.8704,
+    "ndcg_semantic_model_filter": 0.8704,
     "top5_full": [
-      "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
-      "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
+      "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
       "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
-      "sem_mayer-beschl-ge_teamleitung-data-analytics_at-at323",
-      "sem_hellofresh_werkstudent-rezeptmanagement-all-genders_berlin-berlin-germany"
+      "sem_celonis_intern-deployment-engineer-data-ai_munich-germany",
+      "sem_apaleo_senior-software-engineer-net_munich-bavaria-germany",
+      "sem_getyourguide_senior-software-engineer-backend-focused_berlin"
     ],
     "top5_human_filter": [
-      "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany"
+      "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+      "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
+      "sem_celonis_intern-deployment-engineer-data-ai_munich-germany",
+      "sem_palantir-lever_software-engineer-internship-query-engines_london-united-kingdom",
+      "sem_migros-bank_ai-plattformengineer_ch-ch040"
     ],
     "top5_model_filter": [
-      "sem_sumup_performance-marketing-working-student-talent-acquisition_berlin-germany",
-      "sem_sonymusicentertainment_werkstudent-praktikant-legal-business-affairs_europe-berlin",
-      "sem_hellofresh_werkstudent-rezeptmanagement-all-genders_berlin-berlin-germany"
+      "sem_doctolib-gh_medical-data-intern-x-f-m_berlin-berlin-germany",
+      "sem_databricks_software-engineering-intern-2027-start-berlin_berlin-germany",
+      "sem_celonis_intern-deployment-engineer-data-ai_munich-germany",
+      "sem_palantir-lever_software-engineer-internship-query-engines_london-united-kingdom",
+      "sem_migros-bank_ai-plattformengineer_ch-ch040"
     ]
   }
 }
