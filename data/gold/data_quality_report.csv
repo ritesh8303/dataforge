@@ -1,2 +1,2 @@
 ﻿total_jobs,missing_company_rate,missing_title_rate,missing_location_rate,duplicate_job_id_rate,duplicate_rate_per_source,tech_share,stale_jobs_count,invalid_source_count,remote_in_country_dimension,schema_validation_pass,computed_at
-1193,0.0,0.0,0.0059,0.0,"{'arbeitnow': 0.0, 'ba_api': 0.0, 'berlin_startups': 0.0, 'direct': 0.0, 'eures': 0.0, 'himalayas': 0.0, 'jobicy': 0.0}",1.0,850,0,0,True,2026-12-12T20:39:17.222081+00:00
+1170,0.0,0.0,0.0051,0.0,"{'arbeitnow': 0.0, 'ba_api': 0.0, 'berlin_startups': 0.0, 'direct': 0.0, 'eures': 0.0, 'himalayas': 0.0, 'jobicy': 0.0}",1.0,855,0,0,True,2026-12-13T20:39:12.425030+00:00
