@@ -21,6 +21,8 @@ python -m evals.v3.v3_sup_judge                         # all 359; resumable, re
 
 ## 2. Analysis (offline, seconds)
 
+This step needs the grade files of both graders. The single grades of grader B are available on request (see `evals/data/v3_supervisor/human/README.md`).
+
 ```powershell
 python -m evals.v3.v3_sup_analysis --a <grader A export.csv> --b <grader B export.csv> --llm evals\data\v3_supervisor\llm_hidden\grades_llm.csv
 ```
