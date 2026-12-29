@@ -17,4 +17,4 @@ Manuscript folder: `D:\DataForge_Thesis_for_Claude\final_submission\`. The origi
 
 | Date | Change | Backup |
 |---|---|---|
-| 10 Dec | Repository tidy-up: v4 files renamed without the `_v4_DRAFT` suffix (`main.tex`, `chapters/`, `appendices/`, `abstract.tex`, `ref.bib`, `figures/fig_pipeline.*`); v2 `main.tex` → `archive/main_v2.tex`, `main_v3.tex` + `ch4_methodology_v3.tex` → `archive/`; `main_before_*`, `ref_before_*` and `thesis/legacy/` removed. Text unchanged (v4 PDF text identical before and after). | `D:\dataforge_backup_2026-12-10_before_cleanup\` and git history (commit 93f75681) |
+| 10 Dec | Repository tidy-up: v4 files renamed without the `_v4_DRAFT` suffix (`main.tex`, `chapters/`, `appendices/`, `abstract.tex`, `ref.bib`, `figures/fig_pipeline.*`); v2 `main.tex` → `archive/main_v2.tex`, `main_v3.tex` + `ch4_methodology_v3.tex` → `archive/`; `main_before_*`, `ref_before_*` and `thesis/legacy/` removed. Text unchanged (v4 PDF text identical before and after). | `D:\dataforge_backup_2026-12-10_before_cleanup\` and git history (commit 7ad04eaa) |
