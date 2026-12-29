@@ -1,0 +1,1816 @@
+{
+ "n": 40,
+ "readings": {
+  "first": {
+   "seniority": {
+    "distribution": {
+     "mid": 14,
+     "senior": 16,
+     "unclear": 3,
+     "internship": 3,
+     "working_student": 3,
+     "junior": 1
+    },
+    "majority": "senior",
+    "majority_pct": 40.0,
+    "model": {
+     "match": 23,
+     "accuracy_pct": 57.5,
+     "wilson95": [
+      42.2,
+      71.5
+     ],
+     "kappa": 0.44535073409461656,
+     "macro_f1": 0.6001485368426898,
+     "balanced_accuracy": 0.7177579365079364,
+     "per_class": {
+      "internship": {
+       "support": 3,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "junior": {
+       "support": 1,
+       "precision": 0.14285714285714285,
+       "recall": 1.0,
+       "f1": 0.25
+      },
+      "mid": {
+       "support": 14,
+       "precision": 0.4444444444444444,
+       "recall": 0.2857142857142857,
+       "f1": 0.34782608695652173
+      },
+      "senior": {
+       "support": 16,
+       "precision": 0.8461538461538461,
+       "recall": 0.6875,
+       "f1": 0.7586206896551724
+      },
+      "unclear": {
+       "support": 3,
+       "precision": 0.3333333333333333,
+       "recall": 0.6666666666666666,
+       "f1": 0.4444444444444444
+      },
+      "working_student": {
+       "support": 3,
+       "precision": 1.0,
+       "recall": 0.6666666666666666,
+       "f1": 0.8
+      }
+     },
+     "confusion": {
+      "internship": {
+       "internship": 3,
+       "junior": 0,
+       "mid": 0,
+       "senior": 0,
+       "unclear": 0,
+       "working_student": 0
+      },
+      "junior": {
+       "internship": 0,
+       "junior": 1,
+       "mid": 0,
+       "senior": 0,
+       "unclear": 0,
+       "working_student": 0
+      },
+      "mid": {
+       "internship": 0,
+       "junior": 4,
+       "mid": 4,
+       "senior": 2,
+       "unclear": 4,
+       "working_student": 0
+      },
+      "senior": {
+       "internship": 0,
+       "junior": 1,
+       "mid": 4,
+       "senior": 11,
+       "unclear": 0,
+       "working_student": 0
+      },
+      "unclear": {
+       "internship": 0,
+       "junior": 0,
+       "mid": 1,
+       "senior": 0,
+       "unclear": 2,
+       "working_student": 0
+      },
+      "working_student": {
+       "internship": 0,
+       "junior": 1,
+       "mid": 0,
+       "senior": 0,
+       "unclear": 0,
+       "working_student": 2
+      }
+     }
+    },
+    "rules": {
+     "match": 21,
+     "accuracy_pct": 52.5,
+     "wilson95": [
+      37.5,
+      67.1
+     ],
+     "kappa": 0.38660209846650523,
+     "macro_f1": 0.513095238095238,
+     "balanced_accuracy": 0.6909722222222222,
+     "per_class": {
+      "internship": {
+       "support": 3,
+       "precision": 0.6,
+       "recall": 1.0,
+       "f1": 0.7499999999999999
+      },
+      "junior": {
+       "support": 1,
+       "precision": 0.3333333333333333,
+       "recall": 1.0,
+       "f1": 0.5
+      },
+      "mid": {
+       "support": 14,
+       "precision": 0,
+       "recall": 0.0,
+       "f1": 0
+      },
+      "senior": {
+       "support": 16,
+       "precision": 0.6842105263157895,
+       "recall": 0.8125,
+       "f1": 0.742857142857143
+      },
+      "unclear": {
+       "support": 3,
+       "precision": 0.18181818181818182,
+       "recall": 0.6666666666666666,
+       "f1": 0.28571428571428575
+      },
+      "working_student": {
+       "support": 3,
+       "precision": 1.0,
+       "recall": 0.6666666666666666,
+       "f1": 0.8
+      }
+     },
+     "confusion": {
+      "internship": {
+       "internship": 3,
+       "junior": 0,
+       "mid": 0,
+       "senior": 0,
+       "unclear": 0,
+       "working_student": 0
+      },
+      "junior": {
+       "internship": 0,
+       "junior": 1,
+       "mid": 0,
+       "senior": 0,
+       "unclear": 0,
+       "working_student": 0
+      },
+      "mid": {
+       "internship": 0,
+       "junior": 2,
+       "mid": 0,
+       "senior": 5,
+       "unclear": 7,
+       "working_student": 0
+      },
+      "senior": {
+       "internship": 1,
+       "junior": 0,
+       "mid": 0,
+       "senior": 13,
+       "unclear": 2,
+       "working_student": 0
+      },
+      "unclear": {
+       "internship": 0,
+       "junior": 0,
+       "mid": 0,
+       "senior": 1,
+       "unclear": 2,
+       "working_student": 0
+      },
+      "working_student": {
+       "internship": 1,
+       "junior": 0,
+       "mid": 0,
+       "senior": 0,
+       "unclear": 0,
+       "working_student": 2
+      }
+     }
+    }
+   },
+   "language": {
+    "distribution": {
+     "de": 12,
+     "en": 18,
+     "unclear": 6,
+     "bilingual": 4
+    },
+    "majority": "en",
+    "majority_pct": 45.0,
+    "model": {
+     "match": 22,
+     "accuracy_pct": 55.0,
+     "wilson95": [
+      39.8,
+      69.3
+     ],
+     "kappa": 0.36842105263157904,
+     "macro_f1": 0.4428812741312741,
+     "balanced_accuracy": 0.5,
+     "per_class": {
+      "bilingual": {
+       "support": 4,
+       "precision": 0.1875,
+       "recall": 0.75,
+       "f1": 0.3
+      },
+      "de": {
+       "support": 12,
+       "precision": 0.75,
+       "recall": 0.25,
+       "f1": 0.375
+      },
+      "en": {
+       "support": 18,
+       "precision": 0.7894736842105263,
+       "recall": 0.8333333333333334,
+       "f1": 0.8108108108108109
+      },
+      "unclear": {
+       "support": 6,
+       "precision": 1.0,
+       "recall": 0.16666666666666666,
+       "f1": 0.2857142857142857
+      }
+     },
+     "confusion": {
+      "bilingual": {
+       "bilingual": 3,
+       "de": 0,
+       "en": 1,
+       "unclear": 0
+      },
+      "de": {
+       "bilingual": 9,
+       "de": 3,
+       "en": 0,
+       "unclear": 0
+      },
+      "en": {
+       "bilingual": 3,
+       "de": 0,
+       "en": 15,
+       "unclear": 0
+      },
+      "unclear": {
+       "bilingual": 1,
+       "de": 1,
+       "en": 3,
+       "unclear": 1
+      }
+     }
+    },
+    "rules": {
+     "match": 14,
+     "accuracy_pct": 35.0,
+     "wilson95": [
+      22.1,
+      50.5
+     ],
+     "kappa": 0.20122887864823347,
+     "macro_f1": 0.34095268542199486,
+     "balanced_accuracy": 0.4375,
+     "per_class": {
+      "bilingual": {
+       "support": 4,
+       "precision": 0.15789473684210525,
+       "recall": 0.75,
+       "f1": 0.2608695652173913
+      },
+      "de": {
+       "support": 12,
+       "precision": 0.5,
+       "recall": 0.16666666666666666,
+       "f1": 0.25
+      },
+      "en": {
+       "support": 18,
+       "precision": 1.0,
+       "recall": 0.3333333333333333,
+       "f1": 0.5
+      },
+      "unclear": {
+       "support": 6,
+       "precision": 0.2727272727272727,
+       "recall": 0.5,
+       "f1": 0.3529411764705882
+      }
+     },
+     "confusion": {
+      "bilingual": {
+       "bilingual": 3,
+       "de": 0,
+       "en": 0,
+       "unclear": 1
+      },
+      "de": {
+       "bilingual": 9,
+       "de": 2,
+       "en": 0,
+       "unclear": 1
+      },
+      "en": {
+       "bilingual": 6,
+       "de": 0,
+       "en": 6,
+       "unclear": 6
+      },
+      "unclear": {
+       "bilingual": 1,
+       "de": 2,
+       "en": 0,
+       "unclear": 3
+      }
+     }
+    }
+   },
+   "city": {
+    "distribution": {
+     "berlin": 5,
+     "cologne": 2,
+     "other_or_unclear": 14,
+     "frankfurt": 3,
+     "hamburg": 5,
+     "munich": 3,
+     "london": 8
+    },
+    "majority": "other_or_unclear",
+    "majority_pct": 35.0,
+    "model": {
+     "match": 34,
+     "accuracy_pct": 85.0,
+     "wilson95": [
+      70.9,
+      92.9
+     ],
+     "kappa": 0.8084596967278531,
+     "macro_f1": 0.8780045351473922,
+     "balanced_accuracy": 0.8676870748299319,
+     "per_class": {
+      "berlin": {
+       "support": 5,
+       "precision": 1.0,
+       "recall": 0.8,
+       "f1": 0.888888888888889
+      },
+      "cologne": {
+       "support": 2,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "frankfurt": {
+       "support": 3,
+       "precision": 0.75,
+       "recall": 1.0,
+       "f1": 0.8571428571428571
+      },
+      "hamburg": {
+       "support": 5,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "london": {
+       "support": 8,
+       "precision": 0.8571428571428571,
+       "recall": 0.75,
+       "f1": 0.7999999999999999
+      },
+      "munich": {
+       "support": 3,
+       "precision": 1.0,
+       "recall": 0.6666666666666666,
+       "f1": 0.8
+      },
+      "other_or_unclear": {
+       "support": 14,
+       "precision": 0.75,
+       "recall": 0.8571428571428571,
+       "f1": 0.7999999999999999
+      }
+     },
+     "confusion": {
+      "berlin": {
+       "berlin": 4,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 1
+      },
+      "cologne": {
+       "berlin": 0,
+       "cologne": 2,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 0
+      },
+      "frankfurt": {
+       "berlin": 0,
+       "cologne": 0,
+       "frankfurt": 3,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 0
+      },
+      "hamburg": {
+       "berlin": 0,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 5,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 0
+      },
+      "london": {
+       "berlin": 0,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 6,
+       "munich": 0,
+       "other_or_unclear": 2
+      },
+      "munich": {
+       "berlin": 0,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 2,
+       "other_or_unclear": 1
+      },
+      "other_or_unclear": {
+       "berlin": 0,
+       "cologne": 0,
+       "frankfurt": 1,
+       "hamburg": 0,
+       "london": 1,
+       "munich": 0,
+       "other_or_unclear": 12
+      }
+     }
+    },
+    "rules": {
+     "match": 24,
+     "accuracy_pct": 60.0,
+     "wilson95": [
+      44.6,
+      73.7
+     ],
+     "kappa": 0.5092024539877301,
+     "macro_f1": 0.5751633986928104,
+     "balanced_accuracy": 0.6035714285714285,
+     "per_class": {
+      "berlin": {
+       "support": 5,
+       "precision": 0.3333333333333333,
+       "recall": 0.8,
+       "f1": 0.47058823529411764
+      },
+      "cologne": {
+       "support": 2,
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666
+      },
+      "frankfurt": {
+       "support": 3,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0
+      },
+      "hamburg": {
+       "support": 5,
+       "precision": 1.0,
+       "recall": 0.8,
+       "f1": 0.888888888888889
+      },
+      "london": {
+       "support": 8,
+       "precision": 0.7142857142857143,
+       "recall": 0.625,
+       "f1": 0.6666666666666666
+      },
+      "munich": {
+       "support": 3,
+       "precision": 0.6,
+       "recall": 1.0,
+       "f1": 0.7499999999999999
+      },
+      "other_or_unclear": {
+       "support": 14,
+       "precision": 0.7,
+       "recall": 0.5,
+       "f1": 0.5833333333333334
+      }
+     },
+     "confusion": {
+      "berlin": {
+       "berlin": 4,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 1
+      },
+      "cologne": {
+       "berlin": 1,
+       "cologne": 1,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 0
+      },
+      "frankfurt": {
+       "berlin": 3,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 0
+      },
+      "hamburg": {
+       "berlin": 1,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 4,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 0
+      },
+      "london": {
+       "berlin": 1,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 5,
+       "munich": 0,
+       "other_or_unclear": 2
+      },
+      "munich": {
+       "berlin": 0,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 3,
+       "other_or_unclear": 0
+      },
+      "other_or_unclear": {
+       "berlin": 2,
+       "cologne": 0,
+       "frankfurt": 1,
+       "hamburg": 0,
+       "london": 2,
+       "munich": 2,
+       "other_or_unclear": 7
+      }
+     }
+    }
+   },
+   "visa_stance": {
+    "distribution": {
+     "not_mentioned": 34,
+     "eu_citizens_only": 3,
+     "sponsorship_offered": 3
+    },
+    "majority": "not_mentioned",
+    "majority_pct": 85.0,
+    "model": {
+     "match": 34,
+     "accuracy_pct": 85.0,
+     "wilson95": [
+      70.9,
+      92.9
+     ],
+     "kappa": 0.4014962593516208,
+     "macro_f1": 0.6091787439613526,
+     "balanced_accuracy": 0.5359477124183006,
+     "per_class": {
+      "eu_citizens_only": {
+       "support": 3,
+       "precision": 0.5,
+       "recall": 0.3333333333333333,
+       "f1": 0.4
+      },
+      "not_mentioned": {
+       "support": 34,
+       "precision": 0.9142857142857143,
+       "recall": 0.9411764705882353,
+       "f1": 0.9275362318840579
+      },
+      "sponsorship_offered": {
+       "support": 3,
+       "precision": 1.0,
+       "recall": 0.3333333333333333,
+       "f1": 0.5
+      }
+     },
+     "confusion": {
+      "eu_citizens_only": {
+       "eu_citizens_only": 1,
+       "not_mentioned": 1,
+       "relocation_support": 1,
+       "sponsorship_offered": 0
+      },
+      "not_mentioned": {
+       "eu_citizens_only": 1,
+       "not_mentioned": 32,
+       "relocation_support": 1,
+       "sponsorship_offered": 0
+      },
+      "relocation_support": {
+       "eu_citizens_only": 0,
+       "not_mentioned": 0,
+       "relocation_support": 0,
+       "sponsorship_offered": 0
+      },
+      "sponsorship_offered": {
+       "eu_citizens_only": 0,
+       "not_mentioned": 2,
+       "relocation_support": 0,
+       "sponsorship_offered": 1
+      }
+     }
+    },
+    "rules": {
+     "match": 33,
+     "accuracy_pct": 82.5,
+     "wilson95": [
+      68.1,
+      91.3
+     ],
+     "kappa": 0.09090909090909122,
+     "macro_f1": 0.3055555555555556,
+     "balanced_accuracy": 0.3235294117647059,
+     "per_class": {
+      "eu_citizens_only": {
+       "support": 3,
+       "precision": 0,
+       "recall": 0.0,
+       "f1": 0
+      },
+      "not_mentioned": {
+       "support": 34,
+       "precision": 0.868421052631579,
+       "recall": 0.9705882352941176,
+       "f1": 0.9166666666666667
+      },
+      "sponsorship_offered": {
+       "support": 3,
+       "precision": 0,
+       "recall": 0.0,
+       "f1": 0
+      }
+     },
+     "confusion": {
+      "eu_citizens_only": {
+       "eu_citizens_only": 0,
+       "not_mentioned": 2,
+       "relocation_support": 1,
+       "sponsorship_offered": 0
+      },
+      "not_mentioned": {
+       "eu_citizens_only": 0,
+       "not_mentioned": 33,
+       "relocation_support": 1,
+       "sponsorship_offered": 0
+      },
+      "relocation_support": {
+       "eu_citizens_only": 0,
+       "not_mentioned": 0,
+       "relocation_support": 0,
+       "sponsorship_offered": 0
+      },
+      "sponsorship_offered": {
+       "eu_citizens_only": 0,
+       "not_mentioned": 3,
+       "relocation_support": 0,
+       "sponsorship_offered": 0
+      }
+     }
+    }
+   },
+   "work_mode": {
+    "distribution": {
+     "unclear": 8,
+     "onsite": 4,
+     "hybrid": 23,
+     "remote": 5
+    },
+    "majority": "hybrid",
+    "majority_pct": 57.5,
+    "model": {
+     "match": 23,
+     "accuracy_pct": 57.5,
+     "wilson95": [
+      42.2,
+      71.5
+     ],
+     "kappa": 0.3982300884955751,
+     "macro_f1": 0.5552161654135339,
+     "balanced_accuracy": 0.6616847826086957,
+     "per_class": {
+      "hybrid": {
+       "support": 23,
+       "precision": 0.8,
+       "recall": 0.5217391304347826,
+       "f1": 0.6315789473684211
+      },
+      "onsite": {
+       "support": 4,
+       "precision": 0.25,
+       "recall": 0.75,
+       "f1": 0.375
+      },
+      "remote": {
+       "support": 5,
+       "precision": 0.5555555555555556,
+       "recall": 1.0,
+       "f1": 0.7142857142857143
+      },
+      "unclear": {
+       "support": 8,
+       "precision": 0.75,
+       "recall": 0.375,
+       "f1": 0.5
+      }
+     },
+     "confusion": {
+      "hybrid": {
+       "hybrid": 12,
+       "onsite": 6,
+       "remote": 4,
+       "unclear": 1
+      },
+      "onsite": {
+       "hybrid": 1,
+       "onsite": 3,
+       "remote": 0,
+       "unclear": 0
+      },
+      "remote": {
+       "hybrid": 0,
+       "onsite": 0,
+       "remote": 5,
+       "unclear": 0
+      },
+      "unclear": {
+       "hybrid": 2,
+       "onsite": 3,
+       "remote": 0,
+       "unclear": 3
+      }
+     }
+    },
+    "rules": {
+     "match": 15,
+     "accuracy_pct": 37.5,
+     "wilson95": [
+      24.2,
+      53.0
+     ],
+     "kappa": 0.2295839753466872,
+     "macro_f1": 0.35,
+     "balanced_accuracy": 0.5652173913043479,
+     "per_class": {
+      "hybrid": {
+       "support": 23,
+       "precision": 0.8571428571428571,
+       "recall": 0.2608695652173913,
+       "f1": 0.4
+      },
+      "onsite": {
+       "support": 4,
+       "precision": 0.16666666666666666,
+       "recall": 1.0,
+       "f1": 0.2857142857142857
+      },
+      "remote": {
+       "support": 5,
+       "precision": 0.5555555555555556,
+       "recall": 1.0,
+       "f1": 0.7142857142857143
+      },
+      "unclear": {
+       "support": 8,
+       "precision": 0,
+       "recall": 0.0,
+       "f1": 0
+      }
+     },
+     "confusion": {
+      "hybrid": {
+       "hybrid": 6,
+       "onsite": 13,
+       "remote": 4,
+       "unclear": 0
+      },
+      "onsite": {
+       "hybrid": 0,
+       "onsite": 4,
+       "remote": 0,
+       "unclear": 0
+      },
+      "remote": {
+       "hybrid": 0,
+       "onsite": 0,
+       "remote": 5,
+       "unclear": 0
+      },
+      "unclear": {
+       "hybrid": 1,
+       "onsite": 7,
+       "remote": 0,
+       "unclear": 0
+      }
+     }
+    }
+   },
+   "mean_proposal": {
+    "model": 70.625,
+    "rules": 57.5,
+    "majority": 51.25
+   }
+  },
+  "second": {
+   "seniority": {
+    "distribution": {
+     "junior": 4,
+     "senior": 16,
+     "mid": 14,
+     "working_student": 2,
+     "internship": 3,
+     "unclear": 1
+    },
+    "majority": "senior",
+    "majority_pct": 40.0,
+    "model": {
+     "match": 27,
+     "accuracy_pct": 67.5,
+     "wilson95": [
+      52.0,
+      79.9
+     ],
+     "kappa": 0.5734208367514356,
+     "macro_f1": 0.5996574223710656,
+     "balanced_accuracy": 0.7346230158730158,
+     "per_class": {
+      "internship": {
+       "support": 3,
+       "precision": 0.6666666666666666,
+       "recall": 0.6666666666666666,
+       "f1": 0.6666666666666666
+      },
+      "junior": {
+       "support": 4,
+       "precision": 0.5714285714285714,
+       "recall": 1.0,
+       "f1": 0.7272727272727273
+      },
+      "mid": {
+       "support": 14,
+       "precision": 0.6666666666666666,
+       "recall": 0.42857142857142855,
+       "f1": 0.5217391304347826
+      },
+      "senior": {
+       "support": 16,
+       "precision": 1.0,
+       "recall": 0.8125,
+       "f1": 0.896551724137931
+      },
+      "unclear": {
+       "support": 1,
+       "precision": 0.16666666666666666,
+       "recall": 1.0,
+       "f1": 0.2857142857142857
+      },
+      "working_student": {
+       "support": 2,
+       "precision": 0.5,
+       "recall": 0.5,
+       "f1": 0.5
+      }
+     },
+     "confusion": {
+      "internship": {
+       "internship": 2,
+       "junior": 0,
+       "mid": 0,
+       "senior": 0,
+       "unclear": 0,
+       "working_student": 1
+      },
+      "junior": {
+       "internship": 0,
+       "junior": 4,
+       "mid": 0,
+       "senior": 0,
+       "unclear": 0,
+       "working_student": 0
+      },
+      "mid": {
+       "internship": 0,
+       "junior": 3,
+       "mid": 6,
+       "senior": 0,
+       "unclear": 5,
+       "working_student": 0
+      },
+      "senior": {
+       "internship": 0,
+       "junior": 0,
+       "mid": 3,
+       "senior": 13,
+       "unclear": 0,
+       "working_student": 0
+      },
+      "unclear": {
+       "internship": 0,
+       "junior": 0,
+       "mid": 0,
+       "senior": 0,
+       "unclear": 1,
+       "working_student": 0
+      },
+      "working_student": {
+       "internship": 1,
+       "junior": 0,
+       "mid": 0,
+       "senior": 0,
+       "unclear": 0,
+       "working_student": 1
+      }
+     }
+    },
+    "rules": {
+     "match": 19,
+     "accuracy_pct": 47.5,
+     "wilson95": [
+      32.9,
+      62.5
+     ],
+     "kappa": 0.33014354066985646,
+     "macro_f1": 0.3753968253968254,
+     "balanced_accuracy": 0.548611111111111,
+     "per_class": {
+      "internship": {
+       "support": 3,
+       "precision": 0.4,
+       "recall": 0.6666666666666666,
+       "f1": 0.5
+      },
+      "junior": {
+       "support": 4,
+       "precision": 0.3333333333333333,
+       "recall": 0.25,
+       "f1": 0.28571428571428575
+      },
+      "mid": {
+       "support": 14,
+       "precision": 0,
+       "recall": 0.0,
+       "f1": 0
+      },
+      "senior": {
+       "support": 16,
+       "precision": 0.7368421052631579,
+       "recall": 0.875,
+       "f1": 0.7999999999999999
+      },
+      "unclear": {
+       "support": 1,
+       "precision": 0.09090909090909091,
+       "recall": 1.0,
+       "f1": 0.16666666666666669
+      },
+      "working_student": {
+       "support": 2,
+       "precision": 0.5,
+       "recall": 0.5,
+       "f1": 0.5
+      }
+     },
+     "confusion": {
+      "internship": {
+       "internship": 2,
+       "junior": 0,
+       "mid": 0,
+       "senior": 0,
+       "unclear": 0,
+       "working_student": 1
+      },
+      "junior": {
+       "internship": 1,
+       "junior": 1,
+       "mid": 0,
+       "senior": 0,
+       "unclear": 2,
+       "working_student": 0
+      },
+      "mid": {
+       "internship": 1,
+       "junior": 2,
+       "mid": 0,
+       "senior": 5,
+       "unclear": 6,
+       "working_student": 0
+      },
+      "senior": {
+       "internship": 0,
+       "junior": 0,
+       "mid": 0,
+       "senior": 14,
+       "unclear": 2,
+       "working_student": 0
+      },
+      "unclear": {
+       "internship": 0,
+       "junior": 0,
+       "mid": 0,
+       "senior": 0,
+       "unclear": 1,
+       "working_student": 0
+      },
+      "working_student": {
+       "internship": 1,
+       "junior": 0,
+       "mid": 0,
+       "senior": 0,
+       "unclear": 0,
+       "working_student": 1
+      }
+     }
+    }
+   },
+   "language": {
+    "distribution": {
+     "de": 3,
+     "bilingual": 15,
+     "en": 20,
+     "unclear": 2
+    },
+    "majority": "en",
+    "majority_pct": 50.0,
+    "model": {
+     "match": 33,
+     "accuracy_pct": 82.5,
+     "wilson95": [
+      68.1,
+      91.3
+     ],
+     "kappa": 0.7101449275362318,
+     "macro_f1": 0.6785418882193076,
+     "balanced_accuracy": 0.65,
+     "per_class": {
+      "bilingual": {
+       "support": 15,
+       "precision": 0.8125,
+       "recall": 0.8666666666666667,
+       "f1": 0.8387096774193549
+      },
+      "de": {
+       "support": 3,
+       "precision": 0.25,
+       "recall": 0.3333333333333333,
+       "f1": 0.28571428571428575
+      },
+      "en": {
+       "support": 20,
+       "precision": 0.9473684210526315,
+       "recall": 0.9,
+       "f1": 0.9230769230769231
+      },
+      "unclear": {
+       "support": 2,
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666
+      }
+     },
+     "confusion": {
+      "bilingual": {
+       "bilingual": 13,
+       "de": 1,
+       "en": 1,
+       "unclear": 0
+      },
+      "de": {
+       "bilingual": 2,
+       "de": 1,
+       "en": 0,
+       "unclear": 0
+      },
+      "en": {
+       "bilingual": 1,
+       "de": 1,
+       "en": 18,
+       "unclear": 0
+      },
+      "unclear": {
+       "bilingual": 0,
+       "de": 1,
+       "en": 0,
+       "unclear": 1
+      }
+     }
+    },
+    "rules": {
+     "match": 22,
+     "accuracy_pct": 55.0,
+     "wilson95": [
+      39.8,
+      69.3
+     ],
+     "kappa": 0.3798449612403102,
+     "macro_f1": 0.4549127343244991,
+     "balanced_accuracy": 0.625,
+     "per_class": {
+      "bilingual": {
+       "support": 15,
+       "precision": 0.6842105263157895,
+       "recall": 0.8666666666666667,
+       "f1": 0.7647058823529413
+      },
+      "de": {
+       "support": 3,
+       "precision": 0.25,
+       "recall": 0.3333333333333333,
+       "f1": 0.28571428571428575
+      },
+      "en": {
+       "support": 20,
+       "precision": 1.0,
+       "recall": 0.3,
+       "f1": 0.4615384615384615
+      },
+      "unclear": {
+       "support": 2,
+       "precision": 0.18181818181818182,
+       "recall": 1.0,
+       "f1": 0.3076923076923077
+      }
+     },
+     "confusion": {
+      "bilingual": {
+       "bilingual": 13,
+       "de": 1,
+       "en": 0,
+       "unclear": 1
+      },
+      "de": {
+       "bilingual": 2,
+       "de": 1,
+       "en": 0,
+       "unclear": 0
+      },
+      "en": {
+       "bilingual": 4,
+       "de": 2,
+       "en": 6,
+       "unclear": 8
+      },
+      "unclear": {
+       "bilingual": 0,
+       "de": 0,
+       "en": 0,
+       "unclear": 2
+      }
+     }
+    }
+   },
+   "city": {
+    "distribution": {
+     "berlin": 5,
+     "cologne": 2,
+     "other_or_unclear": 14,
+     "frankfurt": 4,
+     "hamburg": 5,
+     "london": 7,
+     "munich": 3
+    },
+    "majority": "other_or_unclear",
+    "majority_pct": 35.0,
+    "model": {
+     "match": 38,
+     "accuracy_pct": 95.0,
+     "wilson95": [
+      83.5,
+      98.6
+     ],
+     "kappa": 0.9363057324840763,
+     "macro_f1": 0.9460317460317461,
+     "balanced_accuracy": 0.9238095238095239,
+     "per_class": {
+      "berlin": {
+       "support": 5,
+       "precision": 1.0,
+       "recall": 0.8,
+       "f1": 0.888888888888889
+      },
+      "cologne": {
+       "support": 2,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "frankfurt": {
+       "support": 4,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "hamburg": {
+       "support": 5,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "london": {
+       "support": 7,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "munich": {
+       "support": 3,
+       "precision": 1.0,
+       "recall": 0.6666666666666666,
+       "f1": 0.8
+      },
+      "other_or_unclear": {
+       "support": 14,
+       "precision": 0.875,
+       "recall": 1.0,
+       "f1": 0.9333333333333333
+      }
+     },
+     "confusion": {
+      "berlin": {
+       "berlin": 4,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 1
+      },
+      "cologne": {
+       "berlin": 0,
+       "cologne": 2,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 0
+      },
+      "frankfurt": {
+       "berlin": 0,
+       "cologne": 0,
+       "frankfurt": 4,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 0
+      },
+      "hamburg": {
+       "berlin": 0,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 5,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 0
+      },
+      "london": {
+       "berlin": 0,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 7,
+       "munich": 0,
+       "other_or_unclear": 0
+      },
+      "munich": {
+       "berlin": 0,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 2,
+       "other_or_unclear": 1
+      },
+      "other_or_unclear": {
+       "berlin": 0,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 14
+      }
+     }
+    },
+    "rules": {
+     "match": 28,
+     "accuracy_pct": 70.0,
+     "wilson95": [
+      54.6,
+      81.9
+     ],
+     "kappa": 0.6335877862595419,
+     "macro_f1": 0.6833266639989329,
+     "balanced_accuracy": 0.692857142857143,
+     "per_class": {
+      "berlin": {
+       "support": 5,
+       "precision": 0.3333333333333333,
+       "recall": 0.8,
+       "f1": 0.47058823529411764
+      },
+      "cologne": {
+       "support": 2,
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666
+      },
+      "frankfurt": {
+       "support": 4,
+       "precision": 1.0,
+       "recall": 0.25,
+       "f1": 0.4
+      },
+      "hamburg": {
+       "support": 5,
+       "precision": 1.0,
+       "recall": 0.8,
+       "f1": 0.888888888888889
+      },
+      "london": {
+       "support": 7,
+       "precision": 0.8571428571428571,
+       "recall": 0.8571428571428571,
+       "f1": 0.8571428571428571
+      },
+      "munich": {
+       "support": 3,
+       "precision": 0.6,
+       "recall": 1.0,
+       "f1": 0.7499999999999999
+      },
+      "other_or_unclear": {
+       "support": 14,
+       "precision": 0.9,
+       "recall": 0.6428571428571429,
+       "f1": 0.75
+      }
+     },
+     "confusion": {
+      "berlin": {
+       "berlin": 4,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 1
+      },
+      "cologne": {
+       "berlin": 1,
+       "cologne": 1,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 0
+      },
+      "frankfurt": {
+       "berlin": 3,
+       "cologne": 0,
+       "frankfurt": 1,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 0
+      },
+      "hamburg": {
+       "berlin": 1,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 4,
+       "london": 0,
+       "munich": 0,
+       "other_or_unclear": 0
+      },
+      "london": {
+       "berlin": 1,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 6,
+       "munich": 0,
+       "other_or_unclear": 0
+      },
+      "munich": {
+       "berlin": 0,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 0,
+       "munich": 3,
+       "other_or_unclear": 0
+      },
+      "other_or_unclear": {
+       "berlin": 2,
+       "cologne": 0,
+       "frankfurt": 0,
+       "hamburg": 0,
+       "london": 1,
+       "munich": 2,
+       "other_or_unclear": 9
+      }
+     }
+    }
+   },
+   "visa_stance": {
+    "distribution": {
+     "not_mentioned": 35,
+     "eu_citizens_only": 1,
+     "sponsorship_offered": 4
+    },
+    "majority": "not_mentioned",
+    "majority_pct": 87.5,
+    "model": {
+     "match": 36,
+     "accuracy_pct": 90.0,
+     "wilson95": [
+      76.9,
+      96.0
+     ],
+     "kappa": 0.5663956639566398,
+     "macro_f1": 0.6793650793650793,
+     "balanced_accuracy": 0.7404761904761905,
+     "per_class": {
+      "eu_citizens_only": {
+       "support": 1,
+       "precision": 0.5,
+       "recall": 1.0,
+       "f1": 0.6666666666666666
+      },
+      "not_mentioned": {
+       "support": 35,
+       "precision": 0.9714285714285714,
+       "recall": 0.9714285714285714,
+       "f1": 0.9714285714285714
+      },
+      "sponsorship_offered": {
+       "support": 4,
+       "precision": 1.0,
+       "recall": 0.25,
+       "f1": 0.4
+      }
+     },
+     "confusion": {
+      "eu_citizens_only": {
+       "eu_citizens_only": 1,
+       "not_mentioned": 0,
+       "relocation_support": 0,
+       "sponsorship_offered": 0
+      },
+      "not_mentioned": {
+       "eu_citizens_only": 1,
+       "not_mentioned": 34,
+       "relocation_support": 0,
+       "sponsorship_offered": 0
+      },
+      "relocation_support": {
+       "eu_citizens_only": 0,
+       "not_mentioned": 0,
+       "relocation_support": 0,
+       "sponsorship_offered": 0
+      },
+      "sponsorship_offered": {
+       "eu_citizens_only": 0,
+       "not_mentioned": 1,
+       "relocation_support": 2,
+       "sponsorship_offered": 1
+      }
+     }
+    },
+    "rules": {
+     "match": 35,
+     "accuracy_pct": 87.5,
+     "wilson95": [
+      73.9,
+      94.5
+     ],
+     "kappa": 0.2592592592592591,
+     "macro_f1": 0.319634703196347,
+     "balanced_accuracy": 0.3333333333333333,
+     "per_class": {
+      "eu_citizens_only": {
+       "support": 1,
+       "precision": 0,
+       "recall": 0.0,
+       "f1": 0
+      },
+      "not_mentioned": {
+       "support": 35,
+       "precision": 0.9210526315789473,
+       "recall": 1.0,
+       "f1": 0.958904109589041
+      },
+      "sponsorship_offered": {
+       "support": 4,
+       "precision": 0,
+       "recall": 0.0,
+       "f1": 0
+      }
+     },
+     "confusion": {
+      "eu_citizens_only": {
+       "eu_citizens_only": 0,
+       "not_mentioned": 1,
+       "relocation_support": 0,
+       "sponsorship_offered": 0
+      },
+      "not_mentioned": {
+       "eu_citizens_only": 0,
+       "not_mentioned": 35,
+       "relocation_support": 0,
+       "sponsorship_offered": 0
+      },
+      "relocation_support": {
+       "eu_citizens_only": 0,
+       "not_mentioned": 0,
+       "relocation_support": 0,
+       "sponsorship_offered": 0
+      },
+      "sponsorship_offered": {
+       "eu_citizens_only": 0,
+       "not_mentioned": 2,
+       "relocation_support": 2,
+       "sponsorship_offered": 0
+      }
+     }
+    }
+   },
+   "work_mode": {
+    "distribution": {
+     "hybrid": 17,
+     "unclear": 11,
+     "remote": 8,
+     "onsite": 4
+    },
+    "majority": "hybrid",
+    "majority_pct": 42.5,
+    "model": {
+     "match": 26,
+     "accuracy_pct": 65.0,
+     "wilson95": [
+      49.5,
+      77.9
+     ],
+     "kappa": 0.5258255715495344,
+     "macro_f1": 0.6204656862745098,
+     "balanced_accuracy": 0.6736296791443851,
+     "per_class": {
+      "hybrid": {
+       "support": 17,
+       "precision": 0.8,
+       "recall": 0.7058823529411765,
+       "f1": 0.7500000000000001
+      },
+      "onsite": {
+       "support": 4,
+       "precision": 0.25,
+       "recall": 0.75,
+       "f1": 0.375
+      },
+      "remote": {
+       "support": 8,
+       "precision": 0.7777777777777778,
+       "recall": 0.875,
+       "f1": 0.823529411764706
+      },
+      "unclear": {
+       "support": 11,
+       "precision": 1.0,
+       "recall": 0.36363636363636365,
+       "f1": 0.5333333333333333
+      }
+     },
+     "confusion": {
+      "hybrid": {
+       "hybrid": 12,
+       "onsite": 3,
+       "remote": 2,
+       "unclear": 0
+      },
+      "onsite": {
+       "hybrid": 1,
+       "onsite": 3,
+       "remote": 0,
+       "unclear": 0
+      },
+      "remote": {
+       "hybrid": 1,
+       "onsite": 0,
+       "remote": 7,
+       "unclear": 0
+      },
+      "unclear": {
+       "hybrid": 1,
+       "onsite": 6,
+       "remote": 0,
+       "unclear": 4
+      }
+     }
+    },
+    "rules": {
+     "match": 16,
+     "accuracy_pct": 40.0,
+     "wilson95": [
+      26.3,
+      55.4
+     ],
+     "kappa": 0.2688499619192689,
+     "macro_f1": 0.37289915966386555,
+     "balanced_accuracy": 0.5257352941176471,
+     "per_class": {
+      "hybrid": {
+       "support": 17,
+       "precision": 0.8571428571428571,
+       "recall": 0.35294117647058826,
+       "f1": 0.5
+      },
+      "onsite": {
+       "support": 4,
+       "precision": 0.16666666666666666,
+       "recall": 1.0,
+       "f1": 0.2857142857142857
+      },
+      "remote": {
+       "support": 8,
+       "precision": 0.6666666666666666,
+       "recall": 0.75,
+       "f1": 0.7058823529411765
+      },
+      "unclear": {
+       "support": 11,
+       "precision": 0,
+       "recall": 0.0,
+       "f1": 0
+      }
+     },
+     "confusion": {
+      "hybrid": {
+       "hybrid": 6,
+       "onsite": 8,
+       "remote": 3,
+       "unclear": 0
+      },
+      "onsite": {
+       "hybrid": 0,
+       "onsite": 4,
+       "remote": 0,
+       "unclear": 0
+      },
+      "remote": {
+       "hybrid": 1,
+       "onsite": 1,
+       "remote": 6,
+       "unclear": 0
+      },
+      "unclear": {
+       "hybrid": 0,
+       "onsite": 11,
+       "remote": 0,
+       "unclear": 0
+      }
+     }
+    }
+   },
+   "mean_proposal": {
+    "model": 83.75,
+    "rules": 65.0,
+    "majority": 53.125
+   }
+  }
+ },
+ "first_vs_second": {
+  "seniority": {
+   "same": 27,
+   "kappa": 0.5381882770870338,
+   "same_city_unmerged": 27,
+   "changes": {
+    "mid -> junior": 2,
+    "unclear -> mid": 2,
+    "internship -> working_student": 1,
+    "senior -> junior": 1,
+    "senior -> mid": 2,
+    "working_student -> mid": 1,
+    "mid -> senior": 3,
+    "working_student -> internship": 1
+   },
+   "changed_towards_model": 8,
+   "changed_away_from_model": 4
+  },
+  "language": {
+   "same": 21,
+   "kappa": 0.32862190812720854,
+   "same_city_unmerged": 21,
+   "changes": {
+    "en -> bilingual": 2,
+    "de -> bilingual": 9,
+    "unclear -> en": 3,
+    "bilingual -> en": 1,
+    "bilingual -> de": 1,
+    "de -> unclear": 1,
+    "unclear -> bilingual": 2
+   },
+   "changed_towards_model": 14,
+   "changed_away_from_model": 3
+  },
+  "city": {
+   "same": 32,
+   "kappa": 0.7486252945797329,
+   "same_city_unmerged": 30,
+   "changes": {
+    "munich -> other_or_unclear": 1,
+    "other_or_unclear -> london": 1,
+    "other_or_unclear -> munich": 1,
+    "other_or_unclear -> berlin": 1,
+    "london -> other_or_unclear": 2,
+    "berlin -> other_or_unclear": 1,
+    "other_or_unclear -> frankfurt": 1
+   },
+   "changed_towards_model": 6,
+   "changed_away_from_model": 2
+  },
+  "visa_stance": {
+   "same": 36,
+   "kappa": 0.5949367088607596,
+   "same_city_unmerged": 36,
+   "changes": {
+    "eu_citizens_only -> sponsorship_offered": 1,
+    "eu_citizens_only -> not_mentioned": 1,
+    "sponsorship_offered -> not_mentioned": 1,
+    "not_mentioned -> sponsorship_offered": 1
+   },
+   "changed_towards_model": 2,
+   "changed_away_from_model": 0
+  },
+  "work_mode": {
+   "same": 21,
+   "kappa": 0.2863849765258217,
+   "same_city_unmerged": 21,
+   "changes": {
+    "unclear -> hybrid": 3,
+    "onsite -> hybrid": 2,
+    "hybrid -> unclear": 5,
+    "hybrid -> remote": 4,
+    "hybrid -> onsite": 3,
+    "onsite -> unclear": 1,
+    "remote -> hybrid": 1
+   },
+   "changed_towards_model": 9,
+   "changed_away_from_model": 6
+  }
+ },
+ "adverts_with_any_difference": 37
+}
