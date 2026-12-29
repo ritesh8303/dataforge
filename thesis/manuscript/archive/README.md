@@ -11,4 +11,4 @@ Kept for the record; the current thesis is `../main.tex`.
 | `OPEN_ITEMS_v2_v3.md`, `SNAPSHOT_v2_v3.md` | Status notes from that time |
 
 Build: `latexmk -pdf main_v3.tex` (or `main_v2.tex`) in this folder.
-Older snapshots (`main_before_*.tex`, `ref_before_*.bib`) and the pre-November material (`thesis/legacy/`) were removed on 10 Dec 2026; they remain in git history (commit 93f75681).
+Older snapshots (`main_before_*.tex`, `ref_before_*.bib`) and the pre-November material (`thesis/legacy/`) were removed on 10 Dec 2026; they remain in git history (commit 7ad04eaa).
