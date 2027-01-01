@@ -11,8 +11,7 @@ This repo is the case system for an M.Sc. thesis. The full thesis context, rules
 - The primary significance test is the paired randomization test (`randomization_p`); Wilcoxon is secondary.
 
 ## Thesis manuscript (in this repo)
-- `thesis/manuscript/main.tex` is the current thesis (v4); chapters in `chapters/`, appendices in `appendices/`, bibliography `ref.bib`. Build: `latexmk -pdf main.tex` in that folder.
-- `thesis/manuscript/archive/` holds the v2 (`main_v2.tex`) and v3 (`main_v3.tex`) drafts; build them there with `latexmk`.
+- The thesis text and PDFs are not in this repo (removed 1 Jan 2027; the repo is public). Do not commit thesis drafts here. `thesis/manuscript/` keeps figures, `ref.bib`, the template files and the paper drafts.
 - Do not change `uethesis.cls`, `agsm.bst` or `ue-logo.pdf`.
 
 ## Confidential, local only (git-ignored; never commit or push)

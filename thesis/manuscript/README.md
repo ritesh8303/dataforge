@@ -1,5 +1,7 @@
 # Thesis manuscript
 
+> **Note (1 January 2027):** The thesis drafts that were in this folder (text, chapters and built PDFs) have been removed from the public repository. Links below to those files no longer work.
+
 *When Semantic Job Matching Helps, and When It Does Not: A Case Study on DataForge* (M.Sc. Data Science, UE).
 
 ## Current version (v4, supervisor evaluation)
