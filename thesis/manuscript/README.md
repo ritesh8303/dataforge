@@ -1,4 +1,6 @@
 DataForge M.Sc. Thesis — Overleaf upload pack
+
+> **Note (1 January 2027):** The thesis drafts that were in this folder (text, chapters and built PDFs) have been removed from the public repository. Links below to those files no longer work.
 ==============================================
 
 HOW TO UPLOAD
