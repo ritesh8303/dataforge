@@ -1,5 +1,7 @@
 # UE thesis — DataForge
 
+> **Note (1 January 2027):** The thesis drafts that were in this folder (text, chapters and built PDFs) have been removed from the public repository. Links below to those files no longer work.
+
 **Programme:** M.Sc. Data Science, University of Europe for Applied Sciences, Potsdam  
 **Author:** Ritesh Rakesh Jadhav  
 **Reference implementation:** this repository (live lakehouse on AWS).
